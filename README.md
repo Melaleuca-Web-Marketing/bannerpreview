@@ -66,4 +66,4 @@ banner-editor-src/   source for the CodeMirror bundle used by the editor (npm ru
 
 - `npm test` checks the server (what it exposes, path traversal, headers).
 - The editor's CodeMirror bundle (`extension/banner-preview/vendor/codemirror.js`) is built from `banner-editor-src/`: `npm run build:editor`. A Chrome extension can't load code from a CDN, so it is bundled.
-- This repository started from the `extensions/` folder of the Content QA Tester repository (branch `feat/content-testing-extension`); its earlier history stays there.
+- This repository started from a snapshot of the `extensions/` folder of the Content QA Tester repository (branch `feat/content-testing-extension` at `62daac5`). That branch has since been deleted; its history is kept in a git bundle, `content-builder-tools-history.bundle`, next to this folder (`git clone content-builder-tools-history.bundle old-history` restores it).
