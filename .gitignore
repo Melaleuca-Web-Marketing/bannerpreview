@@ -7,3 +7,6 @@ node_modules/
 
 # Built extension packages
 *.zip
+
+# Build output
+dist/

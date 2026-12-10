@@ -30,6 +30,16 @@ Then open <http://localhost:3100/>:
 
 The server listens on this machine only (`127.0.0.1`) and serves just the three page folders (`banner-preview`, `var-window`, `shared`).
 
+## Sharing it with content authors
+
+Authors don't need Node, a server or the extension. Host the static site once and give them the address:
+
+1. `npm run package` builds the zip files in `dist/`.
+2. Give `content-builder-tools-site-<version>.zip` to whoever manages your web server, with [docs/HOSTING.md](docs/HOSTING.md) (which is also inside the zip). It is plain HTML/JS/CSS: copy it to a folder on any web server.
+3. Give authors the address and [docs/FOR-CONTENT-AUTHORS.md](docs/FOR-CONTENT-AUTHORS.md).
+
+`content-builder-tools-extension-<version>.zip` is the optional Chrome extension for people who also want the popup tools.
+
 ## The Chrome extension
 
 chrome://extensions → turn on Developer mode → **Load unpacked** → pick the `extension/` folder. See [extension/README.md](extension/README.md) for every tool.
@@ -53,6 +63,9 @@ It can also import a banner that is already on the live site (`extractorSource()
 
 ```
 server.js            local server for the builder pages (no dependencies)
+site/index.html      landing page (shared by the local server and the hosted site)
+scripts/             build-site.mjs, package.mjs (npm run build:site / package)
+docs/                HOSTING.md (for the web server admin), FOR-CONTENT-AUTHORS.md
 tests/               npm test
 extension/           the Chrome extension (also the source of the pages the server serves)
   banner-preview/      category banner / mix-in ad / hero slide builder
@@ -64,6 +77,7 @@ banner-editor-src/   source for the CodeMirror bundle used by the editor (npm ru
 
 ## Development notes
 
-- `npm test` checks the server (what it exposes, path traversal, headers).
+- `npm test` checks the server (what it exposes, path traversal, headers) and that the built site is complete on its own.
+- `dist/` (built zips and folders) is git-ignored.
 - The editor's CodeMirror bundle (`extension/banner-preview/vendor/codemirror.js`) is built from `banner-editor-src/`: `npm run build:editor`. A Chrome extension can't load code from a CDN, so it is bundled.
 - This repository started from a snapshot of the `extensions/` folder of the Content QA Tester repository (branch `feat/content-testing-extension` at `62daac5`). That branch has since been deleted; its history is kept in a git bundle, `content-builder-tools-history.bundle`, next to this folder (`git clone content-builder-tools-history.bundle old-history` restores it).

@@ -7,6 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/",
+    "build:site": "node scripts/build-site.mjs",
+    "package": "node scripts/package.mjs",
     "build:editor": "npm --prefix banner-editor-src install && npm --prefix banner-editor-src run build"
   },
   "engines": {

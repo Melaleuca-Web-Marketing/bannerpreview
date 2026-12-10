@@ -35,21 +35,8 @@ const CSP = [
   "frame-ancestors 'self'",
 ].join('; ');
 
-const INDEX = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Content Builder Tools</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; }
-  h1 { font-size: 24px; margin-bottom: 4px; } p { color: #64748b; margin-top: 0; }
-  a.tool { display: block; padding: 14px 16px; margin: 10px 0; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; color: inherit; }
-  a.tool:hover { border-color: #22c55e; } a.tool b { display: block; } a.tool span { color: #64748b; font-size: 14px; }
-</style></head><body>
-<h1>Content Builder Tools</h1><p>Preview and check site content before it goes live.</p>
-<a class="tool" href="/banner-preview/index.html"><b>Category banner</b><span>Preview a category page banner at every viewport</span></a>
-<a class="tool" href="/banner-preview/index.html?tool=mixin"><b>Mix-in ad</b><span>A card in the product grid</span></a>
-<a class="tool" href="/banner-preview/index.html?tool=hero"><b>Hero slide</b><span>A home page carousel slide</span></a>
-<a class="tool" href="/var-window/index.html"><b>Variable windows</b><span>A row of promotional windows</span></a>
-</body></html>`;
+// The landing page is a plain file (site/index.html) shared with the hosted version.
+const INDEX = fs.readFileSync(path.join(ROOT, 'site', 'index.html'), 'utf8');
 
 /** Reads KEY=VALUE lines from .env.local then .env; real environment variables win. */
 function loadEnv() {
