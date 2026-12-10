@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Content Testing Tools</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">CT</div>
+      <div>
+        <h1>Content Testing Tools</h1>
+        <div class="sub">Melaleuca Content Tools</div>
+      </div>
+    </div>
+    <label class="switch" title="Turn the extension on or off">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+      <span id="enabledLabel">On</span>
+    </label>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="tools" class="on">Tools</button>
+    <button type="button" role="tab" data-tab="stamp">New Stamp</button>
+  </nav>
+
+  <div id="tab-tools" class="tabPane">
+  <section class="card always">
+    <h2>Category Banner Preview <span class="tag">Full-width banners</span></h2>
+    <p class="muted blurb">The banner at the top of a category page, at every breakpoint and language, with overlap checks and XD design overlays.</p>
+    <div class="row">
+      <button id="openBp" class="primary">Open Category Banner Preview</button>
+      <button id="importBp" title="Pull this page's category banner into Category Banner Preview" hidden>Import banner from this tab</button>
+    </div>
+  </section>
+
+  <section class="card always hero">
+    <h2>Hero Slide Preview <span class="tag">Home page carousel</span></h2>
+    <p class="muted blurb">A home page carousel slide with its button and the carousel arrows and dots, at every breakpoint and language.</p>
+    <div class="row">
+      <button id="openHp" class="primary">Open Hero Slide Preview</button>
+      <button id="importHp" title="Pull a slide from this page's carousel into Hero Slide Preview" hidden>Import slide from this tab</button>
+    </div>
+  </section>
+
+  <section class="card always mixin">
+    <h2>Mix-In Ad Preview <span class="tag">Product-grid ads</span></h2>
+    <p class="muted blurb">The 230×450 ad card inside the product grid, shown beside real product cards at every breakpoint and language.</p>
+    <div class="row">
+      <button id="openMp" class="primary">Open Mix-In Ad Preview</button>
+      <button id="importMp" title="Pull this page's mix-in ad into Mix-In Ad Preview" hidden>Import mix-in from this tab</button>
+    </div>
+  </section>
+
+  <section class="card always vwin">
+    <h2>Variable Window Builder <span class="tag">Row under the hero</span></h2>
+    <p class="muted blurb">The row of variable windows below the Hero Slide: copy, images and alignment at every breakpoint and language, with text-fit checks.</p>
+    <div class="row">
+      <button id="openVw" class="primary">Open Variable Window Builder</button>
+      <button id="importVw" title="Pull this page's variable windows into the builder" hidden>Import windows from this tab</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Culture Links <span class="tag">Flagged on this page</span></h2>
+    <div id="flagged" class="list muted">Loading…</div>
+  </section>
+
+  <section class="card">
+    <h2>Ignore list <span id="count" class="pill"></span></h2>
+    <form id="addForm">
+      <input id="addInput" placeholder="e.g. riverbend.melaleuca.com or www.melaleuca.com/grow*" autocomplete="off">
+      <button class="primary">Add</button>
+    </form>
+    <div id="rules" class="list"></div>
+    <label class="check"><input type="checkbox" id="showIgnored"> Show ignored links on the page (dotted grey)</label>
+  </section>
+
+  <details class="card">
+    <summary>Import / export</summary>
+    <p class="muted">One rule per line. Share this list with teammates.</p>
+    <textarea id="io" rows="5"></textarea>
+    <div class="row">
+      <button id="exportBtn">Load current list</button>
+      <button id="importBtn">Merge into list</button>
+      <button id="clearBtn" class="danger">Clear all</button>
+    </div>
+  </details>
+
+  <p class="muted help">
+    Rules match the start of a link (no https://). <code>riverbend.melaleuca.com</code> ignores that host;
+    <code>www.melaleuca.com/grow</code> ignores that path; <code>*</code> is a wildcard.
+    You can also right-click any link on the page.
+  </p>
+  </div>
+
+  <!-- New Stamp: opens the New Stamp Audit page (new-stamp/index.html) -->
+  <div id="tab-stamp" class="tabPane" hidden>
+    <section class="card always stamp">
+      <h2>New Stamp Audit <span class="tag">90-day check</span></h2>
+      <p class="muted blurb">Paste the SKUs that have the New stamp (from the SQL script). The audit looks up each SKU's
+        Web availability and flags the ones that have been on the site longer than 90 days, so their stamp can come off.</p>
+      <div id="stampLast" class="stampLast muted">No audit run yet.</div>
+      <div class="row"><button id="openStamp" class="primary">Open New Stamp Audit</button></div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+  <script type="module" src="popup-tabs.js"></script>
+  <script type="module" src="popup-stamp.js"></script>
+</body>
+</html>

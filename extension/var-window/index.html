@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variable Window Builder</title>
+<link rel="stylesheet" href="../banner-preview/styles.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="tool-vw">
+<header class="top">
+  <div class="brand">
+    <div class="logo">VW</div>
+    <div>
+      <h1>Variable Window Builder <span class="toolBadge">Variable windows</span></h1>
+      <div class="sub">Content Testing Tools · the row of windows under the Hero Slide</div>
+    </div>
+  </div>
+  <div class="projbar">
+    <select id="projSel" title="Saved rows"></select>
+    <button id="projNew" title="Start a new row">New</button>
+    <button id="projDup" title="Copy this row (e.g. next month's version)">Duplicate</button>
+    <button id="projRename">Rename</button>
+    <button id="projDel" class="danger">Delete</button>
+    <span class="sep"></span>
+    <button id="importTab" title="Pull the variable windows from an open melaleuca.com tab">Import from tab…</button>
+    <button id="exportBtn" title="Save this row (copy and images) as a .json file to share">Export</button>
+    <label class="btn" title="Open a row exported by a teammate">Import file<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+  </div>
+  <div id="saveStatus" class="status"></div>
+</header>
+
+<main>
+  <aside id="side">
+    <section class="panel">
+      <h2>Row <span class="hint">usually three windows</span></h2>
+      <div class="field"><span>Quick layout</span>
+        <select id="preset"></select>
+      </div>
+      <div id="winTabs" class="langs winTabs"></div>
+      <div class="row">
+        <button id="addWin" class="small">+ Add window</button>
+        <button id="dupWin" class="small">Duplicate</button>
+        <button id="delWin" class="small danger">Remove</button>
+        <button id="moveL" class="small" title="Move left">◀</button>
+        <button id="moveR" class="small" title="Move right">▶</button>
+      </div>
+    </section>
+
+    <section class="panel" id="codePanel">
+      <h2>Content <span class="hint" id="codeTitle"></span></h2>
+      <div id="langTabs" class="langs"></div>
+      <div id="htmlEditor" class="editorBox"></div>
+      <div class="row">
+        <button id="fmtHtml" title="Indent the HTML (Shift+Alt+F). Doesn't change how it renders.">Format</button>
+        <button id="resetHtml" title="Replace this window's content with the starter block">Starter block</button>
+        <button id="copyFromRef" hidden></button>
+        <span id="classStatus" class="hint"></span>
+      </div>
+      <p class="hint block" style="margin-top:6px">The block inside the window: <code>m-varWindow__content</code> with its alignment classes (<code>-left/-center/-right</code>, <code>-top/-middle/-bottom</code>) and your copy. One per language; a language you haven't edited shows the first one.</p>
+      <label class="field"><span>CSS for this window <span class="hint">(all languages)</span></span>
+        <textarea id="winCss" rows="6" spellcheck="false" placeholder="/* applies to this window's &lt;article&gt; */&#10;background: #00416b;&#10;&#10;/* nest selectors for its parts */&#10;.m-varWindow__content { padding: 12px 20px; }&#10;h2 { letter-spacing: 1px; }"></textarea>
+      </label>
+      <div class="row"><button id="copyCss">Copy CSS (all windows)</button></div>
+    </section>
+
+    <section class="panel">
+      <h2>Images <span class="hint">desktop ≥ 992px · mobile below</span></h2>
+      <div id="imageFields"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Window</h2>
+      <div id="winFields"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Output</h2>
+      <div class="row" style="margin-top:0">
+        <button id="copyHtml" class="primary">Copy HTML (this language)</button>
+      </div>
+      <p class="hint block" style="margin-top:6px">Images you upload show as <code>IMAGE_URL_HERE</code>; replace them with the CMS image URLs. Imported images keep their URLs.</p>
+    </section>
+
+    <details class="panel">
+      <summary>Settings</summary>
+      <label class="field"><span>Stylesheets (one per line)</span><textarea id="setCss" rows="6" spellcheck="false"></textarea></label>
+      <label class="field"><span>Base URL</span><input id="setBase" spellcheck="false"></label>
+      <div class="row"><button id="setSave" class="small">Save</button><button id="setReset" class="small">Reset to production</button></div>
+    </details>
+  </aside>
+
+  <div id="splitter"></div>
+
+  <section id="stage">
+    <div class="toolbar">
+      <div id="devChips" class="chips"></div>
+      <span class="spacer"></span>
+      <label class="inline">Text expansion
+        <select id="expansion">
+          <option value="off">Off</option><option value="30">+30%</option><option value="50">+50%</option><option value="100">+100%</option>
+        </select>
+      </label>
+      <label class="inline"><input type="checkbox" id="outlines"> Outlines</label>
+      <button id="reload" class="small" title="Reload the preview pages">Reload</button>
+    </div>
+    <div id="summary" class="summary"></div>
+    <div id="tiles" class="tiles"></div>
+  </section>
+</main>
+<dialog id="rowPicker" class="floatPanel rowPicker">
+  <h2 id="rowTitle">Which row?</h2>
+  <p class="hint block" id="rowIntro">This page has more than one row of variable windows. Pick the one to import (each becomes its own saved row).</p>
+  <div id="rowList" class="rowList"></div>
+  <div class="row">
+    <button id="rowAll" type="button">Import all rows</button>
+    <span class="spacer"></span>
+    <button id="rowCancel" type="button">Cancel</button>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

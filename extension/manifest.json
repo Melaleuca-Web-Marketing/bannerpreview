@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Melaleuca Content Testing Tools",
+  "version": "1.11.0",
+  "description": "Melaleuca content tools: Culture Links, Banner, Hero Slide and Mix-In Ad previews, the Variable Window Builder, SKU jump and the New Stamp Audit.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.melaleuca.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Content Testing Tools",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.melaleuca.com/*"
+      ],
+      "js": [
+        "sku-jump.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.melaleuca.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "optional_host_permissions": [
+    "https://*.melaleuca.net/*"
+  ],
+  "commands": {
+    "sku-jump": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Go to a SKU on the current site (/product/<sku>)"
+    }
+  }
+}

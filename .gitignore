@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Local settings (port etc.)
+.env
+.env.local
+
+# Built extension packages
+*.zip

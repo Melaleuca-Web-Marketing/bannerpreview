@@ -1,0 +1,69 @@
+# Content Builder Tools
+
+Preview and check Melaleuca site content before it goes live: **category banners, mix-in ads, hero slides and variable windows**, shown at every viewport with the site's real CSS and images, with automatic layout checks (text running outside the banner, banner growing past its set height, white text on a light background, missing alt text…).
+
+It comes in two forms that share the same pages:
+
+- **A Chrome extension** (`extension/`): popup with Culture Links, the preview tools, SKU jump and the New Stamp Audit.
+- **A small local server** (`server.js`): serves the same builder pages as ordinary web pages, so you can use them without installing the extension, and a browser agent (for example Claude in Chrome) can drive them.
+
+This project is separate from the Content QA Tester; it has no dependency on it.
+
+## Quick start
+
+Needs Node 18 or newer. No packages to install.
+
+```bash
+npm start
+```
+
+Then open <http://localhost:3100/>:
+
+| Tool | URL |
+|---|---|
+| Category banner | `http://localhost:3100/banner-preview/index.html` |
+| Mix-in ad | `http://localhost:3100/banner-preview/index.html?tool=mixin` |
+| Hero slide | `http://localhost:3100/banner-preview/index.html?tool=hero` |
+| Variable windows | `http://localhost:3100/var-window/index.html` |
+
+**Another port:** set `PORT`, either in the environment (`$env:PORT = 3200; npm start` in PowerShell) or in a git-ignored `.env.local` file containing `PORT=3200`.
+
+The server listens on this machine only (`127.0.0.1`) and serves just the three page folders (`banner-preview`, `var-window`, `shared`).
+
+## The Chrome extension
+
+chrome://extensions → turn on Developer mode → **Load unpacked** → pick the `extension/` folder. See [extension/README.md](extension/README.md) for every tool.
+
+On localhost the pages keep your saved items in the browser's localStorage for that address and port (the extension has its own storage). Move items between them with **Export** / **Import file**. Two things only the extension does: **Import from tab…** (on localhost use the bookmarklet it offers) and class suggestions in the editor (the browser blocks reading the site's CSS from a localhost page).
+
+## Using it with an AI agent
+
+Every builder page defines `window.contentBuilders`, so an agent that can run JavaScript in the page can build, check and export content without clicking through the editor:
+
+```js
+await contentBuilders.ready;
+await contentBuilders.load({ copyHtml, layout, images, cta });
+const r = await contentBuilders.check();        // { ok, problems[], viewports[], lint[] }
+contentBuilders.getMarkup();                    // paste-ready HTML for the CMS
+```
+
+It can also import a banner that is already on the live site (`extractorSource()` + `importExtracted()`, or the bookmarklet for people). Details are in [extension/README.md](extension/README.md#builders-on-localhost-and-driving-them-from-an-ai-agent).
+
+## Repository layout
+
+```
+server.js            local server for the builder pages (no dependencies)
+tests/               npm test
+extension/           the Chrome extension (also the source of the pages the server serves)
+  banner-preview/      category banner / mix-in ad / hero slide builder
+  var-window/          variable window builder
+  shared/builders/     the builder logic (render, lint, format…), used by both builders
+  new-stamp/           New Stamp Audit page
+banner-editor-src/   source for the CodeMirror bundle used by the editor (npm run build:editor)
+```
+
+## Development notes
+
+- `npm test` checks the server (what it exposes, path traversal, headers).
+- The editor's CodeMirror bundle (`extension/banner-preview/vendor/codemirror.js`) is built from `banner-editor-src/`: `npm run build:editor`. A Chrome extension can't load code from a CDN, so it is bundled.
+- This repository started from the `extensions/` folder of the Content QA Tester repository (branch `feat/content-testing-extension`); its earlier history stays there.

@@ -1,0 +1,49 @@
+/* Variable Window Builder: builds on ../banner-preview/styles.css (same look as the other preview tools). */
+body.tool-vw { --accent: #6366f1; --accent-2: #a5b4fc; --accent-dark: #4f46e5; --accent-ink: #fff; --bg-end: #1e2347; }
+@media (prefers-color-scheme: light) { body.tool-vw { --accent-2: #4338ca; --bg-end: #e8eafc; } }
+
+.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.inline { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip { padding: 2px 9px; font-size: 11px; border-radius: 999px; background: var(--item); }
+.chip.on { background: color-mix(in srgb, var(--accent-2) 18%, transparent); border-color: var(--accent-2); color: var(--accent-2); }
+.summary { padding: 6px 12px; font-size: 12px; color: var(--text-2); border-bottom: 1px solid var(--border); min-height: 29px; }
+.summary b { color: var(--text); }
+.summary .bad { color: var(--danger); font-weight: 600; }
+.summary .ok { color: var(--green); font-weight: 600; }
+.tiles { flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 16px; }
+.tile { background: var(--tile); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; flex: none; align-self: flex-start; max-width: 100%; }
+.tile.hit { border-color: var(--danger); box-shadow: 0 0 0 2px rgba(239, 68, 68, .3); }
+.tileHead { display: flex; align-items: center; gap: 8px; padding: 5px 10px; font-size: 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.tileHead b { font-size: 12px; }
+.tag { padding: 0 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; border: 1px solid var(--border); color: var(--text-2); }
+.tag.bad { color: var(--danger); border-color: rgba(239, 68, 68, .55); }
+.tag.ok { color: var(--green); border-color: rgba(34, 197, 94, .5); }
+.tile .scaler { transform-origin: 0 0; }
+.tile iframe { display: block; border: 0; background: #fff; }
+.issues { margin: 0; padding: 4px 10px 8px 26px; font-size: 11.5px; color: var(--danger); }
+.winTabs .lang b { font-weight: 600; }
+.winTabs .lang small { color: var(--text-2); margin-left: 4px; font-size: 10px; }
+.imgBox { border: 1px dashed var(--border); border-radius: 8px; padding: 8px; margin-top: 8px; background: var(--item); }
+.imgBox.drag { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.imgBox .top2 { display: flex; align-items: center; gap: 8px; }
+.imgBox .thumb { width: 72px; height: 44px; border-radius: 6px; background: #8f98a8 center/cover no-repeat; flex: none; border: 1px solid var(--border); }
+.imgBox .meta { flex: 1; min-width: 0; font-size: 11px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imgBox .meta b { display: block; font-size: 12px; color: var(--text); }
+.imgBox .row { margin-top: 6px; }
+.imgBox .row input[type="text"] { flex: 1; min-width: 0; }
+.field.check { flex-direction: row; align-items: center; gap: 6px; }
+.field.check span { font-size: 12px; font-weight: 400; color: var(--text); }
+.field.check > input { width: auto; }
+button[hidden], .btn[hidden] { display: none; }
+
+/* row picker (import from a page with several rows) */
+dialog.rowPicker { position: fixed; inset: 0; margin: auto; width: min(560px, calc(100vw - 32px)); max-height: 80vh; overflow: auto; padding: 16px; color: var(--text); }
+dialog.rowPicker::backdrop { background: rgba(2, 6, 23, .6); }
+.rowList { display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
+.rowItem { display: block; width: 100%; text-align: left; padding: 10px; background: var(--item); border: 1px solid var(--border); border-radius: 10px; font-weight: 400; }
+.rowItem:hover { border-color: var(--accent-2); filter: none; background: var(--hover); }
+.rowHead { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.rowThumbs { display: flex; gap: 6px; }
+.rowThumb { flex: 1; min-width: 0; height: 64px; border-radius: 6px; background: #8f98a8 center/cover no-repeat; border: 1px solid var(--border); position: relative; overflow: hidden; }
+.rowThumb span { position: absolute; inset: auto 0 0 0; padding: 2px 5px; font-size: 10px; line-height: 1.2; color: #fff; background: rgba(2, 6, 23, .7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

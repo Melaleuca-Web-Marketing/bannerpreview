@@ -1,0 +1,15 @@
+{
+  "name": "content-builder-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Preview and check Melaleuca site content (category banners, mix-in ads, hero slides, variable windows): a Chrome extension plus a small local server for the same pages.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/",
+    "build:editor": "npm --prefix banner-editor-src install && npm --prefix banner-editor-src run build"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

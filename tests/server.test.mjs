@@ -1,0 +1,46 @@
+// Run with: npm test
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createToolsServer } from '../server.js';
+
+async function withServer(fn) {
+  const server = createToolsServer();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try { await fn(`http://127.0.0.1:${server.address().port}`); } finally { server.close(); }
+}
+
+test('serves the landing page and the builder pages with their own CSP', async () => {
+  await withServer(async (base) => {
+    for (const p of ['/', '/banner-preview/index.html', '/banner-preview/', '/var-window/index.html', '/banner-preview/app.js', '/shared/builders/render.js']) {
+      const r = await fetch(base + p);
+      assert.equal(r.status, 200, p);
+      assert.match(r.headers.get('content-security-policy'), /style-src 'self' 'unsafe-inline' https:/, p);
+    }
+    const js = await fetch(base + '/banner-preview/app.js');
+    assert.match(js.headers.get('content-type'), /javascript/);
+  });
+});
+
+test('exposes only the page folders: not the manifest, README, dotfiles or the repository', async () => {
+  await withServer(async (base) => {
+    for (const p of ['/manifest.json', '/README.md', '/server.js', '/package.json', '/.env.local', '/.git/config', '/extension/manifest.json', '/new-stamp/index.html', '/popup.html']) {
+      assert.equal((await fetch(base + p)).status, 404, p);
+    }
+  });
+});
+
+test('path traversal is refused', async () => {
+  await withServer(async (base) => {
+    for (const p of ['/banner-preview/../manifest.json', '/banner-preview/%2e%2e/manifest.json', '/shared/..%2f..%2fpackage.json', '/banner-preview/..%5c..%5cpackage.json']) {
+      const r = await fetch(base + p);
+      assert.notEqual(r.status, 200, p);
+    }
+  });
+});
+
+test('only GET and HEAD are allowed', async () => {
+  await withServer(async (base) => {
+    assert.equal((await fetch(base + '/', { method: 'POST' })).status, 405);
+    assert.equal((await fetch(base + '/', { method: 'HEAD' })).status, 200);
+  });
+});
