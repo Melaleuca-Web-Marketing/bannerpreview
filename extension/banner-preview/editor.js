@@ -3,7 +3,7 @@
 // hover info, unknown-class warnings with "did you mean" fixes, tag-balance errors and formatting.
 import {
   EditorState, Compartment, EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter,
-  drawSelection, dropCursor, rectangularSelection, crosshairCursor, highlightSpecialChars, hoverTooltip, placeholder,
+  drawSelection, dropCursor, rectangularSelection, crosshairCursor, highlightSpecialChars, hoverTooltip, placeholder, tooltips,
   defaultKeymap, history, historyKeymap, indentWithTab, html, syntaxHighlighting, HighlightStyle, indentOnInput,
   bracketMatching, foldGutter, foldKeymap, autocompletion, completionKeymap, closeBrackets, closeBracketsKeymap,
   startCompletion, linter, lintGutter, forceLinting, searchKeymap, highlightSelectionMatches, tags, Transaction,
@@ -303,7 +303,9 @@ const highlight = HighlightStyle.define([
 ]);
 
 const theme = EditorView.theme({
-  "&": { height: "100%", fontSize: "12.5px", color: "var(--text)", backgroundColor: "var(--input)" },
+  // Only the editor itself: popups now sit on the page inside a container that carries the same theme class,
+  // and must not pick up the editor's height or background.
+  "&.cm-editor": { height: "100%", fontSize: "12.5px", color: "var(--text)", backgroundColor: "var(--input)" },
   "&.cm-focused": { outline: "none" },
   ".cm-scroller": { fontFamily: "Consolas, 'Cascadia Mono', monospace", lineHeight: "1.6" },
   ".cm-content": { caretColor: "var(--sky)" },
@@ -315,7 +317,10 @@ const theme = EditorView.theme({
   ".cm-matchingBracket": { backgroundColor: "rgba(34,197,94,.25)", outline: "none" },
   ".cm-placeholder": { color: "var(--muted)" },
   ".cm-tooltip": { backgroundColor: "var(--bg-end)", color: "var(--text)", border: "1px solid var(--border)", borderRadius: "8px", boxShadow: "0 10px 30px rgba(0,0,0,.35)" },
-  ".cm-tooltip.cm-tooltip-autocomplete > ul": { fontFamily: "Consolas, 'Cascadia Mono', monospace", maxHeight: "18em", minWidth: "340px" },
+  // The code panel is narrow, so a popup opening under the cursor would sit on the lines you are still writing.
+  // Open it beside the panel instead (over the previews), at the height of the line being typed.
+  ".cm-tooltip.cm-tooltip-autocomplete": { left: "calc(var(--side, 420px) + 8px) !important" },
+  ".cm-tooltip.cm-tooltip-autocomplete > ul": { fontFamily: "Consolas, 'Cascadia Mono', monospace", maxHeight: "13em", minWidth: "340px" },
   ".cm-tooltip.cm-tooltip-autocomplete > ul > li": { padding: "2px 8px", display: "flex", alignItems: "center", gap: "6px" },
   ".cm-tooltip-autocomplete ul li[aria-selected]": { backgroundColor: "rgba(56,189,248,.28)", color: "var(--text)" },
   ".cm-completionDetail": { color: "var(--text-2)", fontStyle: "normal", marginLeft: "auto", paddingLeft: "12px", fontSize: "11px" },
@@ -349,6 +354,9 @@ export function createEditor(parent, { onChange, onSave, placeholderText }) {
     rectangularSelection(), crosshairCursor(), highlightActiveLine(), highlightSelectionMatches(),
     EditorView.lineWrapping, EditorState.tabSize.of(2),
     htmlLang, htmlLang.language.data.of({ autocomplete: classCompletion }),
+    // Popups (suggestions, hover info) live on the page itself rather than inside the editor, so the narrow,
+    // scrolling code panel can't clip them and they can open beside it instead of over the code.
+    tooltips({ parent: document.body, position: "fixed" }),
     autocompletion({
       maxRenderedOptions: 150,
       addToOptions: [{ render: (c) => (c.swatch ? swatch(c.swatch) : null), position: 20 }],

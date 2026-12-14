@@ -2,7 +2,7 @@
 export { EditorState, Compartment, StateEffect, Transaction } from "@codemirror/state";
 export {
   EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection,
-  dropCursor, rectangularSelection, crosshairCursor, highlightSpecialChars, hoverTooltip, placeholder,
+  dropCursor, rectangularSelection, crosshairCursor, highlightSpecialChars, hoverTooltip, placeholder, tooltips,
 } from "@codemirror/view";
 export { defaultKeymap, history, historyKeymap, indentWithTab, selectAll } from "@codemirror/commands";
 export { html, autoCloseTags } from "@codemirror/lang-html";
