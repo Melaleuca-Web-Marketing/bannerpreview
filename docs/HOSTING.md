@@ -38,4 +38,4 @@ Build a new version (`npm run package` in the project) and copy the new files ov
 
 ## Optional: the browser extension
 
-The extension (`content-builder-tools-extension-<version>.zip`) adds the popup tools (Culture Links, SKU jump, New Stamp Audit) and an "Import banner from this tab" button, and makes class suggestions work in the editor. It is not needed for the builders. Chrome loads it from an unpacked folder (Developer mode); for many people, ask your IT team about deploying it through Chrome's managed extensions.
+The extension (`content-builder-tools-extension-<version>.zip`) adds the popup tools (Culture Links, SKU jump, New Stamp Audit) and an "Import banner from this tab" button, and reads the class list for the editor automatically (without it, authors supply the stylesheet once through the **Send to Builder** bookmark). It is not needed for the builders. Chrome loads it from an unpacked folder (Developer mode); for many people, ask your IT team about deploying it through Chrome's managed extensions.

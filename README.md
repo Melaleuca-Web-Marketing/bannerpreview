@@ -44,7 +44,9 @@ Authors don't need Node, a server or the extension. Host the static site once an
 
 chrome://extensions → turn on Developer mode → **Load unpacked** → pick the `extension/` folder. See [extension/README.md](extension/README.md) for every tool.
 
-On localhost the pages keep your saved items in the browser's localStorage for that address and port (the extension has its own storage). Move items between them with **Export** / **Import file**. Two things only the extension does: **Import from tab…** (on localhost use the bookmarklet it offers) and class suggestions in the editor (the browser blocks reading the site's CSS from a localhost page).
+On localhost the pages keep your saved items in the browser's localStorage for that address and port (the extension has its own storage). Move items between them with **Export** / **Import file**. One thing only the extension does: **Import from tab…** (on localhost use the bookmarklet it offers).
+
+**Class suggestions** (autocomplete, hover details, the right-click size menu such as `pl-20` → `pl-24`, and Ctrl+Alt+↑/↓) need the site's stylesheet, which a web page can't read directly (the extension can). Supply it once and it is remembered in the browser: click the **Send to Builder** bookmark on any melaleuca.com page (it sends the stylesheet along with the banners), or use **Load class list…** under the Copy box and choose a saved copy of `app.css`.
 
 ## Using it with an AI agent
 

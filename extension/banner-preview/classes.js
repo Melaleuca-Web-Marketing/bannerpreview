@@ -67,18 +67,11 @@ function classify(e) {
   if (e.summary.length > 70) e.summary = e.summary.slice(0, 68) + "…";
 }
 
-/** Fetches and indexes the stylesheets. Returns Map<className, {name, kind, summary, swatch?, rules[]}>. */
-export async function loadClassIndex(urls) {
+/** Indexes stylesheet text (e.g. app.css read some other way than fetch). Returns the same Map as loadClassIndex. */
+export function classIndexFromText(...texts) {
   const index = new Map();
   let loaded = 0;
-  for (const url of urls) {
-    if (/fonts\.googleapis|typekit/.test(url)) continue; // font kits define no classes
-    let text;
-    try {
-      const r = await fetch(url, { cache: "force-cache", credentials: "omit" });
-      if (!r.ok) continue;
-      text = await r.text();
-    } catch { continue; }
+  for (const text of texts) {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(text.replace(/@import[^;]+;/g, ""));
     walk(sheet.cssRules, "", index);
@@ -87,6 +80,19 @@ export async function loadClassIndex(urls) {
   for (const e of index.values()) classify(e);
   index.loadedSheets = loaded;
   return index;
+}
+
+/** Fetches and indexes the stylesheets. Returns Map<className, {name, kind, summary, swatch?, rules[]}>. */
+export async function loadClassIndex(urls) {
+  const texts = [];
+  for (const url of urls) {
+    if (/fonts\.googleapis|typekit/.test(url)) continue; // font kits define no classes
+    try {
+      const r = await fetch(url, { cache: "force-cache", credentials: "omit" });
+      if (r.ok) texts.push(await r.text());
+    } catch { /* unreachable or blocked: skip it */ }
+  }
+  return classIndexFromText(...texts);
 }
 
 // ---- scales: classes that set the same thing at the same breakpoint ---------------------------------

@@ -16,7 +16,7 @@ You do not need to install anything. Open the address you were given (ask your t
 ## Build and check a banner
 
 1. **Start from a banner or make a new one.** Use the dropdown at the top left to pick a saved banner, or **New** to start another.
-2. **Paste your copy** into the *Copy* box (the HTML that goes inside the banner). **Format** tidies it without changing how it looks.
+2. **Paste your copy** into the *Copy* box (the HTML that goes inside the banner). **Format** tidies it without changing how it looks. Type inside `class="…"` for suggestions, and **right-click a class** (for example `pl-20`) to see the sizes above and below it and try them.
 3. **Choose the layout** under *Template & layout*: banner height, content width, and where the text sits.
 4. **Add the background images** under *Background images*: paste each image's web address, or drop the file in. Desktop, tablet and mobile each have their own.
 5. **Read the previews.** Each tile is one screen width. Every tile shows **Clear** or a warning. Common warnings:
@@ -47,6 +47,6 @@ If nothing opens, allow pop-ups for melaleuca.com in Chrome (the icon at the rig
 | The preview boxes are empty or unstyled | Check you are on the company network or VPN, then reload the page. |
 | The bookmark does nothing | Allow pop-ups for melaleuca.com, and make sure the bookmark came from this tool's **Import from tab…** window. |
 | Your saved banners are missing | You are probably on a different address or browser. Open the one you used before, or use **Import file**. |
-| Class name suggestions don't appear | They only work with the optional browser extension; the tool works fine without them. |
+| Class suggestions or the right-click size menu are missing (under the Copy box it says *Class suggestions are off*) | Click **Send to Builder** in your bookmarks while on any melaleuca.com page, or click **Load class list…** and follow the steps. You only need to do this once; the tool remembers it. |
 
 Questions or problems: contact the person who set this up for your team.

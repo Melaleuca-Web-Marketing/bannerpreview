@@ -8,8 +8,9 @@ import { analyze, drawOverlay, waitForAssets } from "./analyze.js";
 import { lint } from "./lint.js";
 import { extractBanners } from "./extract.js";
 import { createEditor, setClassIndex } from "./editor.js";
-import { loadClassIndex, prefixInfo, KIND_LABELS } from "./classes.js";
-import { toolOfBanner, projectFromBanner, sanitizeBanners, isSiteOrigin, bookmarkletHref } from "./import-data.js";
+import { prefixInfo, KIND_LABELS } from "./classes.js";
+import { setupClassIndex } from "./class-css.js";
+import { toolOfBanner, projectFromBanner, sanitizeBanners, sanitizeCss, isSiteOrigin, bookmarkletHref } from "./import-data.js";
 import { installAgentApi } from "./agent-api.js";
 
 const $ = (id) => document.getElementById(id);
@@ -1568,19 +1569,24 @@ async function importFound(found) {
   toast("Imported from " + host + (otherIds.length ? `. The page also has ${otherIds.map((id) => TOOLS[id].badge.toLowerCase() + "s").join(" and ")}.` : ""));
 }
 
-/** Banners posted by the bookmarklet from a live melaleuca.com page. */
+/** Banners (and the site's stylesheet) posted by the bookmarklet from a live melaleuca.com page. */
 let lastImportId = "";
 function bindImportMessages() {
-  window.addEventListener("message", (e) => {
+  window.addEventListener("message", async (e) => {
     const d = e.data;
-    if (!isSiteOrigin(e.origin) || !d || d.type !== "ctt-import") return;
-    if (e.source && d.id) e.source.postMessage({ type: "ctt-ack", id: d.id }, e.origin); // stops the bookmarklet's retries
+    if (!isSiteOrigin(e.origin) || !d || (d.type !== "ctt-ping" && d.type !== "ctt-import")) return;
+    if (e.source && d.id) e.source.postMessage({ type: "ctt-ack", id: d.id }, e.origin); // "ready" for a ping, "got it" for the import
+    if (d.type !== "ctt-import") return;
     if (d.id && d.id === lastImportId) return;
     lastImportId = d.id || "";
-    const found = sanitizeBanners(d.banners);
-    if (!found.length) return toast("The page sent nothing the builder could import.");
     window.focus();
-    importFound(found);
+    const css = sanitizeCss(d.css);
+    if (css && classCss) {
+      try { const n = await classCss.applyText(css, "live site"); toast(`Class list updated (${n.toLocaleString()} classes).`); } catch (err) { toast("Couldn't read the site's stylesheet: " + err.message); }
+    }
+    const found = sanitizeBanners(d.banners);
+    if (found.length) importFound(found);
+    else if (!css) toast("The page sent nothing the builder could import.");
   });
 }
 
@@ -1642,19 +1648,12 @@ function choose(title, items, body = null) {
 }
 
 // ---- brand classes (autocomplete + reference) --------------------------------------------
+let classCss = null; // { applyText } once the class list is set up (the bookmarklet can hand it the live stylesheet)
 async function loadClasses() {
-  const status = $("classStatus");
-  status.textContent = "Reading app.css…";
-  const idx = await loadClassIndex(S.stylesheets).catch(() => null);
-  if (!idx || !idx.size) {
-    status.textContent = "Couldn't read the stylesheet, so class suggestions are off.";
-    return;
-  }
-  classIdx = idx;
-  setClassIndex(idx);
-  const base = [...idx.keys()].filter((k) => !k.includes(":")).length;
-  status.textContent = `${base.toLocaleString()} classes from app.css`;
-  status.title = "Type inside class=\"…\" for suggestions (Ctrl+Space to open them). Hover a class to see its CSS.";
+  classCss = await setupClassIndex({
+    statusEl: $("classStatus"), urls: S.stylesheets,
+    apply: (idx) => { classIdx = idx; setClassIndex(idx); },
+  });
 }
 
 const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true });

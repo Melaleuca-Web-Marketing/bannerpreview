@@ -4,7 +4,7 @@
 import { kvGet, kvSet, DEFAULT_SETTINGS, loadSettings, saveSettings } from "./store.js";
 import { SIZES, POS_X, POS_Y, SIZE_PX, DEFAULT_CONTENT, buildDoc, exportHtml, exportCss, pick, textOf, esc } from "./render.js";
 import { createEditor, setClassIndex } from "../banner-preview/editor.js";
-import { loadClassIndex } from "../banner-preview/classes.js";
+import { setupClassIndex } from "../banner-preview/class-css.js";
 import { formatHtml } from "../banner-preview/format.js";
 import { analyzeRow as analyze } from "./analyze.js";
 import { installAgentApi } from "./agent-api.js";
@@ -594,12 +594,7 @@ function renderCode() {
 }
 
 async function loadClasses() {
-  const status = $("classStatus");
-  status.textContent = "Reading app.css…";
-  const idx = await loadClassIndex(S.stylesheets).catch(() => null);
-  if (!idx || !idx.size) { status.textContent = "Couldn't read the stylesheet, so class suggestions are off."; return; }
-  setClassIndex(idx);
-  status.textContent = `${[...idx.keys()].filter((k) => !k.includes(":")).length.toLocaleString()} classes from app.css`;
+  await setupClassIndex({ statusEl: $("classStatus"), urls: S.stylesheets, apply: (idx) => setClassIndex(idx), bookmarkletHint: false });
 }
 
 function initCode() {

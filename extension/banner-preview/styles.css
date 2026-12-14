@@ -309,3 +309,11 @@ dialog::backdrop { background: rgba(2, 6, 23, .6); }
 .bmHelp li { margin-bottom: 6px; }
 .bmLink { display: inline-block; padding: 3px 12px; border-radius: 999px; font-weight: 700; text-decoration: none; cursor: grab;
   background: linear-gradient(135deg, var(--accent, var(--green)), var(--accent-dark, #16a34a)); color: var(--accent-ink, #04130a); }
+
+/* ---- Load class list dialog ---- */
+dialog.cssDlg { max-width: 520px; padding: 16px 18px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+dialog.cssDlg::backdrop { background: rgba(0, 0, 0, .55); }
+dialog.cssDlg h3 { margin: 0 0 8px; }
+dialog.cssDlg ol { padding-left: 20px; }
+dialog.cssDlg li { margin-bottom: 8px; }
+dialog.cssDlg code { word-break: break-all; }

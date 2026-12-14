@@ -68,9 +68,15 @@ export function sanitizeBanners(list) {
 }
 
 // ---- the bookmarklet -------------------------------------------------------------------------
+/** The stylesheet text a page may send (used only to build the class list, never applied to the page). */
+export function sanitizeCss(css) {
+  const text = css && typeof css === "object" ? css.text : "";
+  return typeof text === "string" && text.length > 1000 && text.length < 20e6 && text.includes("{") ? text : "";
+}
+
 /**
- * A javascript: URL that, run on a melaleuca.com page, reads the banners on it and sends them to the builder
- * page at builderUrl (opening it if needed). extractorSource is the text of extract.js.
+ * A javascript: URL that, run on a melaleuca.com page, reads the banners on it plus the site's stylesheet and sends them to
+ * the builder page at builderUrl (opening it if needed). extractorSource is the text of extract.js.
  */
 export function bookmarkletHref(builderUrl, extractorSource) {
   const extractor = extractorSource.replace(/^\s*export\s+/m, "");
@@ -78,17 +84,23 @@ export function bookmarkletHref(builderUrl, extractorSource) {
 ${extractor}
 const BUILDER = ${JSON.stringify(builderUrl)};
 const banners = extractBanners();
-if (!banners.length) { alert("No banners, hero slides or mix-in ads found on this page."); return; }
 const win = window.open(BUILDER, "ctt-builder");
 if (!win) { alert("Your browser blocked the Builder window. Allow pop-ups for this site, then click again."); return; }
 const origin = new URL(BUILDER).origin;
 const id = String(Date.now());
-let acked = false, tries = 0;
-window.addEventListener("message", (e) => { if (e.origin === origin && e.data && e.data.type === "ctt-ack" && e.data.id === id) acked = true; });
-const timer = setInterval(() => {
-  if (acked || ++tries > 100) { clearInterval(timer); if (!acked) alert("The Builder didn't respond. Is the builder server running (npm start)?"); return; }
-  win.postMessage({ type: "ctt-import", id, banners }, origin);
-}, 300);
+const cssUrl = [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.href).find((h) => h.includes("/productstore/css/app.css"));
+const gotCss = cssUrl ? fetch(cssUrl, { credentials: "same-origin" }).then((r) => (r.ok ? r.text() : "")).catch(() => "") : Promise.resolve("");
+gotCss.then((text) => {
+  if (!banners.length && !text) { alert("No banners, hero slides or mix-in ads found on this page."); win.close(); return; }
+  const payload = { type: "ctt-import", id, banners, css: text ? { url: cssUrl, text } : null };
+  let ready = false, tries = 0, sent = false;
+  window.addEventListener("message", (e) => { if (e.origin === origin && e.data && e.data.type === "ctt-ack" && e.data.id === id) ready = true; });
+  const timer = setInterval(() => {
+    if (sent || ++tries > 100) { clearInterval(timer); if (!sent) alert("The Builder didn't respond. Is the builder server running?"); return; }
+    if (ready) { sent = true; win.postMessage(payload, origin); return; }
+    win.postMessage({ type: "ctt-ping", id }, origin);
+  }, 300);
+});
 })();`;
   return "javascript:" + encodeURIComponent(code);
 }

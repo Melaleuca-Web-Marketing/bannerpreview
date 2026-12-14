@@ -217,7 +217,7 @@ The repository includes a small local server that serves the builder pages as or
 | Variable windows | `http://localhost:3100/var-window/index.html` |
 
 They are the same files as the extension's pages. Differences on localhost: saved items live in the browser's localStorage for that address and port
-(move them with **Export** / **Import file**), class suggestions are off (the browser blocks reading the site's CSS), and **Import from tab** isn't
+(move them with **Export** / **Import file**), class suggestions need the stylesheet supplied once (the **Send to Builder** bookmark sends it, or use **Load class list…** under the Copy box; it is remembered), and **Import from tab** isn't
 available (use the bookmarklet below).
 
 **Agents.** Each page defines `window.contentBuilders`, so an agent that can run JavaScript in the page (Claude in Chrome's `javascript_tool`) can
