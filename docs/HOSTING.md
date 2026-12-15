@@ -32,9 +32,110 @@ That's all. It does not need a particular web server: IIS, nginx, Apache, an Azu
 2. Open **Variable windows**. It should show a row of windows without errors.
 3. If a tile is blank, check the browser's developer console (F12): a blocked request usually names the header or content type that is the problem.
 
-## Updating
 
-Build a new version (`npm run package` in the project) and copy the new files over the old ones. People's saved banners are not affected, because they live in their browsers.
+## Updating the existing Nginx deployment
+
+Use the server checkout at `$HOME/apps/bannerpreview` and keep the existing URL ending in `/content-builders/`. Run one deployment at a time. Routine updates replace only the static files; there is no npm install, Node service, PM2 restart, or Nginx reload.
+
+### 1. Fetch, test, and build as the deploy user
+
+Run this after the approved change is on `main`. If the checkout has changes or Git cannot fast-forward it, stop and investigate; don't reset the checkout.
+
+```bash
+(
+  set -euo pipefail
+  cd "$HOME/apps/bannerpreview"
+  [[ "$(git branch --show-current)" == main && -z "$(git status --porcelain)" ]] ||
+    { echo "Expected a clean main checkout. No changes made."; exit 1; }
+  git pull --ff-only origin main
+  git log -1 --oneline
+  npm test
+  npm run build:site
+  test -f dist/site/index.html
+  test -f dist/site/banner-preview/index.html
+  test -f dist/site/var-window/index.html
+)
+```
+
+### 2. Publish the new build and keep the previous one
+
+Only publish `dist/site/`, not the Git checkout or the extension. The commands below stage the new files beside the live directory and move the old directory out of the route before switching. The two renames can cause a brief gap; run this during a quiet period.
+
+```bash
+(
+  set -euo pipefail
+  src="$HOME/apps/bannerpreview/dist/site"
+  live=/usr/share/nginx/content-builders
+
+  test -f "$src/index.html"
+  test -f "$src/banner-preview/index.html"
+  test -f "$src/var-window/index.html"
+  [[ -z "$(find "$src" ! -type d ! -type f -print -quit)" ]] ||
+    { echo "Unexpected file type in build output."; exit 1; }
+  sudo test -d "$live"
+  sudo test ! -L "$live"
+
+  stage=$(sudo mktemp -d /usr/share/nginx/.content-builders-deploy.XXXXXXXX)
+  printf 'Previous build will be kept at: %s/previous\n' "$stage"
+  sudo install -d -m 0755 -- "$stage/next"
+  sudo cp -R -- "$src/." "$stage/next/"
+  sudo chmod -R u=rwX,go=rX -- "$stage/next"
+
+  sudo mv -T -- "$live" "$stage/previous"
+  if ! sudo mv -T -- "$stage/next" "$live"; then
+    sudo mv -T -- "$stage/previous" "$live"
+    echo "Publish failed; previous build restored."
+    exit 1
+  fi
+  if test -x /usr/sbin/restorecon; then
+    sudo /usr/sbin/restorecon -R "$live"
+  fi
+)
+```
+
+### 3. Verify or roll back
+
+Open the existing HTTPS URL in your browser. Check that the bare path redirects to the trailing-slash URL, all four cards appear, and **Category banner** and **Variable windows** render styled previews. Check the browser console and network tab if images or styles fail. Keeping the URL stable preserves browser-saved banners.
+
+If the new build fails those checks, restore the directory printed in step 2. The commands preserve the failed build for inspection.
+
+```bash
+(
+  set -euo pipefail
+  live=/usr/share/nginx/content-builders
+  previous=/usr/share/nginx/.content-builders-deploy.REPLACE_ME/previous
+  sudo test -f "$previous/index.html"
+  sudo test ! -L "$previous"
+  sudo test -d "$live"
+  sudo test ! -L "$live"
+
+  failed=$(sudo mktemp -d /usr/share/nginx/.content-builders-failed.XXXXXXXX)
+  sudo mv -T -- "$live" "$failed/site"
+  if ! sudo mv -T -- "$previous" "$live"; then
+    sudo mv -T -- "$failed/site" "$live"
+    exit 1
+  fi
+  if test -x /usr/sbin/restorecon; then
+    sudo /usr/sbin/restorecon -R "$live"
+  fi
+)
+```
+
+### Nginx route reference (initial setup only)
+
+The location pair belongs inside the existing HTTPS server block. Back up the shared config, run `sudo nginx -t`, and reload only when adding or changing the route. Do not change shared security headers to troubleshoot a preview problem.
+
+```nginx
+location = /content-builders {
+    return 308 /content-builders/;
+}
+
+location ^~ /content-builders/ {
+    root /usr/share/nginx;
+    index index.html;
+    autoindex off;
+}
+```
 
 ## Optional: the browser extension
 
