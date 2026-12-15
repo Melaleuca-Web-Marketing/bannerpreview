@@ -5,6 +5,7 @@ import { kvGet, kvSet, DEFAULT_SETTINGS, loadSettings, saveSettings } from "./st
 import { SIZES, POS_X, POS_Y, SIZE_PX, DEFAULT_CONTENT, buildDoc, exportHtml, exportCss, pick, textOf, esc } from "./render.js";
 import { createEditor, setClassIndex } from "../banner-preview/editor.js";
 import { setupClassIndex } from "../banner-preview/class-css.js";
+import { viewportWidth } from "../banner-preview/viewport.js";
 import { formatHtml } from "../banner-preview/format.js";
 import { analyzeRow as analyze } from "./analyze.js";
 import { installAgentApi } from "./agent-api.js";
@@ -663,7 +664,7 @@ function renderPreview() {
     const frame = el("div", { style: `width:${d.width * scale}px;overflow:hidden` }, scaler);
     const tile = el("div", { className: "tile" }, head, frame, issues);
     const iframe = el("iframe", { width: d.width, height: 200, title: d.name + " " + d.width });
-    iframe.style.width = d.width + "px";
+    iframe.style.width = viewportWidth(d.width) + "px"; // exact viewport for the site's media queries (see viewport.js)
     scaler.append(iframe);
     box.append(tile);
     iframe.addEventListener("load", async () => {

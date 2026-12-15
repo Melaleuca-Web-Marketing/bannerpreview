@@ -10,6 +10,7 @@ import { extractBanners } from "./extract.js";
 import { createEditor, setClassIndex } from "./editor.js";
 import { prefixInfo, KIND_LABELS } from "./classes.js";
 import { setupClassIndex } from "./class-css.js";
+import { viewportWidth } from "./viewport.js";
 import { toolOfBanner, projectFromBanner, sanitizeBanners, sanitizeCss, isSiteOrigin, bookmarkletHref } from "./import-data.js";
 import { installAgentApi } from "./agent-api.js";
 
@@ -285,7 +286,8 @@ function sizeTile(t, measure = true) {
   const doc = t.ready && t.iframe.contentDocument;
   if (measure && doc && doc.body) t.height = Math.min(2400, Math.max(60, Math.ceil(doc.body.getBoundingClientRect().height)));
   const s = (t.scale = scaleFor(t.width));
-  Object.assign(t.iframe.style, { width: t.width + "px", height: t.height + "px", transform: `scale(${s})` });
+  // The frame is sized so its media queries see t.width exactly, even with fractional display scaling (see viewport.js).
+  Object.assign(t.iframe.style, { width: viewportWidth(t.width) + "px", height: t.height + "px", transform: `scale(${s})` });
   Object.assign(t.wrap.style, { width: Math.round(t.width * s) + "px", height: Math.round(t.height * s) + "px" });
   t.scaleEl.textContent = s < 0.995 || s > 1.005 ? Math.round(s * 100) + "%" : "";
   if (t.below) drawDesign(t); // the "below" image lives outside the frame, so it follows the tile scale
