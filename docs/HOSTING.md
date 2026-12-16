@@ -17,11 +17,11 @@ That's all. It does not need a particular web server: IIS, nginx, Apache, an Azu
 
   ```
   default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https:;
-  img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https:;
+  img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: data:;
   base-uri https:; frame-ancestors 'self'
   ```
 
-  Without any CSP header the tools work as they are.
+  `data:` in `connect-src` matters: importing an exported banner re-creates its uploaded images from data embedded in the file, and without it they are silently lost. Without any CSP header the tools work as they are.
 - **HTTPS is recommended** (plain HTTP also works).
 - **Keep the address stable.** Browsers keep each person's saved banners per web address (including the port). If the address changes, their saved items will not appear at the new one. They can use **Export** before and **Import file** after, but it's easier not to move it.
 - **The reader needs access to www.melaleuca.com** from their browser (company network or VPN), because the previews show the live site's real styling and images.

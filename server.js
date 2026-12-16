@@ -27,7 +27,9 @@ const CSP = [
   "style-src 'self' 'unsafe-inline' https:",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https:",
-  "connect-src 'self' https:",
+  // data: here is only for fetch(data:…), which re-creates an exported item's uploaded images on import. Without it,
+  // importing a file with uploaded images silently loses them. It cannot reach the network.
+  "connect-src 'self' https: data:",
   "frame-src 'self' blob: data:",
   "object-src 'none'",
   "base-uri https:",

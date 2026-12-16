@@ -21,6 +21,17 @@ test('serves the landing page and the builder pages with their own CSP', async (
   });
 });
 
+test('the policy lets an exported banner be imported with its images, and keeps images to the CDN and this server', async () => {
+  await withServer(async (base) => {
+    const csp = (await fetch(base + '/banner-preview/index.html')).headers.get('content-security-policy');
+    const directive = (name) => (csp.match(new RegExp(`${name} ([^;]*)`)) || [, ''])[1].split(' ');
+    // Import re-creates uploaded images with fetch(data:...), which connect-src must allow.
+    assert.ok(directive('connect-src').includes('data:'), 'connect-src needs data: or importing loses uploaded images');
+    // Images: this server, embedded data, uploaded files (blob:) and https (the CDN). Not plain http or localhost.
+    assert.deepEqual(directive('img-src').sort(), ["'self'", 'blob:', 'data:', 'https:']);
+  });
+});
+
 test('exposes only the page folders: not the manifest, README, dotfiles or the repository', async () => {
   await withServer(async (base) => {
     for (const p of ['/manifest.json', '/README.md', '/server.js', '/package.json', '/.env.local', '/.git/config', '/extension/manifest.json', '/new-stamp/index.html', '/popup.html']) {
