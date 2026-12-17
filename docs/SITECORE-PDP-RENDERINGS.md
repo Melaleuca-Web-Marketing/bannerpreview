@@ -173,3 +173,20 @@ Folder `.../Pets/Hip and Joint Soft Chews` is `{3D5D47F1-D362-4023-B78B-945FC165
 | Daily Joint text | 04 - CB RTE - Daily Joint Support | `{9F0AF699-6A80-4D08-A19F-6AC6FD0BE65C}` |
 
 Hip & Joint hero layout differs from Gut Health: image LEFT, text RIGHT, no `MobileSwap`, no `No Mobile Image` (as in `pdp-builds/coco-lala-hip-joint/build.mjs`); the hero image uses `Use Hidden Instead of Opacity=1`.
+
+## Advanced Skin Support datasources (en-US)
+
+Folder `.../Pets/Advanced Skin Support` is `{FF07C213-C6B8-482D-9897-2E8582AD7293}`.
+
+| Block | Item | ID |
+|---|---|---|
+| Hero CB1 | 01 - CB1 - Healthy Skin | `{D29384A3-1B35-4842-8458-46CA1D25CB8F}` |
+| Hero image | 01 - CB Image - hero (header-60293 `{A1802F30-FCB5-EF84-650D-631250EE388B}`, mobile `{60812142-CF63-3CB7-4335-9173C8BAD24D}`) | `{C935C10E-7934-4688-8E83-154B14B041CA}` |
+| Hero text | 02 - CB RTE - Healthy Skin | `{E4BBADDD-6F67-458E-BBF1-494BDDE1B736}` |
+| Daily Skin CB1 | 03 - CB1 - Daily Skin Support | `{AF785382-8D30-4346-AE76-F03B669EE034}` |
+| Daily Skin image | 03 - CB Image - Daily Skin Support (benefit-60293 `{AAAB81E2-6653-CD1E-81EF-62F0AEE84356}`, mobile `{37EA06B3-5952-5402-DB59-8B5E9A3D9073}`) | `{1852A6A5-7D16-4899-819B-B595CBB986FB}` |
+| Daily Skin text (dosing list) | 04 - CB RTE - Daily Skin Support | `{91D1BE64-4F6C-455B-8569-8FCE1062D349}` |
+| Icon strip BLC (3 icons) | 02 - BLC - Icon Strip (copy of the shared one, Veterinarian item deleted) | `{9E5F4DD9-F806-4BE6-A93F-6159764496AF}` |
+| Icon strip items | No Artificial Colors or Dyes, No Artificial Flavors, Science-Backed Formula | `{824DC636-9DCB-4B7C-AA6E-F1E9B6FED1DF}`, `{B511C4AD-74AE-4AE1-99E3-CE7F172B464F}`, `{9123CFC4-DF61-4CDC-9F96-5C78081DC0E2}` |
+
+Skin Support hero is text LEFT, image RIGHT with `MobileSwap=1` (like Gut Health). Its icon strip BLC uses `Columns={3}` instead of 4 (3 Column `{E2582149-126A-4561-B302-047357DE55A3}`).
