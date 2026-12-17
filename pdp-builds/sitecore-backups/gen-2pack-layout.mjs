@@ -54,7 +54,7 @@ for (const ds of ["{E8904DC0-52B4-4B31-9652-992855C1D6EF}", "{C2B27EA0-CA01-4BC3
 // 5. Bundle (shared): text on the left, photo on the right (picture at every width), light blue.
 const bundle = add({ id: R.cb1, ds: "{FFC4B61C-013D-498B-99BA-141943E3C1E1}", ph: root, par: { LayoutGrid: V.grid5050, MobileSwap: "1", "Remove Default Padding": "1", "Remove Vertical Padding": "1", "No Mobile Image": "1", Color: BLUE } });
 add({ id: R.cbrte, ds: "{E991D2B3-C325-4414-93A5-89F5B8819997}", ph: child(bundle, "contentblock-left") });
-add({ id: R.cbi, ds: "{4ECF96EA-A79C-44BA-9DCE-557E45BA0FCA}", ph: child(bundle, "contentblock-right"), par: { "No Desktop Image": "1", "Use Hidden Instead of Opacity": "1" } });
+add({ id: R.cbi, ds: "{4ECF96EA-A79C-44BA-9DCE-557E45BA0FCA}", ph: child(bundle, "contentblock-right"), par: null }); // picture mode: no parameters (ticking No Desktop Image / Use Hidden hides the picture at md and up)
 
 const xml = `<r xmlns:p="p" xmlns:s="s" p:p="1"><d id="${DEVICE}">` + rows.map((r, i) => {
   const pos = i === 0 ? `p:before="*"` : `p:after="r[@uid='${r.after}']"`;
