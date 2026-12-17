@@ -69,15 +69,20 @@ Under `/sitecore/system/Settings/Project/Common/Presentation/Benefits/` (Unicorn
 | Parameter | Option | ID |
 |---|---|---|
 | LayoutGrid (CB1) | 50-50 | `{DED5250D-86F2-4A21-84BF-2FCBFB48F803}` |
+| LayoutGrid (CB1) | 40-60 | `{5A67D324-E127-4217-81CB-FD9B71F48316}` |
+| LayoutGrid (CB1) | 60-40 | `{DC577E4C-A9A9-4004-A13F-2B9BF5067341}` |
+| LayoutGrid (CB1) | 30-70 | `{9747B4ED-90A4-4512-9319-FE12FEA913C9}` |
+| LayoutGrid (CB1) | 70-30 | `{5D811E56-BCCF-4676-B150-C6B77B3C78DD}` |
 | Columns | 2 | `{C1231C72-3E59-46BA-88E9-51F6381C05CD}` |
 | Columns | 3 | `{E2582149-126A-4561-B302-047357DE55A3}` |
 | Columns | 4 | `{63612555-71AA-44DB-B96F-1B5FFC01C875}` |
+| Columns | 5 | `{712D293D-E390-4417-8A70-A0F193FFF643}` |
 | Orientation | Horizontal | `{D3783D1A-1789-4469-9016-C863FF5063BB}` |
 | Orientation | Vertical (stacks images full width, avoid) | `{138E0B80-DD40-4A52-BC20-737C610B9827}` |
 | Preferred | Preferred | `{FC9DF305-E1EF-455A-8384-F3634AA6D385}` |
 | ImageAlignment | Center | `{3D1A8116-49E4-46ED-B8EE-660ECBBA6B8F}` |
 
-Not collected yet: other LayoutGrid options (40-60, 60-40, 30-70, 70-30), 5 Column, ImageAlignment Left/Right, padding and margin options. Read them from the items in Content Editor (`fo={GUID}`) when needed.
+LayoutGrid options live under `/sitecore/system/Settings/Project/Common/Presentation/Layout Grid/`. ImageAlignment has only Center. Not collected yet: padding and margin options. Read them from the items in Content Editor (`fo={GUID}`) when needed.
 
 ## 2-Pack (en-US) datasources
 
