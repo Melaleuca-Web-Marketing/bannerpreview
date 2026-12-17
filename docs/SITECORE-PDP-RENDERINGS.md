@@ -219,3 +219,19 @@ Folder `.../Pets/Pet Bandana` is `{1092BBFA-843A-4EA7-913B-B9ED63272551}`. No ic
 | Style list items | 01 - BI - Sizes (benefit-11560-01 `{34510DE6-F540-EC1D-1E12-5BB3DC6F506B}`), 02 - BI - Pattern (benefit-11560-02 `{4675DC9B-4E53-69F8-07A3-820AF6BE4142}`) | `{B52A1BD1-A78B-4973-87C6-3795E271917E}`, `{F8C2056C-D9E1-4939-80A9-18C3ADEAFB4C}` |
 
 Layout: hero text LEFT, image RIGHT, `MobileSwap=1`. Style list BLC: `Columns={2}` (`{C1231C72-3E59-46BA-88E9-51F6381C05CD}`), `Color=#E2DFD9` (beige), no Orientation (builder used the default). Benefit Item fields: `CTA` (cleared on the copies), `Description`, `Image`.
+
+## Complete Pet Wellness Bundle datasources (en-US)
+
+Folder `.../Pets/Complete Pet Wellness Bundle` is `{1DB50F87-4E86-495F-BA6D-2FE287A277E2}`. Only a hero and the What's Included list (no icon strip, Pet Care or bundle block). Needs the page theme `{0F2E9B21-B169-4E3F-8484-C4DEF07D5A87}`.
+
+| Block | Item | ID |
+|---|---|---|
+| Hero CB1 | 01 - CB1 - All-New Pet Favorites | `{3ACA7D1B-4E24-4325-9713-D6A2DCABB0E8}` |
+| Hero image | 01 - CB Image - hero (header-64300 `{98843742-DB4A-5424-2E2A-B72DA44AD4BC}`, mobile `{EB93B64E-AA52-47F2-DED8-AAC8E12868B1}`) | `{54864026-86B3-4665-BC63-F9000CCCEFD5}` |
+| Hero text | 02 - CB RTE - All-New Pet Favorites | `{D08FB5E5-9935-4019-9C95-E8FE9B2E8619}` |
+| What's Included BLC | 03 - BLC - Whats Included (copy of the 2-Pack list) | `{49E14F16-6A4C-4341-9840-504A5C21690A}` |
+| Items in order | Gut Health, Hip and Joint, Skin Support, Travel Set, Pet Bandana | `{F246DB51-31BA-4391-9AD8-C56951A9EBAB}`, `{691AFF17-8716-4ADB-93AB-DDB6DB1474A1}`, `{95B4E306-C297-4A7A-AF81-83A16BF83DFF}`, `{6B913370-669D-4DF6-BFFE-822D490EF77A}`, `{5E0DA23D-B3CD-431B-9FCE-30385A6D5FAF}` |
+
+Media: 60293h-01-enus `{895C55CD-F5A4-EE89-37AE-FD98A2C41CDC}`, 11559h-01-enus `{DD42BFEB-1288-A3EC-D441-8876470815FF}`, bandana-group-h-01-enus `{B56450AB-3E3A-A480-568D-12289EC26A58}`. The three new list items are copies of the Gut Health item with CTA cleared. Item order in the list follows the tree (sort order by creation); check it on the page.
+
+Layout: hero text LEFT, image RIGHT, `MobileSwap=1`; list BLC `Columns={2}`, `Orientation={Horizontal}`, `Preferred={Preferred}`.
