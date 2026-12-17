@@ -1,0 +1,134 @@
+# Sitecore PDP renderings: full ID reference
+
+Everything needed to hand-build or generate the **Final renderings** XML of a Product Detail Page (dep2). All IDs are complete. The working generator is `pdp-builds/sitecore-backups/gen-2pack-layout.mjs`; the verified output is `2pack-final-renderings-v2-flat.xml` in the same folder.
+
+## Layout XML
+
+Page item field: Final renderings. Device `{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}`.
+
+```
+<r xmlns:p="p" xmlns:s="s" p:p="1"><d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+  <r uid="{NEW-GUID}" p:before="*" | p:after="r[@uid='{PREVIOUS-UID}']"
+     s:ds="{datasource item}" s:id="{rendering id}" s:par="Name=value&amp;Name2=value2" s:ph="{placeholder}" />
+</d></r>
+```
+
+- First rendering uses `p:before="*"`, each next one `p:after="r[@uid='{previous}']"`.
+- `s:par`: parameter **names keep literal spaces** (`Remove Default Padding=1`). `%20` in a name is mangled to `_20` and silently ignored. Values are URL-encoded (`{GUID}` becomes `%7BGUID%7D`, `#` becomes `%23`). In the XML attribute the separator `&` is written `&amp;`.
+- Omit `s:par` when a rendering takes no parameters.
+- Placeholders (about-product is `{22D51BE0-5B38-4088-A8F8-DB2AE7D9AF11}`):
+  - top level: `/main/about-product-{22D51BE0-5B38-4088-A8F8-DB2AE7D9AF11}-0`
+  - CB1 children: `<top>/contentblock-left-{CB1 uid}-0`, `<top>/contentblock-right-{CB1 uid}-0`
+  - Benefit List Container children: `<top>/benefit-item-{BLC uid}-0`
+  - Width Control Container children (only if nested): `<top>/width-control-container-items-{WCC uid}-0`
+- Flat (no Width Control Container) was tested and renders fine.
+- Saving: the page needs the required **Product** field filled, otherwise Content Editor shows a "critical errors" dialog that must be confirmed (OK) or the save does nothing.
+- Page `Themes` for Coco & Lala: `{0F2E9B21-B169-4E3F-8484-C4DEF07D5A87}` (Benefit List Enhancement with IMG Background).
+
+## Rendering IDs
+
+| Rendering | ID |
+|---|---|
+| Width Control Container | `{98028B02-C140-4AF9-9F47-1F056F3D026C}` |
+| Content Block 1 (CB1) | `{67AC613B-B077-4A1A-A288-DD969A08CC19}` |
+| Content Block Image | `{1B4D8946-167F-4391-BC0C-B1CE38DB7568}` |
+| Content Block RTE | `{86158159-E286-47CB-B7E1-5522E12AD7CA}` |
+| Benefit List Container (BLC) | `{C564BAE4-E4E4-421D-B1EB-2DABECDF2CFD}` |
+| Benefit Item | `{99BABDC2-A056-4DAE-952B-0BF5A2836FF5}` |
+| Full Width Banner | `{6B7A1EF1-C81D-4852-B40E-546C899490AB}` |
+| RichText (likely) | `{31F6E534-2E81-47E9-8CA6-E546CBE8DDF6}` |
+
+## Parameters per rendering
+
+| Rendering | Parameters |
+|---|---|
+| CB1 | `LayoutGrid`, `MobileSwap`, `MobileContain`, `Remove Default Padding`, `Remove Vertical Padding`, `No Mobile Image`, `Color` (hex, background), `WrapperBackground`, `HorizontalAlignment`, `VerticalAlignment`, Margin/Padding*, `Hide For WeChat`, `Left Full Width`, `Right Full Width`, `Remove MaxWidth` |
+| Content Block Image | `No Desktop Image`, `Use Hidden Instead of Opacity` |
+| Content Block RTE | none used |
+| Benefit List Container | `Columns`, `Orientation`, `Preferred`, `Hide Header`, `Border`, `Color`, `WrapperBackground`, desktop and mobile background image |
+| Benefit Item | `ImageAlignment`, `BackgroundColor`, `Image Classes`, others |
+| Width Control Container | `ContainOnDesktop`, `ContainOnMobile`, `Remove Padding` |
+
+Checkbox parameters take `1`. Droplist parameters take the option item ID below.
+
+### Content Block Image rules (tested in preview)
+
+- **Picture mode** (photo beside text, e.g. the bundle block): **no parameters**.
+- **Background mode** (hero, image fills the CB1 column): `Use Hidden Instead of Opacity=1`.
+- `No Desktop Image` hides the picture at md and up (`md:opacity-0`, or `md:hidden` with Use Hidden). Do not use it when the desktop photo must show.
+
+### Colors
+
+- `Color` on a CB1 renders as the inline background of `.m-contentBlock__backgrounds`. `Color` on a BLC renders as the article background.
+- Blue `#BADEE7` (rgb 186, 222, 231). Beige `#E2DFD9` (rgb 226, 223, 217).
+
+## Option item IDs
+
+Under `/sitecore/system/Settings/Project/Common/Presentation/Benefits/` (Unicorn-controlled, read only).
+
+| Parameter | Option | ID |
+|---|---|---|
+| LayoutGrid (CB1) | 50-50 | `{DED5250D-86F2-4A21-84BF-2FCBFB48F803}` |
+| Columns | 2 | `{C1231C72-3E59-46BA-88E9-51F6381C05CD}` |
+| Columns | 3 | `{E2582149-126A-4561-B302-047357DE55A3}` |
+| Columns | 4 | `{63612555-71AA-44DB-B96F-1B5FFC01C875}` |
+| Orientation | Horizontal | `{D3783D1A-1789-4469-9016-C863FF5063BB}` |
+| Orientation | Vertical (stacks images full width, avoid) | `{138E0B80-DD40-4A52-BC20-737C610B9827}` |
+| Preferred | Preferred | `{FC9DF305-E1EF-455A-8384-F3634AA6D385}` |
+| ImageAlignment | Center | `{3D1A8116-49E4-46ED-B8EE-660ECBBA6B8F}` |
+
+Not collected yet: other LayoutGrid options (40-60, 60-40, 30-70, 70-30), 5 Column, ImageAlignment Left/Right, padding and margin options. Read them from the items in Content Editor (`fo={GUID}`) when needed.
+
+## 2-Pack (en-US) datasources
+
+Folder `/sitecore/content/Shared Datasources/NA/aboutthisproduct/Pets/Soft Chews 2 Pack` is `{EB3FEF38-45C1-4EBF-BBF1-C29D47067029}`. Shared folder is `.../Pets/Shared`. Page: `{CE06DF4C-51D6-49E2-BA9A-65B3CF14D9A0}`.
+
+| Block | Item | ID |
+|---|---|---|
+| Hero CB1 | 01 - CB1 - Mix and Match | `{2E8EC131-2312-48A5-AD39-BD22C3F8EB13}` |
+| Hero image | 01 - CB Image - mobile image | `{DFDA5D37-F052-4BE9-B2BA-25FF8C590208}` |
+| Hero text | CB RTE (right) | `{F7906162-41DC-4421-BF75-F66858CF6BDE}` |
+| Icon strip BLC | | `{19F56C8A-10DE-4DE2-98A8-3F21BFC3E4AF}` |
+| Icon strip items | 1 to 4 | `{7993C28E-5B30-4221-A1E8-6260EC8316C5}`, `{8C569BC7-90F7-41DF-8608-2E37AAC0DDAC}`, `{81782386-E2F3-4646-9C5E-62CEE84FDD58}`, `{7C76D4DA-0A7C-473F-9CD8-5BA550AA6DEE}` |
+| What's Included BLC | | `{B80976BB-4A86-468A-A370-4F4B4220D8E2}` |
+| What's Included items | Gut, Hip | `{D92C66AF-D22A-4D37-AAA8-5B5BE8F0CD29}`, `{F784117F-628B-49CB-88FF-B7FD2BD34D90}` |
+| Pet Care BLC (shared) | | `{1BF1E850-05B2-483B-890F-9B0DCF436057}` |
+| Pet Care items (shared) | Gut, Hip, Skin | `{E8904DC0-52B4-4B31-9652-992855C1D6EF}`, `{C2B27EA0-CA01-4BC3-B680-3D86BF0E1AF8}`, `{58A243B8-DC7C-4D26-B7DE-F454EB90B19B}` |
+| Bundle CB1 (shared) | | `{FFC4B61C-013D-498B-99BA-141943E3C1E1}` |
+| Bundle RTE (shared) | | `{E991D2B3-C325-4414-93A5-89F5B8819997}` |
+| Bundle image (shared) | | `{4ECF96EA-A79C-44BA-9DCE-557E45BA0FCA}` |
+
+## Block recipes (parameters used on the 2-Pack)
+
+| Block | Rendering | Parameters |
+|---|---|---|
+| Hero | CB1 | `LayoutGrid={50-50}`, `Remove Default Padding=1`, `Remove Vertical Padding=1`, `No Mobile Image=1` |
+| Hero image (left) | CB Image | `Use Hidden Instead of Opacity=1` |
+| Hero text (right) | CB RTE | none |
+| Icon strip | BLC | `Columns={4}`, `Orientation={Horizontal}`, `Hide Header=1`, `Color=#BADEE7` |
+| Icon strip item | Benefit Item | `ImageAlignment={Center}` |
+| What's Included | BLC | `Columns={2}`, `Orientation={Horizontal}`, `Preferred={Preferred}` |
+| What's Included item | Benefit Item | none |
+| Pet Care | BLC | `Columns={3}`, `Orientation={Horizontal}` |
+| Pet Care item | Benefit Item | `ImageAlignment={Center}` |
+| Bundle | CB1 | `LayoutGrid={50-50}`, `MobileSwap=1`, `Remove Default Padding=1`, `Remove Vertical Padding=1`, `No Mobile Image=1`, `Color=#BADEE7` |
+| Bundle text (left) | CB RTE | none |
+| Bundle image (right) | CB Image | none (picture mode) |
+
+## Media
+
+Library path: `/sitecore/media library/Foundation/AWS/mela-cdn-source-prod/na/images/aboutthisproduct/pets/Coco And Lala/<name without extension>`. Image field value: `<image mediaid="{ID}" alt="..." width="..." height="..." />`. Media only exists after the image sync runs; `header-63908` (2-Pack hero) is pending it.
+
+| Media | ID |
+|---|---|
+| 60291h-01-enus | `{9012DCD4-E49A-5641-066F-1115A2F7BFB9}` |
+| 60292h-01-enus | `{8F2DB76D-5421-92B1-AF51-BF3EAAE4AEF8}` |
+| icon-01--en-us | `{60B763FD-207D-5F61-2A6B-2FFC7E143AAD}` |
+| icon-02--en-us | `{5EE000F1-A27F-66CF-8F08-1B9E9C8E45A8}` |
+| icon-03--en-us | `{A1F4B996-CE18-EDAB-D63C-1470CE9A7E1A}` |
+| icon-04--en-us | `{602173C4-F93F-56FE-A157-28577FB5D4FE}` |
+| glamour-60291 | `{7BA6A6A2-BAD5-26BD-9DE4-B535A1EC32D4}` |
+| glamour-60292 | `{78323A81-B811-031A-A059-7C6381454BF5}` |
+| glamour-60293 | `{AB1FF20A-AEAF-C8AB-69EB-0235D37EFFFE}` |
+| upsell-pet-group | `{10F902FB-FA6F-5B15-F4FF-1A8857407A84}` |
+| upsell-pet-group-mobile | `{743812D5-AF9A-FA4E-CB0A-6FFA89B81994}` |
