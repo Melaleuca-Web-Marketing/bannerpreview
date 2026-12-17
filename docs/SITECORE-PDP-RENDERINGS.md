@@ -190,3 +190,18 @@ Folder `.../Pets/Advanced Skin Support` is `{FF07C213-C6B8-482D-9897-2E8582AD729
 | Icon strip items | No Artificial Colors or Dyes, No Artificial Flavors, Science-Backed Formula | `{824DC636-9DCB-4B7C-AA6E-F1E9B6FED1DF}`, `{B511C4AD-74AE-4AE1-99E3-CE7F172B464F}`, `{9123CFC4-DF61-4CDC-9F96-5C78081DC0E2}` |
 
 Skin Support hero is text LEFT, image RIGHT with `MobileSwap=1` (like Gut Health). Its icon strip BLC uses `Columns={3}` instead of 4 (3 Column `{E2582149-126A-4561-B302-047357DE55A3}`).
+
+## 3-in-1 Pet Travel Set datasources (en-US)
+
+Folder `.../Pets/3 in 1 Pet Travel Set` is `{BBE46BB9-F5DB-461F-B121-07B2D845E363}`. No icon strip on this page.
+
+| Block | Item | ID |
+|---|---|---|
+| Hero CB1 | 01 - CB1 - Ready for Wherever | `{49067F24-B16C-49B3-AFA6-FD9F771C14F3}` |
+| Hero image | 01 - CB Image - hero (header-11559 `{B89AC803-FE8B-699D-50CB-4A54D8D31D61}`, mobile `{8844F720-D5C5-D870-ADA7-2400C3BFE8E0}`) | `{347B73C1-F50C-4438-B058-9A31612878D6}` |
+| Hero text | 02 - CB RTE - Ready for Wherever | `{C76E7993-1F80-4F22-9769-41C881B1ADCF}` |
+| Essential CB1 | 03 - CB1 - Travel Essential | `{E5253ADB-AA6A-44A3-88E6-81363EFE1077}` |
+| Essential image | 03 - CB Image - Travel Essential (benefit-11559 `{DCFA440F-1022-E614-1452-F0CAA2B04933}`, mobile `{DF9A4A92-6758-3EAF-8FE9-C397FFC3A709}`) | `{F9353477-FD17-421A-B261-073E26A30607}` |
+| Essential text (numbered list) | 04 - CB RTE - Travel Essential | `{32D08016-6A89-426B-AC87-5D3E34B23B24}` |
+
+Layout: hero text LEFT, image RIGHT, `MobileSwap=1`. Essential block is blue: CB1 `Color=#BADEE7` (the builder used WrapperBackground; the 2-Pack confirmed `Color` is the Sitecore param), picture-mode image with `No Desktop Image=1`.
