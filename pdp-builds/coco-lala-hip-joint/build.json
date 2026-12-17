@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Coco & Lala Hip & Joint Soft Chews",
   "tree": {
-    "id": "nmxrwrkoc1lx4",
+    "id": "nmxrxarkj18my",
     "type": "widthControl",
     "fields": {},
     "params": {
@@ -15,7 +15,7 @@
     "slots": {
       "width-control-container-items": [
         {
-          "id": "nmxrwrkoc22ih",
+          "id": "nmxrxarkj2ocd",
           "type": "cb1",
           "fields": {},
           "params": {
@@ -33,7 +33,7 @@
           "slots": {
             "contentblock-left": [
               {
-                "id": "nmxrwrkoc3l2j",
+                "id": "nmxrxarkj3qnl",
                 "type": "cbImage",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-60292--en-us.jpg",
@@ -54,7 +54,7 @@
             ],
             "contentblock-right": [
               {
-                "id": "nmxrwrkoc45eu",
+                "id": "nmxrxarkj4ztt",
                 "type": "cbRte",
                 "fields": {
                   "description": "<div class=\"text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-40 xl:pb-40 xl:pl-10 xl:pr-20\">\n<h2 class=\"text-2xl-2 md:text-3xl lg:text-4xl xl:text-5xl xl:leading-tight pb-10 md:pb-20\"><span class=\"font-bold\">Keep Them Moving</span><br><span class=\"font-light\">Toward What They Love</span></h2>\n<p class=\"pb-20\">More walks. More play. More time doing the things they love!</p>\n<p class=\"pb-20\">Healthy joints help dogs stay mobile and active through every stage of life. That’s why joint support matters for dogs of all activity levels, not just seniors.</p>\n<p class=\"pb-20\">Coco &amp; Lala Hip &amp; Joint Soft Chews combine green-lipped mussel, MSM, <em>Boswellia serrata</em> extract, and undenatured type II collagen to help maintain cartilage and connective tissue, support mobility and flexibility, and help relieve occasional stiffness from regular exercise.</p>\n<p>One bacon-flavored soft chew a day makes joint support a simple part of your dog’s routine.</p>\n</div>"
@@ -74,7 +74,7 @@
           }
         },
         {
-          "id": "nmxrwrkoc53ic",
+          "id": "nmxrxarkj5f5v",
           "type": "benefits",
           "fields": {
             "formattedTitle": ""
@@ -90,14 +90,14 @@
           "slots": {
             "benefit-item": [
               {
-                "id": "nmxrwrkoc61k6",
+                "id": "nmxrxarkj61jk",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-01--en-us.png",
                   "imageWidth": "80",
                   "imageHeight": "80",
                   "alt": "Stethoscope with a paw print",
-                  "description": "<div class=\"text-base text-center pt-10 px-10 pb-10\"><p>Veterinarian Formulated</p></div>",
+                  "description": "<div class=\"text-base leading-tight text-center pt-10 px-10 pb-10\"><p>Veterinarian Formulated</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -109,14 +109,14 @@
                 }
               },
               {
-                "id": "nmxrwrkoc73zd",
+                "id": "nmxrxarkj7dib",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-02--en-us.png",
                   "imageWidth": "80",
                   "imageHeight": "80",
                   "alt": "Dropper with a slash through it",
-                  "description": "<div class=\"text-base text-center pt-10 px-10 pb-10\"><p>No Artificial Colors or Dyes</p></div>",
+                  "description": "<div class=\"text-base leading-tight text-center pt-10 px-10 pb-10\"><p>No Artificial Colors or Dyes</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -128,14 +128,14 @@
                 }
               },
               {
-                "id": "nmxrwrkoc8y1j",
+                "id": "nmxrxarkj8mui",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-03--en-us.png",
                   "imageWidth": "80",
                   "imageHeight": "80",
                   "alt": "Flask with a slash through it",
-                  "description": "<div class=\"text-base text-center pt-10 px-10 pb-10\"><p>No Artificial Flavors</p></div>",
+                  "description": "<div class=\"text-base leading-tight text-center pt-10 px-10 pb-10\"><p>No Artificial Flavors</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -147,14 +147,14 @@
                 }
               },
               {
-                "id": "nmxrwrkoc9kaf",
+                "id": "nmxrxarkj9q9d",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-04--en-us.png",
                   "imageWidth": "80",
                   "imageHeight": "80",
                   "alt": "Mortar and pestle",
-                  "description": "<div class=\"text-base text-center pt-10 px-10 pb-10\"><p>Science-Backed Formula</p></div>",
+                  "description": "<div class=\"text-base leading-tight text-center pt-10 px-10 pb-10\"><p>Science-Backed Formula</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -173,7 +173,7 @@
           }
         },
         {
-          "id": "nmxrwrkocah7k",
+          "id": "nmxrxarkja8zk",
           "type": "cb1",
           "fields": {},
           "params": {
@@ -191,7 +191,7 @@
           "slots": {
             "contentblock-left": [
               {
-                "id": "nmxrwrkocbo0u",
+                "id": "nmxrxarkjb1pp",
                 "type": "cbImage",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/benefit-60292--en-us.jpg",
@@ -212,10 +212,10 @@
             ],
             "contentblock-right": [
               {
-                "id": "nmxrwrkoccy7y",
+                "id": "nmxrxarkjcney",
                 "type": "cbRte",
                 "fields": {
-                  "description": "<div class=\"text-left text-base xl:text-lg px-10 py-20 md:py-30 md:px-30 lg:px-30 xl:pt-30 xl:pb-40 xl:pl-40 xl:pr-40\">\n<h2 class=\"text-2xl md:text-3xl xl:text-4xl xl:leading-tight pb-10\"><span class=\"font-bold\">Daily Joint Support.</span><br><span class=\"font-light\">One Simple Chew.</span></h2>\n<p class=\"pb-10\"><span class=\"font-bold\">GREEN-LIPPED MUSSEL:</span> A shellfish native to New Zealand that naturally contains omega-3 fatty acids and glycosaminoglycans to support canine joint health and mobility.</p>\n<p class=\"pb-10\"><span class=\"font-bold\">MSM:</span> A source of sulfur that supports connective tissue and a healthy joint inflammatory response.</p>\n<p class=\"pb-10\"><span class=\"font-bold\">BOSWELLIA SERRATA EXTRACT:</span> Works alongside type II collagen to support a healthy inflammatory response.</p>\n<p><span class=\"font-bold\">TYPE II UNDENATURED COLLAGEN:</span> An intact form of type II collagen—the most abundant form of collagen found in joints—that works with the immune system to help support joint health and integrity.</p>\n</div>"
+                  "description": "<div class=\"text-left text-base xl:text-lg px-10 py-20 md:py-30 md:px-30 lg:px-30 xl:pt-30 xl:pb-30 xl:pl-40 xl:pr-40\">\n<h2 class=\"text-2xl md:text-3xl xl:text-4xl xl:leading-tight pb-10\"><span class=\"font-bold\">Daily Joint Support.</span><br><span class=\"font-light\">One Simple Chew.</span></h2>\n<p class=\"pb-10\"><span class=\"font-bold\">GREEN-LIPPED MUSSEL:</span> A shellfish native to New Zealand that naturally contains omega-3 fatty acids and glycosaminoglycans to support canine joint health and mobility.</p>\n<p class=\"pb-10\"><span class=\"font-bold\">MSM:</span> A source of sulfur that supports connective tissue and a healthy joint inflammatory response.</p>\n<p class=\"pb-10\"><span class=\"font-bold\">BOSWELLIA SERRATA EXTRACT:</span> Works alongside type II collagen to support a healthy inflammatory response.</p>\n<p><span class=\"font-bold\">TYPE II UNDENATURED COLLAGEN:</span> An intact form of type II collagen—the most abundant form of collagen found in joints—that works with the immune system to help support joint health and integrity.</p>\n</div>"
                 },
                 "params": {},
                 "slots": {},
@@ -232,7 +232,7 @@
           }
         },
         {
-          "id": "nmxrwrkocd1ej",
+          "id": "nmxrxarkkdqjd",
           "type": "benefits",
           "fields": {
             "formattedTitle": "<h2 class=\"text-2xl md:text-4xl leading-tight font-light pt-20 pb-10\">Give Your Best Friend <span class=\"font-bold\">the Best Pet Care</span></h2>"
@@ -248,14 +248,14 @@
           "slots": {
             "benefit-item": [
               {
-                "id": "nmxrwrkoce7r8",
+                "id": "nmxrxarkke1w6",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60291--en-us.jpg",
                   "imageWidth": "",
                   "imageHeight": "",
                   "alt": "Coco & Lala Gut Health Soft Chews pouch with chews on a plate",
-                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Gut Health Soft Chews ❯</a></p><p>For dogs. Support healthy digestion and normal bowel function with a unique 4-in-1 solution.</p></div>",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Gut Health Soft Chews ❯</a></p><p>For dogs. Support healthy digestion and normal bowel function with a unique 4-in-1 solution.</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -267,14 +267,14 @@
                 }
               },
               {
-                "id": "nmxrwrkocfe3z",
+                "id": "nmxrxarkkfkjl",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60292--en-us.jpg",
                   "imageWidth": "",
                   "imageHeight": "",
                   "alt": "Coco & Lala Hip & Joint Soft Chews pouch with bacon on a plate",
-                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Hip &amp; Joint Soft Chews ❯</a></p><p>For dogs. Support mobility, flexibility, and healthy joints for your active pet.</p></div>",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Hip &amp; Joint Soft Chews ❯</a></p><p>For dogs. Support mobility, flexibility, and healthy joints for your active pet.</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -286,14 +286,14 @@
                 }
               },
               {
-                "id": "nmxrwrkocgirm",
+                "id": "nmxrxarkkgi4q",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60293--en-us.jpg",
                   "imageWidth": "",
                   "imageHeight": "",
                   "alt": "Coco & Lala Advanced Skin Support bottle",
-                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Advanced Skin Support ❯</a></p><p>For dogs and cats. Support normal skin health and moisture content.</p></div>",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Advanced Skin Support ❯</a></p><p>For dogs and cats. Support normal skin health and moisture content.</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -312,7 +312,7 @@
           }
         },
         {
-          "id": "nmxrwrkochr2g",
+          "id": "nmxrxarkkhlwl",
           "type": "cb1",
           "fields": {},
           "params": {
@@ -330,7 +330,7 @@
           "slots": {
             "contentblock-left": [
               {
-                "id": "nmxrwrkocimw6",
+                "id": "nmxrxarkkilov",
                 "type": "cbRte",
                 "fields": {
                   "description": "<div class=\"text-center text-base px-20 py-20 md:px-30 xl:px-60 xl:pt-70 xl:pb-50\"><picture><source media=\"(min-width: 768px)\" srcset=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo--en-us.png\"><img src=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo-mobile--en-us.png\" alt=\"Coco &amp; Lala\" class=\"mx-auto pb-10\" style=\"width: 228px; max-width: 100%;\"></picture><h2 class=\"font-light text-2xl md:text-3xl xl:text-4xl pb-5\">Look Good, <span class=\"font-bold\">Feel Good</span></h2><p>Grab all three Coco &amp; Lala supplements plus one of each accessory and save 10% on the <a href=\"#\">Complete Pet Bundle ❯</a></p></div>"
@@ -345,7 +345,7 @@
             ],
             "contentblock-right": [
               {
-                "id": "nmxrwrkocjcor",
+                "id": "nmxrxarkkjlqv",
                 "type": "cbImage",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-group--en-us.jpg",

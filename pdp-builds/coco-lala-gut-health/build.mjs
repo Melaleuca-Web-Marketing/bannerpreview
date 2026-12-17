@@ -31,7 +31,7 @@ add(types.id, SLOT_KEYS.cbLeft, "cbImage", {
   fields: { image: CDN + "benefit-60291--en-us.jpg", mobileImage: CDN + "benefit-60291-mobile--en-us.jpg", alt: "A hand dropping a soft chew into an open Coco & Lala Gut Health Soft Chews pouch" },
   params: { noDesktopImage: true },
 });
-add(types.id, SLOT_KEYS.cbRight, "cbRte", { fields: { description: `<div class="text-left text-base xl:text-lg px-10 py-20 md:py-30 md:px-30 lg:px-30 xl:pt-30 xl:pb-40 xl:pl-40 xl:pr-40">
+add(types.id, SLOT_KEYS.cbRight, "cbRte", { fields: { description: `<div class="text-left text-base xl:text-lg px-10 py-20 md:py-30 md:px-30 lg:px-30 xl:pt-30 xl:pb-30 xl:pl-40 xl:pr-40">
 <h2 class="text-2xl md:text-3xl xl:text-4xl xl:leading-tight pb-10"><span class="font-bold">Four Types of Support.</span><br><span class="font-light">One Daily Chew.</span></h2>
 <p class="pb-10"><span class="font-bold">PREBIOTIC FIBER (TAPIOCA RESISTANT DEXTRIN):</span> A soluble fiber that feeds beneficial microorganisms in the gut, helping support a healthy intestinal environment.</p>
 <p class="pb-10"><span class="font-bold">PROBIOTIC (BACILLUS COAGULANS):</span> A beneficial bacterium that helps support digestive health, microbial balance, and healthy stool quality.</p>

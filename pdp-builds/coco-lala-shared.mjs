@@ -36,7 +36,7 @@ export function iconStrip({ add, wc }, { skip = [] } = {}) {
   ].filter(([, icon]) => !skip.includes(icon));
   const points = add(wc, SLOT_KEYS.widthControl, "benefits", { params: { columns: String(icons.length), hideHeader: true, wrapperBackground: BLUE } });
   for (const [alt, icon, text] of icons) {
-    add(points.id, SLOT_KEYS.benefit, "benefitItem", { fields: { alt, image: CDN + icon, imageWidth: "80", imageHeight: "80", description: `<div class="text-base text-center pt-10 px-10 pb-10"><p>${text}</p></div>` } });
+    add(points.id, SLOT_KEYS.benefit, "benefitItem", { fields: { alt, image: CDN + icon, imageWidth: "80", imageHeight: "80", description: `<div class="text-base leading-tight text-center pt-10 px-10 pb-10"><p>${text}</p></div>` } });
   }
   return points;
 }
@@ -52,7 +52,7 @@ export function petCare({ add, wc }) {
     ["Coco & Lala Hip & Joint Soft Chews pouch with bacon on a plate", CDN + "glamour-60292--en-us.jpg", "Hip &amp; Joint Soft Chews", "For dogs. Support mobility, flexibility, and healthy joints for your active pet."],
     ["Coco & Lala Advanced Skin Support bottle", CDN + "glamour-60293--en-us.jpg", "Advanced Skin Support", "For dogs and cats. Support normal skin health and moisture content."],
   ]) {
-    add(care.id, SLOT_KEYS.benefit, "benefitItem", { fields: { alt, image, description: `<div class="text-left text-base xl:text-lg pt-10 px-10 pb-20"><p class="font-bold uppercase pb-5"><a href="#">${title} ❯</a></p><p>${text}</p></div>` } });
+    add(care.id, SLOT_KEYS.benefit, "benefitItem", { fields: { alt, image, description: `<div class="text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20"><p class="font-bold uppercase pb-5"><a href="#">${title} ❯</a></p><p>${text}</p></div>` } });
   }
   return care;
 }
@@ -90,7 +90,7 @@ export function includedList({ add, wc }, items) {
     params: { columns: "2", preferred: true },
   });
   for (const [alt, file, title, text] of items) {
-    add(list.id, SLOT_KEYS.benefit, "benefitItem", { fields: { alt, image: CDN + file, imageWidth: "180", imageHeight: "180", description: `<div class="text-left text-base xl:text-lg pt-10 px-10 pb-20"><p class="font-bold uppercase pb-5">${title}</p><p>${text}</p></div>` } });
+    add(list.id, SLOT_KEYS.benefit, "benefitItem", { fields: { alt, image: CDN + file, imageWidth: "180", imageHeight: "180", description: `<div class="text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20"><p class="font-bold uppercase pb-5">${title}</p><p>${text}</p></div>` } });
   }
   return list;
 }

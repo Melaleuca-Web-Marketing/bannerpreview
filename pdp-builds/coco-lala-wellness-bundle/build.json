@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Coco & Lala Complete Pet Wellness Bundle",
   "tree": {
-    "id": "nmxrx4kfu1xv9",
+    "id": "nmxrxatba1uvn",
     "type": "widthControl",
     "fields": {},
     "params": {
@@ -15,7 +15,7 @@
     "slots": {
       "width-control-container-items": [
         {
-          "id": "nmxrx4kfu2w30",
+          "id": "nmxrxatba2vck",
           "type": "cb1",
           "fields": {},
           "params": {
@@ -33,7 +33,7 @@
           "slots": {
             "contentblock-left": [
               {
-                "id": "nmxrx4kfu3q2n",
+                "id": "nmxrxatbb3epw",
                 "type": "cbRte",
                 "fields": {
                   "description": "<div class=\"text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-50 xl:pb-40 xl:pl-40 xl:pr-30\">\n<h2 class=\"text-2xl-2 md:text-3xl lg:text-4xl xl:text-5xl xl:leading-tight pb-10 md:pb-20\"><span class=\"font-light\">All-New Pet Favorites in</span> <span class=\"font-bold\">One Convenient Bundle</span></h2>\n<p class=\"pb-20\">You’ll get Gut Health Soft Chews to support healthy digestion, Hip &amp; Joint Soft Chews to help support mobility and an active lifestyle, and Advanced Skin Support to help nourish healthy skin and a beautiful coat.</p>\n<p>And because healthy pets have places to go and adventures to enjoy, the bundle also includes the 3-in-1 Pet Travel Set, a convenient companion for outings near and far, plus your choice of Pet Bandana to help them express their personality with style!</p>\n</div>"
@@ -48,7 +48,7 @@
             ],
             "contentblock-right": [
               {
-                "id": "nmxrx4kfu4we4",
+                "id": "nmxrxatbb4hid",
                 "type": "cbImage",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-64300--en-us.jpg",
@@ -74,7 +74,7 @@
           }
         },
         {
-          "id": "nmxrx4kfu57ou",
+          "id": "nmxrxatbb5qey",
           "type": "benefits",
           "fields": {
             "formattedTitle": "<h2 class=\"text-2xl md:text-4xl leading-tight font-bold text-center pt-20 pb-10\">What’s Included in This Bundle</h2>"
@@ -90,14 +90,14 @@
           "slots": {
             "benefit-item": [
               {
-                "id": "nmxrx4kfv6dyw",
+                "id": "nmxrxatbb6ud1",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/60291h-01-enus.png",
                   "imageWidth": "180",
                   "imageHeight": "180",
                   "alt": "Coco & Lala Gut Health Soft Chews pouch",
-                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Coco &amp; Lala Gut Health Soft Chews</p><p>Daily gut support for dogs with prebiotics, probiotics, and postbiotics to help support proper digestive function, normal bowel health and stool consistency, and immune system function.</p></div>",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Coco &amp; Lala Gut Health Soft Chews</p><p>Daily gut support for dogs with prebiotics, probiotics, and postbiotics to help support proper digestive function, normal bowel health and stool consistency, and immune system function.</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -109,14 +109,14 @@
                 }
               },
               {
-                "id": "nmxrx4kfv7iwq",
+                "id": "nmxrxatbb7n37",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/60292h-01-enus.png",
                   "imageWidth": "180",
                   "imageHeight": "180",
                   "alt": "Coco & Lala Hip & Joint Soft Chews pouch",
-                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Coco &amp; Lala Hip &amp; Joint Soft Chews</p><p>Daily joint support for dogs of all sizes. Formulated to help maintain cartilage and connective tissue while supporting mobility, flexibility, and normal recovery from exercise.</p></div>",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Coco &amp; Lala Hip &amp; Joint Soft Chews</p><p>Daily joint support for dogs of all sizes. Formulated to help maintain cartilage and connective tissue while supporting mobility, flexibility, and normal recovery from exercise.</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -128,14 +128,14 @@
                 }
               },
               {
-                "id": "nmxrx4kfv86wz",
+                "id": "nmxrxatbb8pme",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/60293h-01-enus.png",
                   "imageWidth": "180",
                   "imageHeight": "180",
                   "alt": "Coco & Lala Advanced Skin Support bottle",
-                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Coco &amp; Lala Advanced Skin Support</p><p>Daily skin support for dogs and cats, featuring salmon oil with EPA and DHA, vitamin E, and astaxanthin to support normal skin health and moisture content—including for pets with sensitive skin.</p></div>",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Coco &amp; Lala Advanced Skin Support</p><p>Daily skin support for dogs and cats, featuring salmon oil with EPA and DHA, vitamin E, and astaxanthin to support normal skin health and moisture content—including for pets with sensitive skin.</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -147,14 +147,14 @@
                 }
               },
               {
-                "id": "nmxrx4kfv9711",
+                "id": "nmxrxatbb9heo",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/11559h-01-enus.png",
                   "imageWidth": "180",
                   "imageHeight": "180",
                   "alt": "Coco & Lala 3-in-1 Pet Travel Set water bottle",
-                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Coco &amp; Lala 3-in-1 Pet Travel Set</p><p>A convenient way to keep your pet’s essentials close and organized for walks, road trips, park days, and adventures together. Includes a water bottle, food bowl, and water bowl.</p></div>",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Coco &amp; Lala 3-in-1 Pet Travel Set</p><p>A convenient way to keep your pet’s essentials close and organized for walks, road trips, park days, and adventures together. Includes a water bottle, food bowl, and water bowl.</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },
@@ -166,14 +166,14 @@
                 }
               },
               {
-                "id": "nmxrx4kfvafm8",
+                "id": "nmxrxatbbauk3",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/bandana-group-h-01-enus.png",
                   "imageWidth": "180",
                   "imageHeight": "180",
                   "alt": "Two folded Coco & Lala pet bandanas",
-                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Your Choice of Coco &amp; Lala Pet Bandana</p><p>A little extra personality for the four-legged family member who already has plenty of it. Available in two sizes.</p></div>",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\">Your Choice of Coco &amp; Lala Pet Bandana</p><p>A little extra personality for the four-legged family member who already has plenty of it. Available in two sizes.</p></div>",
                   "ctaUrl": "",
                   "ctaText": ""
                 },

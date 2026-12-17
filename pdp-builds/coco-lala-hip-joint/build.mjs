@@ -31,7 +31,7 @@ add(support.id, SLOT_KEYS.cbLeft, "cbImage", {
   fields: { image: CDN + "benefit-60292--en-us.jpg", mobileImage: CDN + "benefit-60292-mobile--en-us.jpg", alt: "A hand dropping a soft chew from an open Coco & Lala Hip & Joint Soft Chews pouch" },
   params: { noDesktopImage: true },
 });
-add(support.id, SLOT_KEYS.cbRight, "cbRte", { fields: { description: `<div class="text-left text-base xl:text-lg px-10 py-20 md:py-30 md:px-30 lg:px-30 xl:pt-30 xl:pb-40 xl:pl-40 xl:pr-40">
+add(support.id, SLOT_KEYS.cbRight, "cbRte", { fields: { description: `<div class="text-left text-base xl:text-lg px-10 py-20 md:py-30 md:px-30 lg:px-30 xl:pt-30 xl:pb-30 xl:pl-40 xl:pr-40">
 <h2 class="text-2xl md:text-3xl xl:text-4xl xl:leading-tight pb-10"><span class="font-bold">Daily Joint Support.</span><br><span class="font-light">One Simple Chew.</span></h2>
 <p class="pb-10"><span class="font-bold">GREEN-LIPPED MUSSEL:</span> A shellfish native to New Zealand that naturally contains omega-3 fatty acids and glycosaminoglycans to support canine joint health and mobility.</p>
 <p class="pb-10"><span class="font-bold">MSM:</span> A source of sulfur that supports connective tissue and a healthy joint inflammatory response.</p>
