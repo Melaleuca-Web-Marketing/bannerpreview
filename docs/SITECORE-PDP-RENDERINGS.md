@@ -205,3 +205,17 @@ Folder `.../Pets/3 in 1 Pet Travel Set` is `{BBE46BB9-F5DB-461F-B121-07B2D845E36
 | Essential text (numbered list) | 04 - CB RTE - Travel Essential | `{32D08016-6A89-426B-AC87-5D3E34B23B24}` |
 
 Layout: hero text LEFT, image RIGHT, `MobileSwap=1`. Essential block is blue: CB1 `Color=#BADEE7` (the builder used WrapperBackground; the 2-Pack confirmed `Color` is the Sitecore param), picture-mode image with `No Desktop Image=1`.
+
+## Pet Bandana datasources (en-US)
+
+Folder `.../Pets/Pet Bandana` is `{1092BBFA-843A-4EA7-913B-B9ED63272551}`. No icon strip.
+
+| Block | Item | ID |
+|---|---|---|
+| Hero CB1 | 01 - CB1 - A Little Style | `{39D5C25D-6B34-4422-AB6E-11AB1C78FB01}` |
+| Hero image | 01 - CB Image - hero (header-11560 `{122838BF-D63F-33B9-55A7-BB52EA86FA81}`, mobile `{AFCB0287-3867-989E-785F-B21A2D24687E}`) | `{88FB35A9-8F78-4B11-8302-CD27400EEFC4}` |
+| Hero text | 02 - CB RTE - A Little Style | `{E2BE2720-83B4-4E48-802A-65C1C1DA96EB}` |
+| Style list BLC | 03 - BLC - Add a little Style (copy of the Pet Care list, third item deleted, Formatted Title replaced) | `{847AF6ED-47A7-4398-9E01-DC6837585CFB}` |
+| Style list items | 01 - BI - Sizes (benefit-11560-01 `{34510DE6-F540-EC1D-1E12-5BB3DC6F506B}`), 02 - BI - Pattern (benefit-11560-02 `{4675DC9B-4E53-69F8-07A3-820AF6BE4142}`) | `{B52A1BD1-A78B-4973-87C6-3795E271917E}`, `{F8C2056C-D9E1-4939-80A9-18C3ADEAFB4C}` |
+
+Layout: hero text LEFT, image RIGHT, `MobileSwap=1`. Style list BLC: `Columns={2}` (`{C1231C72-3E59-46BA-88E9-51F6381C05CD}`), `Color=#E2DFD9` (beige), no Orientation (builder used the default). Benefit Item fields: `CTA` (cleared on the copies), `Description`, `Image`.
