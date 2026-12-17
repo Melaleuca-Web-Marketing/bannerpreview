@@ -14,7 +14,7 @@ const { root, wc, add } = b;
 // 1. Keep Them Moving: photo left, text right (the photo is the block's background from md up, as on the Elevate page); on mobile the photo is above the text.
 const hero = add(wc, SLOT_KEYS.widthControl, "cb1", { params: { layoutGrid: "50-50", removeDefaultPadding: true, removeVerticalPadding: true } });
 add(hero.id, SLOT_KEYS.cbLeft, "cbImage", { fields: { image: CDN + "header-60292--en-us.jpg", mobileImage: CDN + "header-60292-mobile--en-us.jpg", alt: "A couple walking two dogs on leashes in front of their home" }, params: { useHiddenInsteadOfOpacity: true } });
-add(hero.id, SLOT_KEYS.cbRight, "cbRte", { fields: { description: `<div class="text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-50 xl:pb-50 xl:pl-20 xl:pr-40">
+add(hero.id, SLOT_KEYS.cbRight, "cbRte", { fields: { description: `<div class="text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-40 xl:pb-40 xl:pl-10 xl:pr-20">
 <h2 class="text-2xl-2 md:text-3xl lg:text-4xl xl:text-5xl xl:leading-tight pb-10 md:pb-20"><span class="font-bold">Keep Them Moving</span><br><span class="font-light">Toward What They Love</span></h2>
 <p class="pb-20">More walks. More play. More time doing the things they love!</p>
 <p class="pb-20">Healthy joints help dogs stay mobile and active through every stage of life. That’s why joint support matters for dogs of all activity levels, not just seniors.</p>
