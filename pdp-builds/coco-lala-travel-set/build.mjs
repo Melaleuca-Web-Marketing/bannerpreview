@@ -1,7 +1,7 @@
 // Coco & Lala 3-in-1 Pet Travel Set (SKU 64300), About this Product. Design: "40 Detail Page - Mobile - 4" and "41 Detail Page - 4".
 //   node build.mjs   ->  build.json (open it with Import file in the PDP Builder) and output.html (the long description markup)
 // The Pet Care list and bundle block are shared by every Coco & Lala page: see ../coco-lala-shared.mjs.
-// This page has no icon strip. The design marks the bottle size as "US 32 fl.oz. / CA 960 mL": this is the US text.
+// This page has no icon strip. The design marks the bottle size "US 32 fl.oz. / CA 960 mL"; CA has no PDP (text-only long descriptions), so this is the US text.
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
