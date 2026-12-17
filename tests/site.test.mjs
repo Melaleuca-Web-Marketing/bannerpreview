@@ -10,13 +10,14 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cbt-site-'));
 const files = buildSite(dir);
 test.after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-test('contains the landing page, the three page folders and the hosting guide, and nothing else', () => {
+test('contains the landing page, the page folders and the hosting guide, and nothing else', () => {
   assert.ok(files.includes('index.html'));
   assert.ok(files.includes('HOSTING.md'));
   assert.ok(files.includes('banner-preview/index.html'));
   assert.ok(files.includes('var-window/index.html'));
+  assert.ok(files.includes('pdp-builder/index.html'));
   assert.ok(files.includes('shared/builders/render.js'));
-  for (const f of files) assert.match(f, /^(index\.html|HOSTING\.md|banner-preview\/|var-window\/|shared\/)/, f);
+  for (const f of files) assert.match(f, /^(index\.html|HOSTING\.md|banner-preview\/|var-window\/|pdp-builder\/|shared\/)/, f);
   assert.ok(!files.some((f) => /manifest\.json|popup|background|content\.js|new-stamp|sku-jump/.test(f)), 'extension-only files leaked into the site');
 });
 

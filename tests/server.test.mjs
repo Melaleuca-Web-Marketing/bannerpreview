@@ -11,7 +11,7 @@ async function withServer(fn) {
 
 test('serves the landing page and the builder pages with their own CSP', async () => {
   await withServer(async (base) => {
-    for (const p of ['/', '/banner-preview/index.html', '/banner-preview/', '/var-window/index.html', '/banner-preview/app.js', '/shared/builders/render.js']) {
+    for (const p of ['/', '/banner-preview/index.html', '/banner-preview/', '/var-window/index.html', '/pdp-builder/index.html', '/pdp-builder/app.js', '/banner-preview/app.js', '/shared/builders/render.js']) {
       const r = await fetch(base + p);
       assert.equal(r.status, 200, p);
       assert.match(r.headers.get('content-security-policy'), /style-src 'self' 'unsafe-inline' https:/, p);

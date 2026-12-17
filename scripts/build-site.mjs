@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PAGE_FOLDERS = ['banner-preview', 'var-window', 'shared'];
+const PAGE_FOLDERS = ['banner-preview', 'var-window', 'pdp-builder', 'shared'];
 
 /** Writes the site into outDir (replacing it). Returns the list of files written, relative to outDir. */
 export function buildSite(outDir = path.join(ROOT, 'dist', 'site')) {
