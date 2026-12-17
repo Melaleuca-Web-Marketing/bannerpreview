@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Coco & Lala 3-in-1 Pet Travel Set",
   "tree": {
-    "id": "nmxrwvxz01jqy",
+    "id": "nmxrx3ou01ijl",
     "type": "widthControl",
     "fields": {},
     "params": {
@@ -15,7 +15,7 @@
     "slots": {
       "width-control-container-items": [
         {
-          "id": "nmxrwvxz024wy",
+          "id": "nmxrx3ou02gza",
           "type": "cb1",
           "fields": {},
           "params": {
@@ -33,10 +33,10 @@
           "slots": {
             "contentblock-left": [
               {
-                "id": "nmxrwvxz03qtz",
+                "id": "nmxrx3ou03b04",
                 "type": "cbRte",
                 "fields": {
-                  "description": "<div class=\"text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-60 xl:pb-60 xl:pl-40 xl:pr-30\">\n<h2 class=\"text-2xl-2 md:text-3xl lg:text-4xl xl:text-5xl xl:leading-tight pb-10 md:pb-20\"><span class=\"font-light\">Ready for</span> <span class=\"font-bold\">Wherever “Let’s Go” Takes You</span></h2>\n<p class=\"pb-20\">The funny thing about leaving home with a pet is that they don’t pack their own stuff.</p>\n<p>The Coco &amp; Lala 3-in-1 Pet Travel Set makes getting out together easier by keeping pet essentials ready for the adventures ahead. From an afternoon at the park to a weekend away, it’s designed for pet people who know that a little preparation leaves more time for the good part: exploring together!</p>\n</div>"
+                  "description": "<div class=\"text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-70 xl:pb-70 xl:pl-40 xl:pr-30\">\n<h2 class=\"text-2xl-2 md:text-3xl lg:text-4xl xl:text-5xl xl:leading-tight pb-10 md:pb-20\"><span class=\"font-light\">Ready for</span> <span class=\"font-bold\">Wherever “Let’s Go” Takes You</span></h2>\n<p class=\"pb-20\">The funny thing about leaving home with a pet is that they don’t pack their own stuff.</p>\n<p>The Coco &amp; Lala 3-in-1 Pet Travel Set makes getting out together easier by keeping pet essentials ready for the adventures ahead. From an afternoon at the park to a weekend away, it’s designed for pet people who know that a little preparation leaves more time for the good part: exploring together!</p>\n</div>"
                 },
                 "params": {},
                 "slots": {},
@@ -48,13 +48,13 @@
             ],
             "contentblock-right": [
               {
-                "id": "nmxrwvxz04gap",
+                "id": "nmxrx3ou04bjg",
                 "type": "cbImage",
                 "fields": {
-                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-64300--en-us.jpg",
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-11559--en-us.jpg",
                   "tabletImage": "",
-                  "mobileImage": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-64300-mobile--en-us.jpg",
-                  "alt": "A man walking a golden retriever on a leash, carrying a Coco & Lala water bottle"
+                  "mobileImage": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-11559-mobile--en-us.jpg",
+                  "alt": "A man standing at his front door holding a leash and a Coco & Lala water bottle, with a golden retriever beside him"
                 },
                 "params": {
                   "noDesktopImage": false,
@@ -74,7 +74,7 @@
           }
         },
         {
-          "id": "nmxrwvxz05vtd",
+          "id": "nmxrx3ou051r3",
           "type": "cb1",
           "fields": {},
           "params": {
@@ -92,7 +92,7 @@
           "slots": {
             "contentblock-left": [
               {
-                "id": "nmxrwvxz06q6d",
+                "id": "nmxrx3ou06tag",
                 "type": "cbImage",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/benefit-11559--en-us.jpg",
@@ -113,7 +113,7 @@
             ],
             "contentblock-right": [
               {
-                "id": "nmxrwvxz07ff3",
+                "id": "nmxrx3ou07oop",
                 "type": "cbRte",
                 "fields": {
                   "description": "<div class=\"text-left text-base xl:text-lg px-10 py-20 md:py-30 md:px-30 lg:px-30 xl:pt-30 xl:pb-30 xl:pl-40 xl:pr-40\">\n<h2 class=\"text-2xl md:text-3xl xl:text-4xl xl:leading-tight font-bold pb-10 md:pb-20\">On-the-Go Pet Travel Essential</h2>\n<p class=\"pb-20\">The Coco &amp; Lala 3-in-1 Pet Travel Set includes everything you need for an afternoon out with your pet.</p>\n<div class=\"flex items-start pb-10\"><span class=\"flex flex-none items-center justify-center w-30 h-30 mr-12 rounded-full border border-solid border-black bg-white text-base leading-none\">1</span><p>32 fl.oz. Water Bottle: Perfect for on-the-go pet hydration.</p></div>\n<div class=\"flex items-start pb-10\"><span class=\"flex flex-none items-center justify-center w-30 h-30 mr-12 rounded-full border border-solid border-black bg-white text-base leading-none\">2</span><p>Stainless Steel Water Bowl: Keep your pet hydrated with the detachable water bowl.</p></div>\n<div class=\"flex items-start pb-10\"><span class=\"flex flex-none items-center justify-center w-30 h-30 mr-12 rounded-full border border-solid border-black bg-white text-base leading-none\">3</span><p>Stainless Steel Food Bowl: Need to fuel up? Stop for a snack with the detachable food bowl.</p></div>\n<p class=\"pl-40\"><span class=\"font-bold\">Travel Set Care:</span> Hand wash recommended or cleaning with a soft brush. Do not microwave containers.</p>\n</div>"
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "nmxrwvxz18mbg",
+          "id": "nmxrx3ou08a0j",
           "type": "benefits",
           "fields": {
             "formattedTitle": "<h2 class=\"text-2xl md:text-4xl leading-tight font-light pt-20 pb-10\">Give Your Best Friend <span class=\"font-bold\">the Best Pet Care</span></h2>"
@@ -149,7 +149,7 @@
           "slots": {
             "benefit-item": [
               {
-                "id": "nmxrwvxz198vn",
+                "id": "nmxrx3ou0929o",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60291--en-us.jpg",
@@ -168,7 +168,7 @@
                 }
               },
               {
-                "id": "nmxrwvxz1ag8p",
+                "id": "nmxrx3ou0ai42",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60292--en-us.jpg",
@@ -187,7 +187,7 @@
                 }
               },
               {
-                "id": "nmxrwvxz1b4dl",
+                "id": "nmxrx3ou0bvka",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60293--en-us.jpg",
@@ -213,7 +213,7 @@
           }
         },
         {
-          "id": "nmxrwvxz1co1l",
+          "id": "nmxrx3ou0cte8",
           "type": "cb1",
           "fields": {},
           "params": {
@@ -231,7 +231,7 @@
           "slots": {
             "contentblock-left": [
               {
-                "id": "nmxrwvxz1dnib",
+                "id": "nmxrx3ou0doz2",
                 "type": "cbRte",
                 "fields": {
                   "description": "<div class=\"text-center text-base px-20 py-20 md:px-30 xl:px-60 xl:pt-70 xl:pb-50\"><picture><source media=\"(min-width: 768px)\" srcset=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo--en-us.png\"><img src=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo-mobile--en-us.png\" alt=\"Coco &amp; Lala\" class=\"mx-auto pb-10\" style=\"width: 228px; max-width: 100%;\"></picture><h2 class=\"font-light text-2xl md:text-3xl xl:text-4xl pb-5\">Look Good, <span class=\"font-bold\">Feel Good</span></h2><p>Grab all three Coco &amp; Lala supplements plus one of each accessory and save 10% on the <a href=\"#\">Complete Pet Bundle ❯</a></p></div>"
@@ -246,7 +246,7 @@
             ],
             "contentblock-right": [
               {
-                "id": "nmxrwvxz1ebig",
+                "id": "nmxrx3ou0elzq",
                 "type": "cbImage",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-group--en-us.jpg",

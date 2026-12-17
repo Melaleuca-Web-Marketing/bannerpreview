@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Coco & Lala Soft Chews 2-Pack",
   "tree": {
-    "id": "nmxrwrl5y1efw",
+    "id": "nmxrx2pb318my",
     "type": "widthControl",
     "fields": {},
     "params": {
@@ -15,7 +15,7 @@
     "slots": {
       "width-control-container-items": [
         {
-          "id": "nmxrwrl5y22tp",
+          "id": "nmxrx2pb3225f",
           "type": "cb1",
           "fields": {},
           "params": {
@@ -33,7 +33,7 @@
           "slots": {
             "contentblock-left": [
               {
-                "id": "nmxrwrl5y3ykp",
+                "id": "nmxrx2pb33brp",
                 "type": "cbImage",
                 "fields": {
                   "image": "",
@@ -54,7 +54,7 @@
             ],
             "contentblock-right": [
               {
-                "id": "nmxrwrl5y4xcd",
+                "id": "nmxrx2pb340zq",
                 "type": "cbRte",
                 "fields": {
                   "description": "<div class=\"text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-40 xl:pb-40 xl:pl-10 xl:pr-20\">\n<h2 class=\"text-2xl-2 md:text-3xl lg:text-4xl xl:text-5xl xl:leading-tight pb-10 md:pb-20\"><span class=\"font-bold\">Mix and Match</span> <span class=\"font-light\">Your Pet’s Favorite Soft Chews</span></h2>\n<p class=\"pb-20\">There’s always another walk to take, another box to explore, and another perfectly good reason to spin circles in the living room.</p>\n<p>Help your pet stay ready for the everyday adventures they love with two packs of Coco &amp; Lala Hip &amp; Joint Soft Chews or two packs of Coco &amp; Lala Gut Health Soft Chews—you can also choose one pack of each!</p>\n</div>"
@@ -74,7 +74,7 @@
           }
         },
         {
-          "id": "nmxrwrl5z5ctt",
+          "id": "nmxrx2pb35emt",
           "type": "benefits",
           "fields": {
             "formattedTitle": ""
@@ -90,7 +90,7 @@
           "slots": {
             "benefit-item": [
               {
-                "id": "nmxrwrl5z6iyy",
+                "id": "nmxrx2pb36u98",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-01--en-us.png",
@@ -109,7 +109,7 @@
                 }
               },
               {
-                "id": "nmxrwrl5z7r63",
+                "id": "nmxrx2pb37nj0",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-02--en-us.png",
@@ -128,7 +128,7 @@
                 }
               },
               {
-                "id": "nmxrwrl5z8wqt",
+                "id": "nmxrx2pb386cw",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-03--en-us.png",
@@ -147,7 +147,7 @@
                 }
               },
               {
-                "id": "nmxrwrl5z9tku",
+                "id": "nmxrx2pb39ttd",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-04--en-us.png",
@@ -173,7 +173,7 @@
           }
         },
         {
-          "id": "nmxrwrl5zaibq",
+          "id": "nmxrx2pb3a42l",
           "type": "benefits",
           "fields": {
             "formattedTitle": "<h2 class=\"text-2xl md:text-4xl leading-tight font-bold text-center pt-20 pb-10\">What’s Included in This Bundle</h2>"
@@ -189,7 +189,7 @@
           "slots": {
             "benefit-item": [
               {
-                "id": "nmxrwrl5zbzyq",
+                "id": "nmxrx2pb3bqiz",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/60291h-01-enus.png",
@@ -208,7 +208,7 @@
                 }
               },
               {
-                "id": "nmxrwrl5zc2cq",
+                "id": "nmxrx2pb3cn4p",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/60292h-01-enus.png",
@@ -234,7 +234,7 @@
           }
         },
         {
-          "id": "nmxrwrl5zdga9",
+          "id": "nmxrx2pb3dvkw",
           "type": "benefits",
           "fields": {
             "formattedTitle": "<h2 class=\"text-2xl md:text-4xl leading-tight font-light pt-20 pb-10\">Give Your Best Friend <span class=\"font-bold\">the Best Pet Care</span></h2>"
@@ -250,7 +250,7 @@
           "slots": {
             "benefit-item": [
               {
-                "id": "nmxrwrl5zedld",
+                "id": "nmxrx2pb3ew6f",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60291--en-us.jpg",
@@ -269,7 +269,7 @@
                 }
               },
               {
-                "id": "nmxrwrl5zf7j5",
+                "id": "nmxrx2pb3fy93",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60292--en-us.jpg",
@@ -288,7 +288,7 @@
                 }
               },
               {
-                "id": "nmxrwrl5zg9uf",
+                "id": "nmxrx2pb3grr2",
                 "type": "benefitItem",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60293--en-us.jpg",
@@ -314,7 +314,7 @@
           }
         },
         {
-          "id": "nmxrwrl5zhuco",
+          "id": "nmxrx2pb3hhhv",
           "type": "cb1",
           "fields": {},
           "params": {
@@ -332,7 +332,7 @@
           "slots": {
             "contentblock-left": [
               {
-                "id": "nmxrwrl5zisq2",
+                "id": "nmxrx2pb3i1mk",
                 "type": "cbRte",
                 "fields": {
                   "description": "<div class=\"text-center text-base px-20 py-20 md:px-30 xl:px-60 xl:pt-70 xl:pb-50\"><picture><source media=\"(min-width: 768px)\" srcset=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo--en-us.png\"><img src=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo-mobile--en-us.png\" alt=\"Coco &amp; Lala\" class=\"mx-auto pb-10\" style=\"width: 228px; max-width: 100%;\"></picture><h2 class=\"font-light text-2xl md:text-3xl xl:text-4xl pb-5\">Look Good, <span class=\"font-bold\">Feel Good</span></h2><p>Grab all three Coco &amp; Lala supplements plus one of each accessory and save 10% on the <a href=\"#\">Complete Pet Bundle ❯</a></p></div>"
@@ -347,7 +347,7 @@
             ],
             "contentblock-right": [
               {
-                "id": "nmxrwrl5zjs24",
+                "id": "nmxrx2pb3j8aq",
                 "type": "cbImage",
                 "fields": {
                   "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-group--en-us.jpg",

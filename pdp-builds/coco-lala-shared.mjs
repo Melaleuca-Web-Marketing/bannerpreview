@@ -78,3 +78,23 @@ export function guardImages(root) {
     for (const [k, v] of Object.entries(n.fields)) if (/<img/i.test(String(v).replace(LOGO, ""))) throw new Error(`${n.type}.${k} has an <img> in its text; use an image field`);
   });
 }
+
+/**
+ * What's Included in This Bundle: products in a 2-column Preferred list (image left, text right). The "Benefit List Enhancement with
+ * IMG Background" brand theme must be selected on the PDP item: it gives the images their rounded grey tile.
+ * items: [alt, image file name, title (HTML), text]
+ */
+export function includedList({ add, wc }, items) {
+  const list = add(wc, SLOT_KEYS.widthControl, "benefits", {
+    fields: { formattedTitle: `<h2 class="text-2xl md:text-4xl leading-tight font-bold text-center pt-20 pb-10">What’s Included in This Bundle</h2>` },
+    params: { columns: "2", preferred: true },
+  });
+  for (const [alt, file, title, text] of items) {
+    add(list.id, SLOT_KEYS.benefit, "benefitItem", { fields: { alt, image: CDN + file, imageWidth: "180", imageHeight: "180", description: `<div class="text-left text-base xl:text-lg pt-10 px-10 pb-20"><p class="font-bold uppercase pb-5">${title}</p><p>${text}</p></div>` } });
+  }
+  return list;
+}
+
+/** The two products a 2-Pack and the Complete Pet Wellness Bundle both list. */
+export const INCLUDED_GUT = ["Coco & Lala Gut Health Soft Chews pouch", "60291h-01-enus.png", "Coco &amp; Lala Gut Health Soft Chews", "Daily gut support for dogs with prebiotics, probiotics, and postbiotics to help support proper digestive function, normal bowel health and stool consistency, and immune system function."];
+export const INCLUDED_HIP = ["Coco & Lala Hip & Joint Soft Chews pouch", "60292h-01-enus.png", "Coco &amp; Lala Hip &amp; Joint Soft Chews", "Daily joint support for dogs of all sizes. Formulated to help maintain cartilage and connective tissue while supporting mobility, flexibility, and normal recovery from exercise."];

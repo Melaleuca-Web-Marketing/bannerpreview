@@ -1,4 +1,4 @@
-// Coco & Lala 3-in-1 Pet Travel Set (SKU 64300), About this Product. Design: "40 Detail Page - Mobile - 4" and "41 Detail Page - 4".
+// Coco & Lala 3-in-1 Pet Travel Set (SKU 11559), About this Product. Design: "40 Detail Page - Mobile - 4" and "41 Detail Page - 4".
 //   node build.mjs   ->  build.json (open it with Import file in the PDP Builder) and output.html (the long description markup)
 // The Pet Care list and bundle block are shared by every Coco & Lala page: see ../coco-lala-shared.mjs.
 // This page has no icon strip. The design marks the bottle size "US 32 fl.oz. / CA 960 mL"; CA has no PDP (text-only long descriptions), so this is the US text.
@@ -14,12 +14,12 @@ const { root, wc, add } = b;
 
 // 1. Ready for Wherever "Let's Go" Takes You: text left, photo right (the photo is the block's background from md up, as on the Elevate page); on mobile the photo goes above the text.
 const hero = add(wc, SLOT_KEYS.widthControl, "cb1", { params: { layoutGrid: "50-50", mobileSwap: true, removeDefaultPadding: true, removeVerticalPadding: true } });
-add(hero.id, SLOT_KEYS.cbLeft, "cbRte", { fields: { description: `<div class="text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-60 xl:pb-60 xl:pl-40 xl:pr-30">
+add(hero.id, SLOT_KEYS.cbLeft, "cbRte", { fields: { description: `<div class="text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-70 xl:pb-70 xl:pl-40 xl:pr-30">
 <h2 class="text-2xl-2 md:text-3xl lg:text-4xl xl:text-5xl xl:leading-tight pb-10 md:pb-20"><span class="font-light">Ready for</span> <span class="font-bold">Wherever “Let’s Go” Takes You</span></h2>
 <p class="pb-20">The funny thing about leaving home with a pet is that they don’t pack their own stuff.</p>
 <p>The Coco &amp; Lala 3-in-1 Pet Travel Set makes getting out together easier by keeping pet essentials ready for the adventures ahead. From an afternoon at the park to a weekend away, it’s designed for pet people who know that a little preparation leaves more time for the good part: exploring together!</p>
 </div>` } });
-add(hero.id, SLOT_KEYS.cbRight, "cbImage", { fields: { image: CDN + "header-64300--en-us.jpg", mobileImage: CDN + "header-64300-mobile--en-us.jpg", alt: "A man walking a golden retriever on a leash, carrying a Coco & Lala water bottle" }, params: { useHiddenInsteadOfOpacity: true } });
+add(hero.id, SLOT_KEYS.cbRight, "cbImage", { fields: { image: CDN + "header-11559--en-us.jpg", mobileImage: CDN + "header-11559-mobile--en-us.jpg", alt: "A man standing at his front door holding a leash and a Coco & Lala water bottle, with a golden retriever beside him" }, params: { useHiddenInsteadOfOpacity: true } });
 
 // 2. On-the-Go Pet Travel Essential: photo left, numbered list right on light blue. The photo is a picture at every width, not a background.
 const step = (n, html) => `<div class="flex items-start pb-10"><span class="flex flex-none items-center justify-center w-30 h-30 mr-12 rounded-full border border-solid border-black bg-white text-base leading-none">${n}</span><p>${html}</p></div>`;
