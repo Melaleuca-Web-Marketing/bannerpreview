@@ -235,3 +235,10 @@ Folder `.../Pets/Complete Pet Wellness Bundle` is `{1DB50F87-4E86-495F-BA6D-2FE2
 Media: 60293h-01-enus `{895C55CD-F5A4-EE89-37AE-FD98A2C41CDC}`, 11559h-01-enus `{DD42BFEB-1288-A3EC-D441-8876470815FF}`, bandana-group-h-01-enus `{B56450AB-3E3A-A480-568D-12289EC26A58}`. The three new list items are copies of the Gut Health item with CTA cleared. Item order in the list follows the tree (sort order by creation); check it on the page.
 
 Layout: hero text LEFT, image RIGHT, `MobileSwap=1`; list BLC `Columns={2}`, `Orientation={Horizontal}`, `Preferred={Preferred}`.
+
+## Gotchas found while checking the datasources
+
+- Image field values are XML: write `&amp;` in `alt`, never a bare `&` (`alt="Coco &amp; Lala ..."`). A bare `&` can make Sitecore read the field as empty. Text fields (Description, Formatted Title) are HTML, where `&amp;` is also correct.
+- The Content Editor must be in View > Raw values to read or write field text through the page. The setting is per user and was found switched off once; turn it on again before scripted edits.
+- A copied list (BLC) brings the source's Formatted Title with it. Check it against the build: the 2-Pack What's Included title still uses older markup (`text-gray-150 mb-0`, straight apostrophe, not centered), the Wellness Bundle copy was corrected to the build's.
+- To compare a saved field with a build without printing it (HTML in output is blocked), hash both sides (djb2 over UTF-16 code units) and compare the numbers.
