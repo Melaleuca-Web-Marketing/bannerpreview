@@ -137,3 +137,24 @@ Library path: `/sitecore/media library/Foundation/AWS/mela-cdn-source-prod/na/im
 | glamour-60293 | `{AB1FF20A-AEAF-C8AB-69EB-0235D37EFFFE}` |
 | upsell-pet-group | `{10F902FB-FA6F-5B15-F4FF-1A8857407A84}` |
 | upsell-pet-group-mobile | `{743812D5-AF9A-FA4E-CB0A-6FFA89B81994}` |
+
+## Gut Health datasources (en-US)
+
+Folder `/sitecore/content/Shared Datasources/NA/aboutthisproduct/Pets/Gut Health Soft Chews` is `{44E06C30-84C0-4EF3-AFD5-D249752BDD75}`. Items were copied from the 2-Pack, renamed, and filled from `pdp-builds/coco-lala-gut-health/build.mjs`.
+
+| Block | Item | ID |
+|---|---|---|
+| Hero CB1 | 01 - CB1 - A Happier Gut | `{75B40C15-C98C-43D3-8775-B4071576F969}` |
+| Hero image | 01 - CB Image - hero (header-60291, mobile header-60291-mobile) | `{E078D349-3110-46B4-B405-2F0969423820}` |
+| Hero text | 02 - CB RTE - A Happier Gut | `{9357B7AD-A586-423F-9829-B211C0127BEA}` |
+| Four Types CB1 | 03 - CB1 - Four Types of Support | `{A2E48579-889E-425F-B37C-6FC43794255A}` |
+| Four Types image | 03 - CB Image - Four Types (benefit-60291, mobile benefit-60291-mobile) | `{2D274320-5555-4DFC-AE7C-D893AE1B8796}` |
+| Four Types text | 04 - CB RTE - Four Types | `{33871BDF-CB18-4A50-8108-7F4A9269D1DB}` |
+
+The Icon Strip BLC `{19F56C8A-10DE-4DE2-98A8-3F21BFC3E4AF}` now lives in `.../Pets/Shared` (ID unchanged), so the 2-Pack, Gut Health and Hip & Joint pages all use it.
+
+Four Types block: CB1 `LayoutGrid={50-50}`, `Remove Default Padding=1`, `Remove Vertical Padding=1`, `WrapperBackground` beige `#E2DFD9`; CB Image in picture mode, `No Desktop Image=1` only (no Use Hidden).
+
+Content Editor tips: Copy to / Move to dialogs accept a typed path in the Path box; Rename (ribbon) edits the selected item, so select the item (not the folder) first. Image fields take `<image mediaid="{ID}" alt="..." />`.
+
+More media: header-60291 `{12A4284F-1026-BC59-BD18-779DA5D65807}`, header-60291-mobile `{9DDE3DD6-639C-9756-6308-B458630185E8}`, benefit-60291 `{F97B5B8C-6DB1-C633-70BF-A0BD8896867D}`, benefit-60291-mobile `{CE4DD555-0800-DD1F-FA9C-01D136EFC75B}`, header-63908 `{5782DC2E-ED87-564D-39C2-8A76B32E9261}`, header-63908-mobile `{8192FA68-AFFA-1825-1ACF-4A0CF14987EB}`. The 2-Pack hero image item is now filled with the 63908 pair.
