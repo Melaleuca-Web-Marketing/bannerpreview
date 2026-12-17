@@ -131,3 +131,13 @@ Only two modes exist, and the builder follows them:
 
 - **Background mode** (default, No desktop image off): the image is `m-contentBlock__bg -desktop` with `background-size: cover` across the whole block, so it always fills the block's height. It needs a full-width composite image (for example 2340×1240 for a 1170-wide block, with the empty half on the text side). The column's own image is a mobile-only copy; turn on **Use hidden instead of opacity** (`md:hidden`) as the Elevate page does, so the invisible copy takes no space.
 - **Picture mode** (No desktop image on): the image is an `<img>` in its column, scaled to the column width, so its height is fixed by its aspect ratio (a 1170×980 image in a 585px column is 490px tall). The block grows to fit the text and the image does not stretch. Below 1024px the mobile image is used instead (a different crop), so the height changes there. Fit the text to the image height, or accept the gap.
+
+## Putting a build into Sitecore (learned on the 2-Pack page, dep2)
+
+- **Layout lives in the version's Final renderings field**, a delta XML (`<r><d id="{device}"><r uid=… p:before/p:after=… s:ds=… s:id=… s:par=… s:ph=… />…`). `pdp-builds/sitecore-backups/gen-2pack-layout.mjs` writes it from the datasource IDs. The rendering IDs are: Width Control Container `{98028B02…}`, CB1 `{67AC613B…}`, Content Block Image `{1B4D8946…}`, Content Block RTE `{86158159…}`, Benefit List Container `{C564BAE4…}`, Benefit Item `{99BABDC2…}`.
+- **Parameter names go in with literal spaces** (`Remove Default Padding=1`). Encoding them as `%20` gets them mangled to `Remove_20Default_20Padding` and silently ignored. Only the values are URL-encoded (dropdown values are item IDs, e.g. `LayoutGrid=%7B…50-50 item…%7D`).
+- **Dropdown values are IDs**: LayoutGrid 50-50 `{DED5250D…}`; Columns 2 `{C1231C72…}`, 3 `{E2582149…}`, 4 `{63612555…}`; Orientation Horizontal `{D3783D1A…}`, Vertical `{138E0B80…}`; Preferred `{FC9DF305…}`; ImageAlignment Center `{3D1A8116…}`.
+- **The CB1 background color is the `Color` parameter** (hex, for example `#BADEE7`), not `WrapperBackground`. A Benefit List's `Color` is its background too. This is how the Elevate page does it.
+- **Blocks are direct children of the `about-product` placeholder**; a Width Control Container is not needed for width (they render 1170px).
+- **Saving a page item** that has the required `Product` field empty shows "Some of the fields in this item contain critical errors" and does nothing until you confirm it.
+- **Datasource field editing**: fields are plain text boxes in raw-values mode; set the value and Save. Image fields hold `<image mediaid="{ID}" alt="…" width="…" height="…" />`.
