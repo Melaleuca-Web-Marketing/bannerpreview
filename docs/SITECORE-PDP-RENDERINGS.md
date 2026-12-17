@@ -158,3 +158,18 @@ Four Types block: CB1 `LayoutGrid={50-50}`, `Remove Default Padding=1`, `Remove 
 Content Editor tips: Copy to / Move to dialogs accept a typed path in the Path box; Rename (ribbon) edits the selected item, so select the item (not the folder) first. Image fields take `<image mediaid="{ID}" alt="..." />`.
 
 More media: header-60291 `{12A4284F-1026-BC59-BD18-779DA5D65807}`, header-60291-mobile `{9DDE3DD6-639C-9756-6308-B458630185E8}`, benefit-60291 `{F97B5B8C-6DB1-C633-70BF-A0BD8896867D}`, benefit-60291-mobile `{CE4DD555-0800-DD1F-FA9C-01D136EFC75B}`, header-63908 `{5782DC2E-ED87-564D-39C2-8A76B32E9261}`, header-63908-mobile `{8192FA68-AFFA-1825-1ACF-4A0CF14987EB}`. The 2-Pack hero image item is now filled with the 63908 pair.
+
+## Hip & Joint datasources (en-US)
+
+Folder `.../Pets/Hip and Joint Soft Chews` is `{3D5D47F1-D362-4023-B78B-945FC1650443}`. Same six items as Gut Health, copied from it.
+
+| Block | Item | ID |
+|---|---|---|
+| Hero CB1 | 01 - CB1 - Keep Them Moving | `{25B38BE7-AC6B-40BC-B2CE-D885C296805C}` |
+| Hero image | 01 - CB Image - hero (header-60292 `{36DF0004-A86D-5AA5-081C-251524DCE309}`, mobile `{6F3D1269-1951-C19E-DC2F-73AED79301FB}`) | `{AECB2D0C-9BC5-4B68-88A1-560D03E75B87}` |
+| Hero text | 02 - CB RTE - Keep Them Moving | `{42716E8B-B710-465C-8F90-301639C88DDE}` |
+| Daily Joint CB1 | 03 - CB1 - Daily Joint Support | `{243780E1-FD23-4CEC-BEEF-674DF522E892}` |
+| Daily Joint image | 03 - CB Image - Daily Joint Support (benefit-60292 `{68BD5B39-6D77-D70E-B501-17A1A1425102}`, mobile `{AF813FFA-922A-D9C1-16B9-0575D19770E1}`) | `{26924AB0-DF9C-44AB-88DD-2AF5B1C07B48}` |
+| Daily Joint text | 04 - CB RTE - Daily Joint Support | `{9F0AF699-6A80-4D08-A19F-6AC6FD0BE65C}` |
+
+Hip & Joint hero layout differs from Gut Health: image LEFT, text RIGHT, no `MobileSwap`, no `No Mobile Image` (as in `pdp-builds/coco-lala-hip-joint/build.mjs`); the hero image uses `Use Hidden Instead of Opacity=1`.
