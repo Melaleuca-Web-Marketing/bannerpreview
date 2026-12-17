@@ -1,0 +1,365 @@
+{
+  "kind": "pdp-build",
+  "version": 1,
+  "name": "Coco & Lala Advanced Skin Support",
+  "tree": {
+    "id": "nmxrwsjf712li",
+    "type": "widthControl",
+    "fields": {},
+    "params": {
+      "containOnDesktop": true,
+      "containOnMobile": false,
+      "removePadding": false,
+      "widthClassOverride": ""
+    },
+    "slots": {
+      "width-control-container-items": [
+        {
+          "id": "nmxrwsjf72zpy",
+          "type": "cb1",
+          "fields": {},
+          "params": {
+            "wrapperBackground": "",
+            "layoutGrid": "50-50",
+            "mobileSwap": true,
+            "mobileContain": false,
+            "removeDefaultPadding": true,
+            "removeVerticalPadding": true,
+            "noMobileImage": false,
+            "leftFullWidth": false,
+            "rightFullWidth": false,
+            "removeMaxWidth": false
+          },
+          "slots": {
+            "contentblock-left": [
+              {
+                "id": "nmxrwsjf839oa",
+                "type": "cbRte",
+                "fields": {
+                  "description": "<div class=\"text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-40 xl:pb-40 xl:pl-40 xl:pr-30\">\n<h2 class=\"text-2xl-2 md:text-3xl lg:text-4xl xl:text-5xl xl:leading-tight font-light pb-10 md:pb-20\">Healthy-Looking Coats Start with <span class=\"font-bold\">Healthy Skin</span></h2>\n<p class=\"pb-20\">Your pet’s skin does more than support a beautiful coat. It also serves as an important protective barrier.</p>\n<p class=\"pb-20\">Coco &amp; Lala Advanced Skin Support combines omega-3 fatty acids from salmon oil with vitamin E and astaxanthin to support normal skin health and moisture content in dogs and cats, including those with sensitive skin.</p>\n<p>EPA and DHA provide omega-3 support, while vitamin E and astaxanthin add antioxidant protection. This daily liquid supplement makes targeted skin support a simple addition to your pet’s wellness routine.</p>\n</div>"
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ],
+            "contentblock-right": [
+              {
+                "id": "nmxrwsjf84oth",
+                "type": "cbImage",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-60293--en-us.jpg",
+                  "tabletImage": "",
+                  "mobileImage": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-60293-mobile--en-us.jpg",
+                  "alt": "A woman in a yellow cardigan kneeling to give a small brown dog a supplement"
+                },
+                "params": {
+                  "noDesktopImage": false,
+                  "useHiddenInsteadOfOpacity": true
+                },
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ]
+          },
+          "wrapper": {
+            "className": "",
+            "background": ""
+          }
+        },
+        {
+          "id": "nmxrwsjf85gp1",
+          "type": "benefits",
+          "fields": {
+            "formattedTitle": ""
+          },
+          "params": {
+            "wrapperBackground": "rgb(186, 222, 231)",
+            "orientation": "Horizontal",
+            "columns": "3",
+            "preferred": false,
+            "hideHeader": true,
+            "border": false
+          },
+          "slots": {
+            "benefit-item": [
+              {
+                "id": "nmxrwsjf86quh",
+                "type": "benefitItem",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-02--en-us.png",
+                  "imageWidth": "80",
+                  "imageHeight": "80",
+                  "alt": "Dropper with a slash through it",
+                  "description": "<div class=\"text-base text-center pt-10 px-10 pb-10\"><p>No Artificial Colors or Dyes</p></div>",
+                  "ctaUrl": "",
+                  "ctaText": ""
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              },
+              {
+                "id": "nmxrwsjf87imj",
+                "type": "benefitItem",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-03--en-us.png",
+                  "imageWidth": "80",
+                  "imageHeight": "80",
+                  "alt": "Flask with a slash through it",
+                  "description": "<div class=\"text-base text-center pt-10 px-10 pb-10\"><p>No Artificial Flavors</p></div>",
+                  "ctaUrl": "",
+                  "ctaText": ""
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              },
+              {
+                "id": "nmxrwsjf884lt",
+                "type": "benefitItem",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/icon-04--en-us.png",
+                  "imageWidth": "80",
+                  "imageHeight": "80",
+                  "alt": "Mortar and pestle",
+                  "description": "<div class=\"text-base text-center pt-10 px-10 pb-10\"><p>Science-Backed Formula</p></div>",
+                  "ctaUrl": "",
+                  "ctaText": ""
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ]
+          },
+          "wrapper": {
+            "className": "",
+            "background": ""
+          }
+        },
+        {
+          "id": "nmxrwsjf89x83",
+          "type": "cb1",
+          "fields": {},
+          "params": {
+            "wrapperBackground": "rgb(226, 223, 217)",
+            "layoutGrid": "50-50",
+            "mobileSwap": false,
+            "mobileContain": false,
+            "removeDefaultPadding": true,
+            "removeVerticalPadding": true,
+            "noMobileImage": false,
+            "leftFullWidth": false,
+            "rightFullWidth": false,
+            "removeMaxWidth": false
+          },
+          "slots": {
+            "contentblock-left": [
+              {
+                "id": "nmxrwsjf8axg6",
+                "type": "cbImage",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/benefit-60293--en-us.jpg",
+                  "tabletImage": "",
+                  "mobileImage": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/benefit-60293-mobile--en-us.jpg",
+                  "alt": "A spoon of Coco & Lala Advanced Skin Support being filled from the pump bottle"
+                },
+                "params": {
+                  "noDesktopImage": true,
+                  "useHiddenInsteadOfOpacity": false
+                },
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ],
+            "contentblock-right": [
+              {
+                "id": "nmxrwsjf8b9jt",
+                "type": "cbRte",
+                "fields": {
+                  "description": "<div class=\"text-left text-base xl:text-lg px-10 py-20 md:py-30 md:px-30 lg:px-30 xl:pt-20 xl:pb-20 xl:pl-40 xl:pr-40\">\n<h2 class=\"text-2xl md:text-3xl xl:text-4xl xl:leading-tight pb-10\"><span class=\"font-bold\">Daily Skin Support,</span><br><span class=\"font-light\">One Pump at a Time</span></h2>\n<p class=\"pb-10\"><span class=\"font-bold\">EPA &amp; DHA FROM SALMON OIL:</span> Powerful omega-3 fatty acids that help support normal inflammatory processes, healthy skin, and a soft, healthy-looking coat.</p>\n<p class=\"pb-10\"><span class=\"font-bold\">VITAMIN E:</span> A fat-soluble antioxidant that helps protect cells against oxidative stress and complements the omega-3 fatty acids in the formula.</p>\n<p class=\"pb-20\"><span class=\"font-bold\">ASTAXANTHIN:</span> A powerful carotenoid antioxidant that provides additional antioxidant support.</p>\n<p class=\"font-bold pb-5\">FOR USE IN DOGS AND CATS ONLY. ADMINISTER ORALLY DAILY.</p>\n<ul class=\"list-disc pl-20\">\n<li>Cats &amp; small dogs (&lt;25 lbs): 1 pump (about 2 mL)</li>\n<li>Medium dogs (25–50 lbs): 2 pumps (about 4 mL)</li>\n<li>Large dogs (51–75 lbs): 3 pumps (about 6 mL)</li>\n<li>Extra-large dogs (&gt;75 lbs): 4 pumps (about 8 mL)</li>\n</ul>\n</div>"
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ]
+          },
+          "wrapper": {
+            "className": "",
+            "background": ""
+          }
+        },
+        {
+          "id": "nmxrwsjf8c000",
+          "type": "benefits",
+          "fields": {
+            "formattedTitle": "<h2 class=\"text-2xl md:text-4xl leading-tight font-light pt-20 pb-10\">Give Your Best Friend <span class=\"font-bold\">the Best Pet Care</span></h2>"
+          },
+          "params": {
+            "wrapperBackground": "",
+            "orientation": "Horizontal",
+            "columns": "3",
+            "preferred": false,
+            "hideHeader": false,
+            "border": false
+          },
+          "slots": {
+            "benefit-item": [
+              {
+                "id": "nmxrwsjf8ducb",
+                "type": "benefitItem",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60291--en-us.jpg",
+                  "imageWidth": "",
+                  "imageHeight": "",
+                  "alt": "Coco & Lala Gut Health Soft Chews pouch with chews on a plate",
+                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Gut Health Soft Chews ❯</a></p><p>For dogs. Support healthy digestion and normal bowel function with a unique 4-in-1 solution.</p></div>",
+                  "ctaUrl": "",
+                  "ctaText": ""
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              },
+              {
+                "id": "nmxrwsjf8e10y",
+                "type": "benefitItem",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60292--en-us.jpg",
+                  "imageWidth": "",
+                  "imageHeight": "",
+                  "alt": "Coco & Lala Hip & Joint Soft Chews pouch with bacon on a plate",
+                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Hip &amp; Joint Soft Chews ❯</a></p><p>For dogs. Support mobility, flexibility, and healthy joints for your active pet.</p></div>",
+                  "ctaUrl": "",
+                  "ctaText": ""
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              },
+              {
+                "id": "nmxrwsjf8fuev",
+                "type": "benefitItem",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60293--en-us.jpg",
+                  "imageWidth": "",
+                  "imageHeight": "",
+                  "alt": "Coco & Lala Advanced Skin Support bottle",
+                  "description": "<div class=\"text-left text-base xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Advanced Skin Support ❯</a></p><p>For dogs and cats. Support normal skin health and moisture content.</p></div>",
+                  "ctaUrl": "",
+                  "ctaText": ""
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ]
+          },
+          "wrapper": {
+            "className": "",
+            "background": ""
+          }
+        },
+        {
+          "id": "nmxrwsjf8gv74",
+          "type": "cb1",
+          "fields": {},
+          "params": {
+            "wrapperBackground": "rgb(186, 222, 231)",
+            "layoutGrid": "50-50",
+            "mobileSwap": true,
+            "mobileContain": false,
+            "removeDefaultPadding": true,
+            "removeVerticalPadding": true,
+            "noMobileImage": false,
+            "leftFullWidth": false,
+            "rightFullWidth": false,
+            "removeMaxWidth": false
+          },
+          "slots": {
+            "contentblock-left": [
+              {
+                "id": "nmxrwsjf8hsgh",
+                "type": "cbRte",
+                "fields": {
+                  "description": "<div class=\"text-center text-base px-20 py-20 md:px-30 xl:px-60 xl:pt-70 xl:pb-50\"><picture><source media=\"(min-width: 768px)\" srcset=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo--en-us.png\"><img src=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo-mobile--en-us.png\" alt=\"Coco &amp; Lala\" class=\"mx-auto pb-10\" style=\"width: 228px; max-width: 100%;\"></picture><h2 class=\"font-light text-2xl md:text-3xl xl:text-4xl pb-5\">Look Good, <span class=\"font-bold\">Feel Good</span></h2><p>Grab all three Coco &amp; Lala supplements plus one of each accessory and save 10% on the <a href=\"#\">Complete Pet Bundle ❯</a></p></div>"
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ],
+            "contentblock-right": [
+              {
+                "id": "nmxrwsjf8iw0j",
+                "type": "cbImage",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-group--en-us.jpg",
+                  "tabletImage": "",
+                  "mobileImage": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-group-mobile--en-us.jpg",
+                  "alt": "Coco & Lala bottle, pouches, supplements and bandanas"
+                },
+                "params": {
+                  "noDesktopImage": true,
+                  "useHiddenInsteadOfOpacity": false
+                },
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ]
+          },
+          "wrapper": {
+            "className": "",
+            "background": ""
+          }
+        }
+      ]
+    },
+    "wrapper": {
+      "className": "",
+      "background": ""
+    }
+  },
+  "themes": {
+    "selected": [],
+    "custom": ""
+  }
+}

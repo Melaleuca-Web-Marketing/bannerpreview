@@ -26,15 +26,16 @@ export function createBuild() {
   return { root, wc: root.id, add };
 }
 
-/** Four reassurance points on a light blue band (stacked on mobile, four across from md). */
-export function iconStrip({ add, wc }) {
-  const points = add(wc, SLOT_KEYS.widthControl, "benefits", { params: { columns: "4", hideHeader: true, wrapperBackground: BLUE } });
-  for (const [alt, icon, text] of [
+/** Four reassurance points on a light blue band (stacked on mobile, four across from md). skip: icon files to leave out (a page with fewer claims). */
+export function iconStrip({ add, wc }, { skip = [] } = {}) {
+  const icons = [
     ["Stethoscope with a paw print", "icon-01--en-us.png", "Veterinarian Formulated"],
     ["Dropper with a slash through it", "icon-02--en-us.png", "No Artificial Colors or Dyes"],
     ["Flask with a slash through it", "icon-03--en-us.png", "No Artificial Flavors"],
     ["Mortar and pestle", "icon-04--en-us.png", "Science-Backed Formula"],
-  ]) {
+  ].filter(([, icon]) => !skip.includes(icon));
+  const points = add(wc, SLOT_KEYS.widthControl, "benefits", { params: { columns: String(icons.length), hideHeader: true, wrapperBackground: BLUE } });
+  for (const [alt, icon, text] of icons) {
     add(points.id, SLOT_KEYS.benefit, "benefitItem", { fields: { alt, image: CDN + icon, imageWidth: "80", imageHeight: "80", description: `<div class="text-base text-center pt-10 px-10 pb-10"><p>${text}</p></div>` } });
   }
   return points;
