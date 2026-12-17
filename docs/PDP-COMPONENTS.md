@@ -114,3 +114,20 @@ Both themes also remove the item border, set the list's max width to 1210px, and
 Other themes in the list (Access, Alloy, Cardiomega, CellWise, Ecosense, Elevate, Fiberwise, Florify, …) are brand themes and were not read. The Travel Bundle page also loads `brand-peak.css`, which is empty.
 
 In the builder, themes are all **off by default**. Turning one on loads its stylesheet in the previews, and the Output notes which themes to select on the PDP item. A "other theme stylesheets" box takes any other theme's link. With a Preferred, 2-column list and the "with IMG Background" theme on, the preview matches the live page at 415, 768 and 1210: 180×180 image, `#f7f7f7`, 33px radius, 10px padding, 10px/16px margins from md, no item border.
+
+## Wrapper options (found building the Coco & Lala PDP)
+
+The parameters templates for **CB1** and **Benefit List Container** (and the Full Width Banner props) inherit the same shared templates, which hold options the builder had not modelled:
+
+- **WrapperBackground** (text): the color behind a component. On a CB1 it is set inline on `m-contentBlock__backgrounds` (`style="background-color: …"`), as on the live Elevate Pre-Workout page. On a Benefit List it is set inline on the `m-benefitsList` article. The builder has a "Wrapper background" option on both.
+- **Padding** (top, right, bottom, left) and **Margin** (top, bottom) droplinks. The value lists were not read, so the builder does not model them yet.
+- **Color** (a theme color, text), **Hide For WeChat**, and for CB1 **HorizontalAlignment** and **VerticalAlignment** droplinks. Benefit Lists also inherit desktop and mobile background images. Not modelled yet.
+- The Full Width Banner datasource has a **Background Color** field (shows behind the text, such as under the image when the banner stacks on mobile). The builder has it.
+- A CB1 whose image shows as a picture instead of a background (**No desktop image**) renders `<picture>` with a `(min-width: 1024px)` source for the desktop image and the mobile image as the default, as on live pages. The first column always carries `right-ee`, even when it holds the image.
+
+## Image height in a CB1 (what the live component can do)
+
+Only two modes exist, and the builder follows them:
+
+- **Background mode** (default, No desktop image off): the image is `m-contentBlock__bg -desktop` with `background-size: cover` across the whole block, so it always fills the block's height. It needs a full-width composite image (for example 2340×1240 for a 1170-wide block, with the empty half on the text side). The column's own image is a mobile-only copy; turn on **Use hidden instead of opacity** (`md:hidden`) as the Elevate page does, so the invisible copy takes no space.
+- **Picture mode** (No desktop image on): the image is an `<img>` in its column, scaled to the column width, so its height is fixed by its aspect ratio (a 1170×980 image in a 585px column is 490px tall). The block grows to fit the text and the image does not stretch. Below 1024px the mobile image is used instead (a different crop), so the height changes there. Fit the text to the image height, or accept the gap.

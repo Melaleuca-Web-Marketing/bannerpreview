@@ -52,6 +52,7 @@ export const COMPONENTS = {
     hint: "Two columns. Each column takes a Content Block RTE, Image or Video.",
     fields: [],
     params: [
+      { key: "wrapperBackground", label: "Wrapper background", type: "text", default: "", note: "WrapperBackground; set inline on the block's background layer, e.g. rgb(226, 227, 229)" },
       { key: "layoutGrid", label: "Layout grid", type: "select", options: GRID_OPTIONS, default: "50-50", note: "50-50 renders -w5050 (inferred for the others)" },
       { key: "mobileSwap", label: "Mobile swap", type: "checkbox", default: false, note: "-mobileSwap: image above text on mobile" },
       { key: "mobileContain", label: "Mobile contain", type: "checkbox", default: false, renders: false },
@@ -112,6 +113,7 @@ export const COMPONENTS = {
       { key: "tabletImage", label: "Tablet image", type: "url", default: "", note: "Falls back to the desktop image" },
       { key: "mobileImage", label: "Mobile image", type: "url", default: "", note: "Shown below 576px" },
       { key: "alt", label: "Alt text", type: "text", default: "" },
+      { key: "backgroundColor", label: "Background color", type: "text", default: "", note: "Shows behind the text, e.g. under the image when the banner stacks on mobile" },
       { key: "body", label: "Body", type: "html", default: '<div class="text-center"><h2 class="font-light text-2xl md:text-3xl pb-5">Headline <span class="font-bold">goes here</span></h2><p class="text-base">Call to action ❯</p></div>' },
       { key: "link", label: "Link", type: "text", default: "", note: "Left empty it comes out as #" },
     ],
@@ -134,6 +136,7 @@ export const COMPONENTS = {
     hint: "A list of Benefit Items with an optional title and intro.",
     fields: [{ key: "formattedTitle", label: "Formatted title", type: "html", default: "" }],
     params: [
+      { key: "wrapperBackground", label: "Wrapper background", type: "text", default: "", note: "WrapperBackground; set inline on the list, e.g. rgb(185, 221, 230)" },
       { key: "orientation", label: "Orientation", type: "select", options: ["Horizontal", "Vertical"], default: "Horizontal", note: "-horizontal (inferred for Vertical)" },
       { key: "columns", label: "Columns", type: "select", options: ["2", "3", "4", "5"], default: "3", note: "-perRow3 (inferred for the others)" },
       { key: "preferred", label: "Preferred", type: "checkbox", default: false, note: "-preferred; the Benefit List Enhancement brand themes style these lists" },

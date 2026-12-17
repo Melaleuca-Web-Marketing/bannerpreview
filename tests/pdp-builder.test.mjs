@@ -203,3 +203,31 @@ test('tool switcher: every link points at a page that exists in the site', async
     assert.ok(fs.existsSync(path.join(import.meta.dirname, '..', 'extension', file)), `${t.name} -> ${file}`);
   }
 });
+
+test('wrapper backgrounds: content block layer, benefit list and banner carry their colors inline', () => {
+  const root = createRoot();
+  const cb = addChild(root, root.id, SLOT_KEYS.widthControl, 'cb1');
+  cb.params.wrapperBackground = 'rgb(226, 227, 229)';
+  addChild(root, cb.id, SLOT_KEYS.cbRight, 'cbRte');
+  const list = addChild(root, root.id, SLOT_KEYS.widthControl, 'benefits');
+  list.params.wrapperBackground = 'rgb(185, 221, 230)';
+  const banner = addChild(root, root.id, SLOT_KEYS.widthControl, 'fullWidthBanner');
+  banner.fields.backgroundColor = '#b9dde6';
+  const html = renderTree(root);
+  assert.match(html, /<div class="m-contentBlock__backgrounds" style="background-color: rgb\(226, 227, 229\);"><\/div>/);
+  assert.match(html, /<article class="m-benefitsList -horizontal -perRow3" style="background: rgb\(185, 221, 230\);">/);
+  assert.match(html, /class="m-fwBanner -h-sm" style="background-color: #b9dde6;"/);
+  const plain = renderTree(createRoot());
+  assert.doesNotMatch(plain, /style=/);
+});
+
+test('an image shown as a picture (no desktop image) gets its desktop image from 1024px up', () => {
+  const root = createRoot();
+  const cb = addChild(root, root.id, SLOT_KEYS.widthControl, 'cb1');
+  const img = addChild(root, cb.id, SLOT_KEYS.cbLeft, 'cbImage');
+  Object.assign(img.fields, { image: 'https://example.com/d.jpg', mobileImage: 'https://example.com/m.jpg' });
+  img.params.noDesktopImage = true;
+  const html = renderTree(root);
+  assert.match(html, /<picture class="a-genImg"><source srcset="https:\/\/example.com\/d.jpg" media="\(min-width: 1024px\)"><img src="https:\/\/example.com\/m.jpg"/);
+  assert.doesNotMatch(html, /m-contentBlock__bg/);
+});

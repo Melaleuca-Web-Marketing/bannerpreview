@@ -57,9 +57,9 @@ const RENDERERS = {
     const cls = classes("m-contentBlock", p.mobileSwap && "-mobileSwap", grid);
     // The desktop background comes from the first Content Block Image that has one.
     const bgNode = [...left, ...right].find((n) => n.type === "cbImage" && !n.params.noDesktopImage);
-    const bg = bgNode
-      ? `<div class="m-contentBlock__backgrounds"><div class="m-contentBlock__bg -desktop" style="background-image: url('${esc(img(bgNode.fields.image, opts, 1170, 528, "Desktop"))}');"></div></div>`
-      : "";
+    const wrapStyle = p.wrapperBackground ? ` style="background-color: ${esc(p.wrapperBackground)};"` : "";
+    const bgLayer = bgNode ? `<div class="m-contentBlock__bg -desktop" style="background-image: url('${esc(img(bgNode.fields.image, opts, 1170, 528, "Desktop"))}');"></div>` : "";
+    const bg = bgLayer || wrapStyle ? `<div class="m-contentBlock__backgrounds"${wrapStyle}>${bgLayer}</div>` : "";
     const colCls = classes("m-contentBlock__columns", p.removeVerticalPadding && "py-0", p.removeDefaultPadding && "-removeHorizontalPadding");
     const col = (nodes, first) => {
       const inner = nodes.map((n) => renderNode(n, opts, { cb1: p })).join("");
@@ -77,7 +77,9 @@ const RENDERERS = {
     const cb1 = ctx.cb1 || {};
     const hide = p.noDesktopImage ? "" : p.useHiddenInsteadOfOpacity ? "md:hidden" : "md:opacity-0";
     // The live picture holds just the mobile image (the desktop image is the background above); a tablet image, if set, shows from 576px.
-    const tablet = f.tabletImage ? `<source srcset="${esc(f.tabletImage)}" media="(min-width: 576px)">` : "";
+    // With "No desktop image" the picture is what shows on desktop, so it gets the desktop image from 1024px up (as on the live pages).
+    const desktopSrc = p.noDesktopImage && f.image ? `<source srcset="${esc(f.image)}" media="(min-width: 1024px)">` : "";
+    const tablet = desktopSrc + (f.tabletImage ? `<source srcset="${esc(f.tabletImage)}" media="(min-width: 576px)">` : "");
     const mobile = img(f.mobileImage || f.tabletImage || f.image, opts, 415, 415, "Mobile");
     const mediaCls = classes("m-contentBlock__media object-top w-full", hide, cb1.noMobileImage && "hidden md:block");
     return `<div class="${mediaCls}"><picture class="a-genImg">${tablet}<img src="${esc(mobile)}" alt="${esc(f.alt)}" class="a-genImg__img"></picture></div>`;
@@ -97,7 +99,8 @@ const RENDERERS = {
     const rowCls = classes("m-fwBanner__row -columns", BANNER_WIDTHS[p.size], BANNER_HALIGN[p.horizontalAlignment], BANNER_VALIGN[p.verticalAlignment], p.rowClasses);
     const sources = [["(min-width: 1024px)", desktop], ["(min-width: 768px)", tablet], ["(min-width: 576px)", tablet], ["(max-width: 575px)", mobileSrc]]
       .map(([m, s]) => `<source srcset="${esc(s)}" media="${m}">`).join("");
-    return `<a href="${esc(f.link || "#")}" data-testid="link-fullWidthBanner" class="${bannerCls}"><div class="m-fwBanner__row -media"><picture class="a-genImg">${sources}<img src="${esc(desktop)}" alt="${esc(f.alt)}" class="a-genImg__img"></picture></div><div class="${rowCls}"><div class="m-fwBanner__columns"><div class="m-fwBanner__col -content"><div class="m-fwBanner__rte"><div class="m-rte">${f.body || ""}</div></div></div></div></div></a>`;
+    const bannerStyle = f.backgroundColor ? ` style="background-color: ${esc(f.backgroundColor)};"` : "";
+    return `<a href="${esc(f.link || "#")}" data-testid="link-fullWidthBanner" class="${bannerCls}"${bannerStyle}><div class="m-fwBanner__row -media"><picture class="a-genImg">${sources}<img src="${esc(desktop)}" alt="${esc(f.alt)}" class="a-genImg__img"></picture></div><div class="${rowCls}"><div class="m-fwBanner__columns"><div class="m-fwBanner__col -content"><div class="m-fwBanner__rte"><div class="m-rte">${f.body || ""}</div></div></div></div></div></a>`;
   },
 
   benefits(node, opts) {
@@ -111,7 +114,8 @@ const RENDERERS = {
     );
     const title = node.fields.formattedTitle;
     const header = title && !p.hideHeader ? `<header class="m-benefitsList__header"><div class="text-center">${title}</div></header>` : "";
-    return `<article class="${cls}">${header}<ul class="m-benefitsList__list">${slotHtml(node, SLOT_KEYS.benefit, opts)}</ul></article>`;
+    const style = p.wrapperBackground ? ` style="background: ${esc(p.wrapperBackground)};"` : "";
+    return `<article class="${cls}"${style}>${header}<ul class="m-benefitsList__list">${slotHtml(node, SLOT_KEYS.benefit, opts)}</ul></article>`;
   },
 
   benefitItem(node, opts) {

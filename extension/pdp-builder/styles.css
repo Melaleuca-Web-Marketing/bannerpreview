@@ -76,3 +76,47 @@ code { background: var(--accent-soft); padding: 0 4px; border-radius: 3px; }
 
 details.panel > summary { list-style: revert; }
 details.panel[open] > summary { margin-bottom: 4px; }
+
+/* HTML fields use the banner tool's code editor (class suggestions, hover info, right-click size menu), which expects these names. */
+:root {
+  --input: var(--field); --item: var(--bg); --border: var(--line); --bg-end: var(--panel); --card: var(--panel); --text-2: var(--muted);
+  --sky: #0ea5e9; --green: var(--accent); --warm: #f59e0b; --focus: rgba(14, 165, 233, .3); --accent-2: #0ea5e9; --side: 640px;
+  --syn-tag: #0369a1; --syn-attr: #b45309; --syn-val: #15803d; --syn-comment: #94a3b8; --syn-punc: #64748b; --syn-entity: #be185d;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --sky: #38bdf8; --accent-2: #38bdf8; --syn-tag: #7dd3fc; --syn-attr: #fbbf24; --syn-val: #86efac; --syn-comment: #64748b; --syn-punc: #94a3b8; --syn-entity: #f9a8d4; }
+}
+.editorBox { height: 220px; min-height: 100px; resize: vertical; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--field); margin-top: 2px; }
+.editorBox:focus-within { border-color: var(--sky); box-shadow: 0 0 0 3px var(--focus); }
+.field > span .hint { display: inline; }
+.cm-bp-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25), 0 0 0 1px rgba(255, 255, 255, .15); vertical-align: -2px; margin-right: 6px; }
+.cm-bp-info { font-size: 12px; }
+.cm-bp-infoHead { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; }
+.cm-bp-info pre { margin: 4px 0 0; padding: 4px 6px; border-radius: 6px; background: var(--item); font: 11px/1.5 Consolas, monospace; white-space: pre-wrap; }
+.cm-bp-tip { margin-top: 6px; font-size: 11px; color: var(--text-2); }
+.cm-completionIcon { width: 1.4em !important; opacity: .9 !important; font-size: 11px; }
+.cm-completionIcon-bp-color::after { content: "◐"; color: #f472b6; }
+.cm-completionIcon-bp-type::after { content: "T"; color: #a78bfa; font-weight: 700; }
+.cm-completionIcon-bp-space::after { content: "↔"; color: var(--green); }
+.cm-completionIcon-bp-size::after { content: "▭"; color: var(--warm); }
+.cm-completionIcon-bp-layout::after { content: "▦"; color: var(--sky); }
+.cm-completionIcon-bp-other::after { content: "·"; color: var(--text-2); }
+.cm-completionIcon-bp-comp::after { content: "◇"; color: var(--muted); }
+.cm-completionIcon-bp-prefix::after { content: "@"; color: var(--sky); font-weight: 700; }
+.bp-scaleMenu { position: fixed; z-index: 2147483000; width: 300px; max-height: min(420px, 70vh); display: flex; flex-direction: column; color: var(--text);
+  background: var(--bg-end); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); outline: none; }
+.bp-scaleHead { padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 12px; display: flex; flex-direction: column; gap: 2px; }
+.bp-scaleHead span { font-size: 11px; color: var(--text-2); }
+.bp-scaleList { overflow-y: auto; padding: 4px; }
+.bp-scaleRow { display: flex; align-items: center; gap: 8px; width: 100%; padding: 3px 8px; border: 1px solid transparent; border-radius: 6px; background: none; font-weight: 400; text-align: left; }
+.bp-scaleRow code { background: none; border: 0; padding: 0; font-size: 12px; color: var(--text); }
+.bp-scaleRow span:last-child { margin-left: auto; font: 11px Consolas, monospace; color: var(--text-2); }
+.bp-scaleRow.active { background: color-mix(in srgb, var(--accent-2) 20%, transparent); border-color: var(--accent-2); }
+.bp-scaleRow.current code { font-weight: 700; }
+.bp-scaleRow.current code::after { content: "  current"; font: 10px "Segoe UI", sans-serif; color: var(--accent-2); }
+dialog.cssDlg { max-width: 520px; padding: 16px 18px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+dialog.cssDlg::backdrop { background: rgba(0, 0, 0, .55); }
+dialog.cssDlg h3 { margin: 0 0 8px; }
+dialog.cssDlg ol { padding-left: 20px; }
+dialog.cssDlg li { margin-bottom: 8px; }
+dialog.cssDlg code { word-break: break-all; }

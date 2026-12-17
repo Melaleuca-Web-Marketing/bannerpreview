@@ -7,6 +7,8 @@ import { sampleTree } from "./sample.js";
 import * as store from "./store.js";
 import { viewportWidth } from "../banner-preview/viewport.js";
 import { THEMES, emptyThemes, normalizeThemes, themeStylesheets, themeNames } from "./themes.js";
+import { createEditor, setClassIndex } from "../banner-preview/editor.js";
+import { setupClassIndex } from "../banner-preview/class-css.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => {
@@ -29,6 +31,7 @@ let selectedId = null;
 let saveTimer = null;
 let previewTimer = null;
 const tiles = []; // { device, iframe, scaler, head, ready }
+const editors = []; // the code editors in the inspector, rebuilt with it
 
 const plain = (html) => String(html || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 
@@ -136,8 +139,17 @@ function control(def, store_, onChange) {
     input = el("select", { onchange: (e) => { store_[def.key] = e.target.value; onChange(); } },
       def.options.map((o) => el("option", { value: o, selected: String(val) === o }, o)));
   } else if (def.type === "html") {
-    input = el("textarea", { rows: 8, spellcheck: "false", oninput: (e) => { store_[def.key] = e.target.value; onChange(); } });
-    input.value = val ?? "";
+    // The same code editor as the banner tool: class suggestions, hover info, the right-click size menu (Ctrl+Alt+↑/↓), tag checks.
+    const box = el("div", { class: "editorBox" });
+    const editor = createEditor(box, {
+      placeholderText: "",
+      onChange: (text) => { store_[def.key] = text; onChange(); },
+      onSave: (msg) => setStatus(msg || "Saved automatically"),
+    });
+    editor.setValue(val ?? "", null);
+    editors.push(editor);
+    return el("div", { class: "field" }, el("span", {}, def.label, note ? el("span", { class: "hint" }, " · " + note) : null,
+      el("span", { class: "hint" }, " · right-click a class for larger / smaller values")), box);
   } else {
     input = el("input", { type: "text", spellcheck: "false", placeholder: def.type === "url" ? "https://…" : "", oninput: (e) => { store_[def.key] = e.target.value; onChange(); } });
     input.value = val ?? "";
@@ -157,6 +169,7 @@ function renderInspector() {
   $("selDup").disabled = !parent;
   $("selDel").disabled = !parent;
   const treeToo = () => changed({}); // summaries in the tree change with the text
+  for (const e of editors.splice(0)) e.destroy();
   $("fieldsBox").replaceChildren(...[
     def.fields.length ? el("div", { class: "group" }, "Content (datasource fields)") : null,
     ...def.fields.map((f) => control(f, node.fields, treeToo))].filter(Boolean));
@@ -386,6 +399,9 @@ function renderAll() {
 
 // ---- start ------------------------------------------------------------------------------------------
 wire();
+// The site's class list for suggestions. Inside the extension it reads app.css directly; on a web page it uses the saved copy
+// (shared with the banner tool) or asks for one.
+setupClassIndex({ statusEl: $("classStatus"), urls: settings.stylesheets, apply: setClassIndex }).catch(() => {});
 if (!projects.length) {
   openProject(createProject("Exceed Mints example", sampleTree()));
 } else {
@@ -399,6 +415,8 @@ window.pdpBuilder = {
   setTree: (t) => { current.tree = normalize(t); selectedId = current.tree.id; changed({ inspector: true }); },
   html: () => exportHtml(current.tree),
   select,
+  /** Saves a build (from an exported .pdp.json or built by a script) as a new project and opens it. */
+  importBuild: (data) => openProject(createProject(data.name || "Imported build", normalize(data.tree), normalizeThemes(data.themes))),
   walk: (fn) => walk(current.tree, fn),
   createNode,
 };
