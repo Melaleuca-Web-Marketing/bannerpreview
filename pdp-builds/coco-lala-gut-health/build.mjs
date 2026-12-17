@@ -78,7 +78,7 @@ const bundle = add(wc, SLOT_KEYS.widthControl, "cb1", { params: { layoutGrid: "5
 // EXCEPTION to the image-field rule: two components in one CB1 column sit side by side (the column is a flex row), so a logo
 // image component cannot stack above the text. The logo is a <picture> (desktop + mobile files) at the top of the RTE instead.
 const LOGO = `<picture><source media="(min-width: 768px)" srcset="${CDN}upsell-pet-logo--en-us.png"><img src="${CDN}upsell-pet-logo-mobile--en-us.png" alt="Coco &amp; Lala" class="mx-auto pb-10" style="width: 228px; max-width: 100%;"></picture>`;
-add(bundle.id, SLOT_KEYS.cbLeft, "cbRte", { fields: { description: `<div class="text-center text-base px-20 py-20 md:px-30 xl:px-60">${LOGO}<h2 class="font-light text-2xl md:text-3xl xl:text-4xl pb-5">Look Good, <span class="font-bold">Feel Good</span></h2><p>Grab all three Coco &amp; Lala supplements plus one of each accessory and save 10% on the <a href="#">Complete Pet Bundle ❯</a></p></div>` } });
+add(bundle.id, SLOT_KEYS.cbLeft, "cbRte", { fields: { description: `<div class="text-center text-base px-20 py-20 md:px-30 xl:px-60 xl:pt-70 xl:pb-50">${LOGO}<h2 class="font-light text-2xl md:text-3xl xl:text-4xl pb-5">Look Good, <span class="font-bold">Feel Good</span></h2><p>Grab all three Coco &amp; Lala supplements plus one of each accessory and save 10% on the <a href="#">Complete Pet Bundle ❯</a></p></div>` } });
 add(bundle.id, SLOT_KEYS.cbRight, "cbImage", {
   fields: { image: CDN + "upsell-pet-group--en-us.jpg", mobileImage: CDN + "upsell-pet-group-mobile--en-us.jpg", alt: "Coco & Lala bottle, pouches, supplements and bandanas" },
   params: { noDesktopImage: true },
