@@ -272,3 +272,24 @@ Copied CB1s carry the source's Desktop Background Image. The copies still held t
 How to script the picker (the dialog is a same-origin iframe, reachable from the page): click the `Browse CDN` link, then in `#jqueryModalDialogsFrame` > `iframe` expand the `pets` and `Coco And Lala` tree nodes (click the node's glyph image), click the item link by exact name, then click OK. Pasting text into the URL box does not work.
 
 **Other scripting notes:** after Delete the page's URL no longer matches, which makes the browser tool report a stalled navigation; set `window.location.href` from script instead and wait. The Content Editor's Raw values toggle is per user and was switched off again later; when off, the field labels are not `.scEditorFieldLabel`, so find fields by their input values instead.
+
+## Smartling translation (Spanish, US) for the datasources
+
+Process (Content Editor): select the item, **SMARTLING** ribbon tab, **Translate**. Three dialog steps:
+
+1. **Translation options.** "Translate subitems" is on by default; Related Items stays "Do not translate". Turn subitems **off** for a CB RTE (so only that RTE is sent), leave it **on** for a list (BLC) so the formatted title and its benefit items go together. A CB1 with subitems would also send its CB Image (alt text only), which we don't need: the team writes the Spanish alt text itself.
+2. **Summary Report.** Lists the items that will be sent (source English (United States), profile `SharedData-enUS`). Check the count: 1 for an RTE, BLC plus its items for a list.
+3. **Add to Smartling Job** (Create New Job tab, never "Add to Existing Job", which lists other people's jobs). Fields: Job name, Description, Due Date + time, Authorize Job (checked), Target Locales (tick Spanish (United States)). Submit gives "Items were queued for translation. They will appear in Smartling soon."
+
+Conventions we follow:
+
+- **Job name:** `<today yyyymmdd>-<itemID>-<Product><BlockDescriptor>-<initials>`, one job per item, each name distinct, e.g. `20261218-{C76E7993-1F80-4F22-9769-41C881B1ADCF}-PetTravelSetCB1Travel-JT`.
+- **Description:** only the XD page number and the deep link to that product's desktop screen, e.g. `Page 10: https://xd.adobe.com/view/c877ea4d-9557-4dbb-8389-b2b5d0c51bb5-9d24/screen/4b67ccb1-a8e5-41e6-a9df-69d050c374f3/`.
+- **Due date:** 3 business days from the submission date; time defaults are fine (we used 6:00 PM).
+- Items shared across products (icon strip, Pet Care list, bundle RTE) are submitted once, with the first product's jobs.
+
+XD desktop screens (viewer shows "N of 18"): Gut Health page 2 `714c1cc4-cb36-4865-a37c-fccaa2f76ed0`, Hip & Joint 4 `e6c1e27d-3efe-4a98-9488-44479bdafb0b`, 2-Pack 6 `0e149e08-577a-4f71-806a-8c543ba7320f`, Skin Support 8 `66207280-1263-4bac-88c5-847ed25d46e0`, Travel Set 10 `4b67ccb1-a8e5-41e6-a9df-69d050c374f3`, Bandana 12 `80da34be-f160-4e97-9b93-5d08f5ec1df6`, Wellness Bundle 14 `8883a8ec-cb3a-4d74-bb1e-d789a4723b7b` (all under `https://xd.adobe.com/view/c877ea4d-9557-4dbb-8389-b2b5d0c51bb5-9d24/screen/<id>/`).
+
+Jobs submitted 2026-12-18 (due 12/23/2026): Travel Set hero RTE `{C76E7993-1F80-4F22-9769-41C881B1ADCF}` and Essential RTE `{32D08016-6A89-426B-AC87-5D3E34B23B24}`; Gut Health RTEs `{9357B7AD-A586-423F-9829-B211C0127BEA}`, `{33871BDF-CB18-4A50-8108-7F4A9269D1DB}`; Hip & Joint RTEs `{42716E8B-B710-465C-8F90-301639C88DDE}`, `{9F0AF699-6A80-4D08-A19F-6AC6FD0BE65C}`; Skin Support RTEs `{E4BBADDD-6F67-458E-BBF1-494BDDE1B736}`, `{91D1BE64-4F6C-455B-8569-8FCE1062D349}` and strip list `{9E5F4DD9-F806-4BE6-A93F-6159764496AF}`; Bandana RTE `{E2BE2720-83B4-4E48-802A-65C1C1DA96EB}` and list `{847AF6ED-47A7-4398-9E01-DC6837585CFB}`; Wellness RTE `{D08FB5E5-9935-4019-9C95-E8FE9B2E8619}` and list `{49E14F16-6A4C-4341-9840-504A5C21690A}`; 2-Pack RTE `{F7906162-41DC-4421-BF75-F66858CF6BDE}` and list `{B80976BB-4A86-468A-A370-4F4B4220D8E2}` (its title was corrected to the design first); shared strip `{19F56C8A-10DE-4DE2-98A8-3F21BFC3E4AF}`, Pet Care `{1BF1E850-05B2-483B-890F-9B0DCF436057}`, bundle RTE `{E991D2B3-C325-4414-93A5-89F5B8819997}`.
+
+Scripting notes for this dialog: it lives in `#jqueryModalDialogsFrame` (same-origin, nested iframe). Check it opened before typing (typing with no dialog sends keystrokes to the page), type into the fields with real keyboard input after clicking them, and verify the form values from the dialog's inputs and textarea before pressing Submit. Don't click the SMARTLING ribbon tab until the page has finished loading.
