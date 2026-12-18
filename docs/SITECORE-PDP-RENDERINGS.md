@@ -242,3 +242,33 @@ Layout: hero text LEFT, image RIGHT, `MobileSwap=1`; list BLC `Columns={2}`, `Or
 - The Content Editor must be in View > Raw values to read or write field text through the page. The setting is per user and was found switched off once; turn it on again before scripted edits.
 - A copied list (BLC) brings the source's Formatted Title with it. Check it against the build: the 2-Pack What's Included title still uses older markup (`text-gray-150 mb-0`, straight apostrophe, not centered), the Wellness Bundle copy was corrected to the build's.
 - To compare a saved field with a build without printing it (HTML in output is blocked), hash both sides (djb2 over UTF-16 code units) and compare the numbers.
+
+## CB1 datasource structure (learned the hard way)
+
+**A CB1 owns its CB Image and CB RTE as sub-items.** In the 2-Pack (and the Shared bundle block) the tree is:
+
+```
+01 - CB1 - <name>
+    01 - CB Image - <name>     (the photo; placed in the contentblock-left/right placeholder)
+    02 - CB RTE - <name>       (the text)
+```
+
+The layout does not care where a datasource item sits, only its ID, so nesting is purely for organization. Keep it: every product folder now has `01 - CB1` with its image and RTE under it, and `03 - CB1` (the second block) with its own image and RTE. Lists (BLC) and their items follow the same rule (items under the BLC), and BLCs sit next to the CB1s.
+
+**Copying a CB1 copies its sub-items too.** Copy to / Duplicate on a CB1 brings the whole subtree. Copying the 2-Pack CB1 into another folder therefore also created stale `01 - CB Image - mobile image` and `02 - CB RTE Right` children holding the 2-Pack's text and images. Delete those (or, better, copy the CB1 and then edit the copied children instead of copying the image and RTE separately). The stale copies were deleted from all six product folders; `Move to` the real image and RTE under their CB1 keeps their IDs, so nothing in the notes or layouts changed.
+
+**A CB1 has its own image fields, separate from the CB Image item:**
+
+| CB1 field | Type | Notes |
+|---|---|---|
+| Desktop Background Image | CDN image (Browse / Browse CDN / Properties / Clear) | Background behind the block from md up. The URL box is read-only: typing or setting it by script is reverted. Use **Browse CDN**, expand `pets` / `Coco And Lala`, pick the file, optionally fill Alt text, OK, Save. Stored as the CDN URL with the literal path (`.../pets/Coco And Lala/header-60291--en-us.jpg`). |
+| Mobile Background Image | CDN image | Not set by us. The hero CB1s also carry the `No Mobile Image` parameter where the CB Image supplies the mobile picture. |
+
+Copied CB1s carry the source's Desktop Background Image. The copies still held the lotion page placeholder (`header-lotion-01--en-us.jpg`). Rule used now:
+
+- **Hero CB1s** (photo fills the block): set Desktop Background Image to the product's `header-<SKU>--en-us` file (Gut Health 60291, Hip & Joint 60292, Skin Support 60293, Travel Set 11559, Bandana 11560, Wellness Bundle 64300, 2-Pack 63908).
+- **Picture-mode CB1s** (photo beside text: the Four Types / Essential blocks and the Shared bundle): leave Desktop Background Image empty (the lotion placeholder was cleared). The photo comes from the CB Image item.
+
+How to script the picker (the dialog is a same-origin iframe, reachable from the page): click the `Browse CDN` link, then in `#jqueryModalDialogsFrame` > `iframe` expand the `pets` and `Coco And Lala` tree nodes (click the node's glyph image), click the item link by exact name, then click OK. Pasting text into the URL box does not work.
+
+**Other scripting notes:** after Delete the page's URL no longer matches, which makes the browser tool report a stalled navigation; set `window.location.href` from script instead and wait. The Content Editor's Raw values toggle is per user and was switched off again later; when off, the field labels are not `.scEditorFieldLabel`, so find fields by their input values instead.
