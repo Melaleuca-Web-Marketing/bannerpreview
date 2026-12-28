@@ -160,12 +160,14 @@ export function exportHtml(root) {
 }
 
 /** The page the preview iframes load: the site's styles around one container, as in the About section. */
-export function buildDoc(bodyHtml, { stylesheets = [], baseHref = "https://www.melaleuca.com/" } = {}) {
+export function buildDoc(bodyHtml, { stylesheets = [], baseHref = "https://www.melaleuca.com/", contained = true } = {}) {
   const links = stylesheets.map((h) => `<link rel="stylesheet" href="${esc(h)}">`).join("\n");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${esc(baseHref)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${links}
 <style id="pdp-selection"></style>
 <style>html{overflow:hidden}body{margin:0;background:#fff}[data-pdp]{cursor:pointer}</style>
-</head><body><div class="w-full max-w-contain mx-auto"><div id="pdp-root">${bodyHtml}</div></div></body></html>`;
+</head><body>${contained
+    ? `<div class="w-full max-w-contain mx-auto"><div id="pdp-root">${bodyHtml}</div></div>`
+    : `<div id="pdp-root">${bodyHtml}</div>`}</body></html>`;
 }

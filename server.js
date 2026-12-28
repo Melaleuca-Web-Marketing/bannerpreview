@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const EXT = path.join(ROOT, 'extension');
-const PAGES = new Set(['banner-preview', 'var-window', 'pdp-builder', 'shared']);
+const PAGES = new Set(['banner-preview', 'var-window', 'pdp-builder', 'landing-builder', 'shared']);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',

@@ -8,12 +8,14 @@ export const NAV_TOOLS = [
   { id: "hero", logo: "HS", name: "Hero slide", desc: "A home page carousel slide", href: "banner-preview/index.html?tool=hero", color: "#f97316" },
   { id: "varwindow", logo: "VW", name: "Variable windows", desc: "A row of promotional windows", href: "var-window/index.html", color: "#38bdf8" },
   { id: "pdp", logo: "PDP", name: "Product detail page", desc: "Build a long description from components", href: "pdp-builder/index.html", color: "#14b8a6" },
+  { id: "landing", logo: "LP", name: "Landing page", desc: "The top section of a category page, from components", href: "landing-builder/index.html", color: "#f59e0b" },
 ];
 
 /** Which tool a page is, from its path and query string. */
 export function currentToolId(pathname, search = "") {
   if (/\/var-window\//.test(pathname)) return "varwindow";
   if (/\/pdp-builder\//.test(pathname)) return "pdp";
+  if (/\/landing-builder\//.test(pathname)) return "landing";
   const tool = new URLSearchParams(search).get("tool");
   return tool === "mixin" || tool === "hero" ? tool : "banner";
 }

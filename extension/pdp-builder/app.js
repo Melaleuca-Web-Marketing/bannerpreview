@@ -4,7 +4,7 @@ import { COMPONENTS } from "./components.js";
 import { createRoot, createNode, addChild, removeNode, moveNode, duplicateNode, unwrapNode, wrapContent, find, count, normalize, walk } from "./tree.js";
 import { SLOT_KEYS } from "./components.js";
 import { renderTree, exportHtml, buildDoc } from "./render.js";
-import { sampleTree } from "./sample.js";
+import { currentMode } from "./modes.js";
 import * as store from "./store.js";
 import { viewportWidth } from "../banner-preview/viewport.js";
 import { THEMES, emptyThemes, normalizeThemes, themeStylesheets, themeNames } from "./themes.js";
@@ -25,6 +25,12 @@ const el = (tag, attrs = {}, ...kids) => {
 };
 
 // ---- state ------------------------------------------------------------------------------------------
+const mode = currentMode(); // the product page builder, or the landing page builder (same code, different page)
+const { sampleTree } = await mode.loadSample();
+/** A component's definition; the page root is worded for the mode (a product page's About section or a landing page's top). */
+const defOf = (node) => (node.type === "page" ? { ...COMPONENTS.page, label: mode.rootLabel, hint: mode.rootHint } : COMPONENTS[node.type]);
+/** Stylesheets of the Brand Themes picked for this build; landing pages have no themes. */
+const themeSheets = () => (mode.themes ? themeStylesheets(current.themes) : []);
 let settings = store.loadSettings();
 let projects = store.listProjects();
 let current = null; // { id, name, tree }
@@ -121,7 +127,7 @@ const rowBtn = (label, title, onClick, disabled) =>
   el("button", { class: "rowBtn", title, disabled: !!disabled, onclick: (e) => { e.stopPropagation(); onClick(); } }, label);
 
 function nodeEl(node, pos = null) {
-  const def = COMPONENTS[node.type];
+  const def = defOf(node);
   // Move / duplicate / remove sit on the row (shown on hover and on the selected row); the page root has none.
   const actions = pos ? el("span", { class: "nodeActions" },
     rowBtn("▲", "Move up", () => moveById(node.id, -1), pos.index === 0),
@@ -199,7 +205,7 @@ function renderInspector() {
   const hit = find(current.tree, selectedId);
   if (!hit) return;
   const { node, parent } = hit;
-  const def = COMPONENTS[node.type];
+  const def = defOf(node);
   $("selTitle").textContent = def.label;
   $("selHint").textContent = def.hint;
   $("selUp").disabled = !parent || hit.index === 0;
@@ -286,7 +292,7 @@ function buildTiles() {
       if (window.ResizeObserver) new ResizeObserver(() => sizeTile(t)).observe(doc.body);
       updateTile(t);
     });
-    iframe.srcdoc = buildDoc(renderTree(current.tree, { preview: true }), { ...settings, stylesheets: [...settings.stylesheets, ...themeStylesheets(current.themes)] });
+    iframe.srcdoc = buildDoc(renderTree(current.tree, { preview: true }), { ...settings, stylesheets: [...settings.stylesheets, ...themeSheets()], contained: mode.contained });
   }
 }
 
@@ -320,10 +326,10 @@ function download(name, text) {
 function wire() {
   $("projSel").addEventListener("change", (e) => openProject(e.target.value));
   $("projNew").addEventListener("click", () => {
-    const name = prompt("Name for the new build:", "New product page");
+    const name = prompt("Name for the new build:", mode.newName);
     if (name) openProject(createProject(name, createRoot()));
   });
-  $("projSample").addEventListener("click", () => openProject(createProject("Exceed Mints example", sampleTree())));
+  $("projSample").addEventListener("click", () => openProject(createProject(mode.sampleName, sampleTree())));
   $("projDup").addEventListener("click", () => {
     const name = prompt("Name for the copy:", current.name + " copy");
     if (name) openProject(createProject(name, JSON.parse(JSON.stringify(current.tree)), JSON.parse(JSON.stringify(current.themes))));
@@ -340,16 +346,16 @@ function wire() {
     store.deleteProject(current.id);
     projects = projects.filter((p) => p.id !== current.id);
     persistList();
-    if (projects.length) openProject(projects[0].id); else openProject(createProject("New product page", createRoot()));
+    if (projects.length) openProject(projects[0].id); else openProject(createProject(mode.newName, createRoot()));
   });
-  $("exportBtn").addEventListener("click", () => download(current.name.replace(/[^\w-]+/g, "-") + ".pdp.json", JSON.stringify({ kind: "pdp-build", version: 1, name: current.name, tree: current.tree, themes: current.themes }, null, 2)));
+  $("exportBtn").addEventListener("click", () => download(current.name.replace(/[^\w-]+/g, "-") + `.${mode.id}.json`, JSON.stringify({ kind: mode.kind, version: 1, name: current.name, tree: current.tree, themes: current.themes }, null, 2)));
   $("importFile").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     e.target.value = "";
     if (!file) return;
     try {
       const data = JSON.parse(await file.text());
-      if (data.kind !== "pdp-build") throw new Error("Not a PDP build file");
+      if (data.kind !== mode.kind) throw new Error(mode.id === "landing" ? "Not a landing page build file" : "Not a PDP build file");
       openProject(createProject(data.name || file.name, normalize(data.tree), normalizeThemes(data.themes)));
     } catch (err) { alert("Couldn't open that file: " + err.message); }
   });
@@ -409,6 +415,8 @@ function wire() {
 }
 
 function renderThemes() {
+  $("pageSettings").hidden = !mode.themes; // landing pages have no Brand Themes
+  if (!mode.themes) return;
   const box = $("themesBox");
   box.replaceChildren(...THEMES.map((t) => el("label", { class: "check" },
     el("input", { type: "checkbox", checked: current.themes.selected.includes(t.id), onchange: (e) => {
@@ -455,7 +463,7 @@ wire();
 // (shared with the banner tool) or asks for one.
 setupClassIndex({ statusEl: $("classStatus"), urls: settings.stylesheets, apply: setClassIndex }).catch(() => {});
 if (!projects.length) {
-  openProject(createProject("Exceed Mints example", sampleTree()));
+  openProject(createProject(mode.sampleName, sampleTree()));
 } else {
   const last = store.lastProject();
   openProject(projects.some((p) => p.id === last) ? last : projects[0].id);

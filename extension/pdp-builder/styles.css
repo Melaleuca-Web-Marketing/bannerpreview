@@ -126,3 +126,5 @@ dialog.cssDlg h3 { margin: 0 0 8px; }
 dialog.cssDlg ol { padding-left: 20px; }
 dialog.cssDlg li { margin-bottom: 8px; }
 dialog.cssDlg code { word-break: break-all; }
+
+.panel[hidden] { display: none; }

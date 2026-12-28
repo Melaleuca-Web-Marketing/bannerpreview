@@ -230,9 +230,52 @@ test('the Preferred option adds -preferred to the list, which is what the Benefi
   assert.notEqual(COMPONENTS.benefits.params.find((p) => p.key === 'preferred').renders, false, 'it is previewed, so it must not be flagged as not previewed');
 });
 
+test('landing page mode: its own storage, full-width preview, no themes, and the page sets the mode', async () => {
+  const { MODES, currentMode } = await import('../extension/pdp-builder/modes.js');
+  assert.equal(currentMode(null).id, 'pdp', 'no page, no mode: the product page builder');
+  assert.equal(currentMode({ documentElement: { dataset: {} } }).id, 'pdp');
+  assert.equal(currentMode({ documentElement: { dataset: { builder: 'landing' } } }).id, 'landing');
+  assert.notEqual(MODES.landing.storage, MODES.pdp.storage, 'saved builds are kept apart');
+  assert.notEqual(MODES.landing.kind, MODES.pdp.kind, 'export files are not interchangeable');
+  assert.equal(MODES.landing.themes, false);
+  const root = createRoot();
+  addChild(root, root.id, SLOT_KEYS.page, 'richtext');
+  const contained = buildDoc(renderTree(root, { preview: true }));
+  const full = buildDoc(renderTree(root, { preview: true }), { contained: false });
+  assert.match(contained, /<div class="w-full max-w-contain mx-auto"><div id="pdp-root">/);
+  assert.match(full, /<body><div id="pdp-root">/);
+  assert.doesNotMatch(full, /max-w-contain/);
+  const fs = await import('node:fs');
+  const html = fs.readFileSync(new URL('../extension/landing-builder/index.html', import.meta.url), 'utf8');
+  assert.match(html, /<html lang="en" data-builder="landing">/);
+  assert.match(html, /src="\.\.\/pdp-builder\/app\.js"/);
+});
+
+test('landing page example: banner, then a Width Control Container of three callouts, then five ideas on a beige band', async () => {
+  const { sampleTree: landing } = await import('../extension/landing-builder/sample.js');
+  const tree = landing();
+  assert.equal(tree.type, 'page');
+  assert.deepEqual(tree.slots[SLOT_KEYS.page].map((n) => n.type), ['fullWidthBanner', 'widthControl', 'benefits']);
+  const [banner, box, ideas] = tree.slots[SLOT_KEYS.page];
+  const callouts = box.slots[SLOT_KEYS.widthControl][0];
+  assert.equal(callouts.slots[SLOT_KEYS.benefit].length, 3);
+  assert.equal(ideas.slots[SLOT_KEYS.benefit].length, 5);
+  const html = exportHtml(tree);
+  // the markup the stage page has for these blocks
+  assert.match(html, /<div class="pb-10 lg:pb-20"><a href="#" data-testid="link-fullWidthBanner" class="m-fwBanner -h-lg -stackMobile">/);
+  assert.match(html, /<div class="o-widthControl mx-auto w-full max-w-full md:max-w-contain to-md:px-10 md:py-40">/);
+  assert.match(html, /<article class="m-benefitsList -horizontal -perRow3" style="background: rgb\(255, 255, 255\);">/);
+  assert.match(html, /<article class="m-benefitsList -horizontal -perRow5" style="background: rgb\(247, 242, 238\);">/);
+  assert.equal((html.match(/<li class="m-benefitsList__item -centerImage">/g) || []).length, 8);
+  assert.doesNotMatch(html, /IMAGE_URL_HERE/, 'the example uses real images');
+  assert.ok(banner.fields.mobileImage && banner.fields.tabletImage, 'banner has all three sizes');
+  assert.deepEqual(JSON.parse(JSON.stringify(normalize(tree))), JSON.parse(JSON.stringify(tree)), 'normalizing the example changes nothing');
+});
+
 test('tool switcher: knows every builder and which one a page is', async () => {
   const { NAV_TOOLS, currentToolId } = await import('../extension/shared/tool-nav.js');
-  assert.deepEqual(NAV_TOOLS.map((t) => t.id), ['banner', 'mixin', 'hero', 'varwindow', 'pdp']);
+  assert.deepEqual(NAV_TOOLS.map((t) => t.id), ['banner', 'mixin', 'hero', 'varwindow', 'pdp', 'landing']);
+  assert.equal(currentToolId('/landing-builder/index.html'), 'landing');
   assert.equal(currentToolId('/banner-preview/index.html', ''), 'banner');
   assert.equal(currentToolId('/banner-preview/index.html', '?tool=mixin'), 'mixin');
   assert.equal(currentToolId('/banner-preview/index.html', '?tool=hero'), 'hero');
