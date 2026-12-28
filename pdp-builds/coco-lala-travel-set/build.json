@@ -1,0 +1,285 @@
+{
+  "kind": "pdp-build",
+  "version": 1,
+  "name": "Coco & Lala 3-in-1 Pet Travel Set",
+  "tree": {
+    "id": "nmxrxaslw1qls",
+    "type": "widthControl",
+    "fields": {},
+    "params": {
+      "containOnDesktop": true,
+      "containOnMobile": false,
+      "removePadding": false,
+      "widthClassOverride": ""
+    },
+    "slots": {
+      "width-control-container-items": [
+        {
+          "id": "nmxrxaslw23yc",
+          "type": "cb1",
+          "fields": {},
+          "params": {
+            "wrapperBackground": "",
+            "layoutGrid": "50-50",
+            "mobileSwap": true,
+            "mobileContain": false,
+            "removeDefaultPadding": true,
+            "removeVerticalPadding": true,
+            "noMobileImage": false,
+            "leftFullWidth": false,
+            "rightFullWidth": false,
+            "removeMaxWidth": false
+          },
+          "slots": {
+            "contentblock-left": [
+              {
+                "id": "nmxrxaslw3csg",
+                "type": "cbRte",
+                "fields": {
+                  "description": "<div class=\"text-left text-base xl:text-xl px-10 py-20 md:py-30 md:px-30 lg:pt-20 lg:pb-30 lg:px-30 xl:pt-70 xl:pb-70 xl:pl-40 xl:pr-30\">\n<h2 class=\"text-2xl-2 md:text-3xl lg:text-4xl xl:text-5xl xl:leading-tight pb-10 md:pb-20\"><span class=\"font-light\">Ready for</span> <span class=\"font-bold\">Wherever “Let’s Go” Takes You</span></h2>\n<p class=\"pb-20\">The funny thing about leaving home with a pet is that they don’t pack their own stuff.</p>\n<p>The Coco &amp; Lala 3-in-1 Pet Travel Set makes getting out together easier by keeping pet essentials ready for the adventures ahead. From an afternoon at the park to a weekend away, it’s designed for pet people who know that a little preparation leaves more time for the good part: exploring together!</p>\n</div>"
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ],
+            "contentblock-right": [
+              {
+                "id": "nmxrxaslw4how",
+                "type": "cbImage",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-11559--en-us.jpg",
+                  "tabletImage": "",
+                  "mobileImage": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/header-11559-mobile--en-us.jpg",
+                  "alt": "A man standing at his front door holding a leash and a Coco & Lala water bottle, with a golden retriever beside him"
+                },
+                "params": {
+                  "noDesktopImage": false,
+                  "useHiddenInsteadOfOpacity": true
+                },
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ]
+          },
+          "wrapper": {
+            "className": "",
+            "background": ""
+          }
+        },
+        {
+          "id": "nmxrxaslw54qv",
+          "type": "cb1",
+          "fields": {},
+          "params": {
+            "wrapperBackground": "rgb(186, 222, 231)",
+            "layoutGrid": "50-50",
+            "mobileSwap": false,
+            "mobileContain": false,
+            "removeDefaultPadding": true,
+            "removeVerticalPadding": true,
+            "noMobileImage": false,
+            "leftFullWidth": false,
+            "rightFullWidth": false,
+            "removeMaxWidth": false
+          },
+          "slots": {
+            "contentblock-left": [
+              {
+                "id": "nmxrxaslw6njb",
+                "type": "cbImage",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/benefit-11559--en-us.jpg",
+                  "tabletImage": "",
+                  "mobileImage": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/benefit-11559-mobile--en-us.jpg",
+                  "alt": "A hand pouring water from a Coco & Lala bottle into the travel set's water bowl, next to the food bowl"
+                },
+                "params": {
+                  "noDesktopImage": true,
+                  "useHiddenInsteadOfOpacity": false
+                },
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ],
+            "contentblock-right": [
+              {
+                "id": "nmxrxaslw7s9f",
+                "type": "cbRte",
+                "fields": {
+                  "description": "<div class=\"text-left text-base xl:text-lg px-10 py-20 md:py-30 md:px-30 lg:px-30 xl:pt-30 xl:pb-30 xl:pl-40 xl:pr-40\">\n<h2 class=\"text-2xl md:text-3xl xl:text-4xl xl:leading-tight font-bold pb-10 md:pb-20\">On-the-Go Pet Travel Essential</h2>\n<p class=\"pb-20\">The Coco &amp; Lala 3-in-1 Pet Travel Set includes everything you need for an afternoon out with your pet.</p>\n<div class=\"flex items-start pb-10\"><span class=\"flex flex-none items-center justify-center w-30 h-30 mr-12 rounded-full border border-solid border-black bg-white text-base leading-none\">1</span><p>32 fl.oz. Water Bottle: Perfect for on-the-go pet hydration.</p></div>\n<div class=\"flex items-start pb-10\"><span class=\"flex flex-none items-center justify-center w-30 h-30 mr-12 rounded-full border border-solid border-black bg-white text-base leading-none\">2</span><p>Stainless Steel Water Bowl: Keep your pet hydrated with the detachable water bowl.</p></div>\n<div class=\"flex items-start pb-10\"><span class=\"flex flex-none items-center justify-center w-30 h-30 mr-12 rounded-full border border-solid border-black bg-white text-base leading-none\">3</span><p>Stainless Steel Food Bowl: Need to fuel up? Stop for a snack with the detachable food bowl.</p></div>\n<p class=\"pl-40\"><span class=\"font-bold\">Travel Set Care:</span> Hand wash recommended or cleaning with a soft brush. Do not microwave containers.</p>\n</div>"
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ]
+          },
+          "wrapper": {
+            "className": "",
+            "background": ""
+          }
+        },
+        {
+          "id": "nmxrxaslw81z2",
+          "type": "benefits",
+          "fields": {
+            "formattedTitle": "<h2 class=\"text-2xl md:text-4xl leading-tight font-light pt-20 pb-10\">Give Your Best Friend <span class=\"font-bold\">the Best Pet Care</span></h2>"
+          },
+          "params": {
+            "wrapperBackground": "",
+            "orientation": "Horizontal",
+            "columns": "3",
+            "preferred": false,
+            "hideHeader": false,
+            "border": false
+          },
+          "slots": {
+            "benefit-item": [
+              {
+                "id": "nmxrxaslw9z92",
+                "type": "benefitItem",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60291--en-us.jpg",
+                  "imageWidth": "",
+                  "imageHeight": "",
+                  "alt": "Coco & Lala Gut Health Soft Chews pouch with chews on a plate",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Gut Health Soft Chews ❯</a></p><p>For dogs. Support healthy digestion and normal bowel function with a unique 4-in-1 solution.</p></div>",
+                  "ctaUrl": "",
+                  "ctaText": ""
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              },
+              {
+                "id": "nmxrxaslwa6o8",
+                "type": "benefitItem",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60292--en-us.jpg",
+                  "imageWidth": "",
+                  "imageHeight": "",
+                  "alt": "Coco & Lala Hip & Joint Soft Chews pouch with bacon on a plate",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Hip &amp; Joint Soft Chews ❯</a></p><p>For dogs. Support mobility, flexibility, and healthy joints for your active pet.</p></div>",
+                  "ctaUrl": "",
+                  "ctaText": ""
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              },
+              {
+                "id": "nmxrxaslwbjvq",
+                "type": "benefitItem",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/glamour-60293--en-us.jpg",
+                  "imageWidth": "",
+                  "imageHeight": "",
+                  "alt": "Coco & Lala Advanced Skin Support bottle",
+                  "description": "<div class=\"text-left text-base leading-tight xl:text-lg pt-10 px-10 pb-20\"><p class=\"font-bold uppercase pb-5\"><a href=\"#\">Advanced Skin Support ❯</a></p><p>For dogs and cats. Support normal skin health and moisture content.</p></div>",
+                  "ctaUrl": "",
+                  "ctaText": ""
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ]
+          },
+          "wrapper": {
+            "className": "",
+            "background": ""
+          }
+        },
+        {
+          "id": "nmxrxaslwchw6",
+          "type": "cb1",
+          "fields": {},
+          "params": {
+            "wrapperBackground": "rgb(186, 222, 231)",
+            "layoutGrid": "50-50",
+            "mobileSwap": true,
+            "mobileContain": false,
+            "removeDefaultPadding": true,
+            "removeVerticalPadding": true,
+            "noMobileImage": false,
+            "leftFullWidth": false,
+            "rightFullWidth": false,
+            "removeMaxWidth": false
+          },
+          "slots": {
+            "contentblock-left": [
+              {
+                "id": "nmxrxaslwdutj",
+                "type": "cbRte",
+                "fields": {
+                  "description": "<div class=\"text-center text-base px-20 py-20 md:px-30 xl:px-60 xl:pt-70 xl:pb-50\"><picture><source media=\"(min-width: 768px)\" srcset=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo--en-us.png\"><img src=\"https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-logo-mobile--en-us.png\" alt=\"Coco &amp; Lala\" class=\"mx-auto pb-10\" style=\"width: 228px; max-width: 100%;\"></picture><h2 class=\"font-light text-2xl md:text-3xl xl:text-4xl pb-5\">Look Good, <span class=\"font-bold\">Feel Good</span></h2><p>Grab all three Coco &amp; Lala supplements plus one of each accessory and save 10% on the <a href=\"#\">Complete Pet Bundle ❯</a></p></div>"
+                },
+                "params": {},
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ],
+            "contentblock-right": [
+              {
+                "id": "nmxrxaslwe109",
+                "type": "cbImage",
+                "fields": {
+                  "image": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-group--en-us.jpg",
+                  "tabletImage": "",
+                  "mobileImage": "https://cdnsc1.melaleuca.com/na/images/aboutthisproduct/pets/Coco%20And%20Lala/upsell-pet-group-mobile--en-us.jpg",
+                  "alt": "Coco & Lala bottle, pouches, supplements and bandanas"
+                },
+                "params": {
+                  "noDesktopImage": true,
+                  "useHiddenInsteadOfOpacity": false
+                },
+                "slots": {},
+                "wrapper": {
+                  "className": "",
+                  "background": ""
+                }
+              }
+            ]
+          },
+          "wrapper": {
+            "className": "",
+            "background": ""
+          }
+        }
+      ]
+    },
+    "wrapper": {
+      "className": "",
+      "background": ""
+    }
+  },
+  "themes": {
+    "selected": [],
+    "custom": ""
+  }
+}

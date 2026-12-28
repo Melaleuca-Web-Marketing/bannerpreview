@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDP Builder</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">PDP</div>
+    <div>
+      <h1>Product Detail Page Builder</h1>
+      <div class="sub">Build the long description from nested components and preview it at every width</div>
+    </div>
+  </div>
+  <div class="projbar">
+    <select id="projSel" title="Saved builds"></select>
+    <button id="projNew" title="Start an empty build">New</button>
+    <button id="projSample" title="Start from the Exceed Mints example">Example</button>
+    <button id="projDup">Duplicate</button>
+    <button id="projRename">Rename</button>
+    <button id="projDel" class="danger">Delete</button>
+    <span class="sep"></span>
+    <button id="exportBtn" title="Save this build as a .json file to share">Export</button>
+    <label class="btn" title="Open a build exported by a teammate">Import file<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+  </div>
+  <div id="saveStatus" class="status"></div>
+</header>
+
+<main>
+  <aside id="structure" class="col">
+    <section class="panel">
+      <h2>Structure <span class="hint" id="nodeCount"></span></h2>
+      <div id="tree" class="tree" role="tree"></div>
+    </section>
+
+    <details class="panel" id="pageSettings">
+      <summary>Page settings <span class="hint" id="pageSettingsHint"></span></summary>
+      <div class="group">Brand themes <span class="hint">all off by default</span></div>
+      <p class="hint block">Chosen on the PDP item, not in the HTML. Each one adds a stylesheet to the page, so the preview loads it.</p>
+      <div id="themesBox"></div>
+      <label class="field"><span>Other theme stylesheets <span class="hint">(links, one per line)</span></span>
+        <textarea id="themeCustom" rows="3" spellcheck="false" placeholder="https://cdnsc1.melaleuca.com/…/theme.css"></textarea>
+      </label>
+      <p class="hint block" id="themeSummary"></p>
+    </details>
+  </aside>
+
+  <aside id="inspector" class="col">
+    <section class="panel" id="selPanel">
+      <h2 id="selTitle">Component</h2>
+      <p class="hint block" id="selHint"></p>
+      <div class="row" id="selActions">
+        <button id="selUp" class="small" title="Move up">▲</button>
+        <button id="selDown" class="small" title="Move down">▼</button>
+        <button id="selDup" class="small">Duplicate</button>
+        <button id="selDel" class="small danger">Remove</button>
+        <button id="selUnwrap" class="small" hidden title="Delete this container but keep the components inside it">Remove container, keep contents</button>
+        <button id="selWrap" class="small" hidden title="Put everything on the page inside one Width Control Container">Wrap all in a Width Control Container</button>
+      </div>
+      <div id="fieldsBox"></div>
+      <div id="paramsBox"></div>
+      <details id="wrapperBox" class="subpanel">
+        <summary>Wrapper <span class="hint">(preview only, around this component)</span></summary>
+        <label class="field"><span>Classes</span><input id="wrapClass" spellcheck="false" placeholder="mb-10 lg:mb-20"></label>
+        <label class="field"><span>Background color</span><input id="wrapBg" spellcheck="false" placeholder="rgb(246, 247, 248)"></label>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Output</h2>
+      <div class="row" style="margin-top:0">
+        <button id="copyHtml" class="primary">Copy HTML</button>
+        <button id="copyJson" title="Copy the component tree with every field and parameter">Copy tree (JSON)</button>
+      </div>
+      <p class="hint block" style="margin-top:6px">Empty image fields come out as <code>IMAGE_URL_HERE</code>. Parameters marked "not previewed" are saved but don't change the preview yet.</p>
+    </section>
+
+    <details class="panel">
+      <summary>Settings</summary>
+      <p class="hint block" id="classStatus" title="Powers class suggestions and the right-click size menu in the HTML fields"></p>
+      <label class="field"><span>Stylesheets (one per line)</span><textarea id="setCss" rows="6" spellcheck="false"></textarea></label>
+      <label class="field"><span>Base URL</span><input id="setBase" spellcheck="false"></label>
+      <div class="row"><button id="setSave" class="small">Save</button><button id="setReset" class="small">Reset to production</button></div>
+    </details>
+  </aside>
+
+  <section id="stage">
+    <div class="toolbar">
+      <div id="devChips" class="chips"></div>
+      <span class="spacer"></span>
+      <span class="hint">Click a component in the preview to select it</span>
+      <button id="reload" class="small" title="Reload the preview pages">Reload</button>
+    </div>
+    <div id="tiles" class="tiles"></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+<script type="module" src="../shared/tool-nav-boot.js"></script>
+</body>
+</html>

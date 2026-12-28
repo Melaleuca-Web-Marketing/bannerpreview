@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const EXT = path.join(ROOT, 'extension');
-const PAGES = new Set(['banner-preview', 'var-window', 'shared']);
+const PAGES = new Set(['banner-preview', 'var-window', 'pdp-builder', 'landing-builder', 'shared']);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -27,7 +27,9 @@ const CSP = [
   "style-src 'self' 'unsafe-inline' https:",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https:",
-  "connect-src 'self' https:",
+  // data: here is only for fetch(data:…), which re-creates an exported item's uploaded images on import. Without it,
+  // importing a file with uploaded images silently loses them. It cannot reach the network.
+  "connect-src 'self' https: data:",
   "frame-src 'self' blob: data:",
   "object-src 'none'",
   "base-uri https:",

@@ -398,6 +398,12 @@ export function createEditor(parent, { onChange, onSave, placeholderText }) {
     },
     setReadOnly(on) { view.dispatch({ effects: readOnly.reconfigure(EditorState.readOnly.of(on)) }); },
     focus: () => view.focus(),
+    /** For pages that rebuild their editors: restores any previewed class and releases the view. */
+    destroy() {
+      closeScaleMenu();
+      views.delete(view);
+      view.destroy();
+    },
     /** Adds a class at the cursor if it's inside class="…"; returns false otherwise. */
     insertClass(name) {
       const { state } = view;

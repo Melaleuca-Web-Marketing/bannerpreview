@@ -11,13 +11,24 @@ async function withServer(fn) {
 
 test('serves the landing page and the builder pages with their own CSP', async () => {
   await withServer(async (base) => {
-    for (const p of ['/', '/banner-preview/index.html', '/banner-preview/', '/var-window/index.html', '/banner-preview/app.js', '/shared/builders/render.js']) {
+    for (const p of ['/', '/banner-preview/index.html', '/banner-preview/', '/var-window/index.html', '/pdp-builder/index.html', '/pdp-builder/app.js', '/landing-builder/index.html', '/landing-builder/sample.js','/banner-preview/app.js', '/shared/builders/render.js']) {
       const r = await fetch(base + p);
       assert.equal(r.status, 200, p);
       assert.match(r.headers.get('content-security-policy'), /style-src 'self' 'unsafe-inline' https:/, p);
     }
     const js = await fetch(base + '/banner-preview/app.js');
     assert.match(js.headers.get('content-type'), /javascript/);
+  });
+});
+
+test('the policy lets an exported banner be imported with its images, and keeps images to the CDN and this server', async () => {
+  await withServer(async (base) => {
+    const csp = (await fetch(base + '/banner-preview/index.html')).headers.get('content-security-policy');
+    const directive = (name) => (csp.match(new RegExp(`${name} ([^;]*)`)) || [, ''])[1].split(' ');
+    // Import re-creates uploaded images with fetch(data:...), which connect-src must allow.
+    assert.ok(directive('connect-src').includes('data:'), 'connect-src needs data: or importing loses uploaded images');
+    // Images: this server, embedded data, uploaded files (blob:) and https (the CDN). Not plain http or localhost.
+    assert.deepEqual(directive('img-src').sort(), ["'self'", 'blob:', 'data:', 'https:']);
   });
 });
 

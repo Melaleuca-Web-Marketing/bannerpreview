@@ -25,10 +25,12 @@ Then open <http://localhost:3100/>:
 | Mix-in ad | `http://localhost:3100/banner-preview/index.html?tool=mixin` |
 | Hero slide | `http://localhost:3100/banner-preview/index.html?tool=hero` |
 | Variable windows | `http://localhost:3100/var-window/index.html` |
+| Product detail page | `http://localhost:3100/pdp-builder/index.html` |
+| Landing page (top of a category page) | `http://localhost:3100/landing-builder/index.html` |
 
 **Another port:** set `PORT`, either in the environment (`$env:PORT = 3200; npm start` in PowerShell) or in a git-ignored `.env.local` file containing `PORT=3200`.
 
-The server listens on this machine only (`127.0.0.1`) and serves just the three page folders (`banner-preview`, `var-window`, `shared`).
+The server listens on this machine only (`127.0.0.1`) and serves just the page folders (`banner-preview`, `var-window`, `pdp-builder`, `landing-builder`, `shared`).
 
 ## Sharing it with content authors
 
@@ -72,6 +74,8 @@ tests/               npm test
 extension/           the Chrome extension (also the source of the pages the server serves)
   banner-preview/      category banner / mix-in ad / hero slide builder
   var-window/          variable window builder
+  pdp-builder/         product detail page builder (component tree + live preview; see docs/PDP-COMPONENTS.md)
+  landing-builder/     landing page builder: the same builder in "landing" mode, for the top of a category page (docs/LANDING-PAGES.md)
   shared/builders/     the builder logic (render, lint, format…), used by both builders
   new-stamp/           New Stamp Audit page
 banner-editor-src/   source for the CodeMirror bundle used by the editor (npm run build:editor)
