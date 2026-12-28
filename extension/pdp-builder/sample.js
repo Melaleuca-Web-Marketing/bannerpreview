@@ -13,7 +13,8 @@ const flavor = (name, text) => `<div class="text-base md:text-lg text-center pt-
 
 export function sampleTree() {
   const root = createRoot();
-  const wc = root.id;
+  // The Exceed Mints page does wrap its blocks in a Width Control Container, so the example keeps one.
+  const wc = addChild(root, root.id, SLOT_KEYS.page, "widthControl").id;
 
   const heading = addChild(root, wc, SLOT_KEYS.widthControl, "richtext");
   heading.fields.description = strip;

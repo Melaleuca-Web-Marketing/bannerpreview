@@ -9,6 +9,8 @@
 
 export const SLOT_KEYS = {
   widthControl: "width-control-container-items",
+  // The page root's slot has the same key, so builds saved before the root became optional-container keep their children.
+  page: "width-control-container-items",
   cbLeft: "contentblock-left",
   cbRight: "contentblock-right",
   benefit: "benefit-item",
@@ -23,10 +25,19 @@ export const BANNER_HALIGN = { Left: "-left", Center: "-center", Right: "-right"
 export const BANNER_VALIGN = { Default: "", Top: "-top", Middle: "-middle", Bottom: "-bottom" };
 
 export const COMPONENTS = {
+  page: {
+    label: "Page content",
+    icon: "▤",
+    hint: "The top of the build. Components sit directly in the About placeholder, as on the live pages, which already render at 1170px. Add a Width Control Container only if a page needs one.",
+    fields: [],
+    params: [],
+    slots: [{ key: SLOT_KEYS.page, label: "Content", allow: ["richtext", "cb1", "benefits", "fullWidthBanner", "widthControl"] }],
+  },
+
   widthControl: {
     label: "Width Control Container",
     icon: "↔",
-    hint: "Caps the content at 1170px and centers it. Holds other components.",
+    hint: "Caps the content at 1170px and centers it. Holds other components. Optional: the About section is already 1170px wide.",
     fields: [],
     params: [
       { key: "containOnDesktop", label: "Contain on desktop", type: "checkbox", default: true, note: "md:max-w-contain (inferred)" },
@@ -89,8 +100,8 @@ export const COMPONENTS = {
       { key: "alt", label: "Alt text", type: "text", default: "" },
     ],
     params: [
-      { key: "noDesktopImage", label: "No desktop image", type: "checkbox", default: false, note: "No background; the picture shows at every width" },
-      { key: "useHiddenInsteadOfOpacity", label: "Use hidden instead of opacity", type: "checkbox", default: false, note: "md:hidden instead of md:opacity-0" },
+      { key: "noDesktopImage", label: "No desktop image", type: "checkbox", default: false, note: "Preview setting: no background; the picture shows at every width. Not the Sitecore parameter of the same name, which hides the picture at md and up" },
+      { key: "useHiddenInsteadOfOpacity", label: "Use hidden instead of opacity", type: "checkbox", default: false, note: "md:hidden instead of md:opacity-0. In Sitecore a background-mode hero needs this AND No Desktop Image ticked; a picture-mode image takes neither" },
     ],
     slots: [],
   },
@@ -164,8 +175,8 @@ export const COMPONENTS = {
   },
 };
 
-/** Types offered at the top level of a build (the root is always a Width Control Container). */
-export const ROOT_TYPE = "widthControl";
+/** The root of every build: a plain list of components. (Older builds had a Width Control Container here; normalize() converts them.) */
+export const ROOT_TYPE = "page";
 
 export function defaultsFor(type) {
   const c = COMPONENTS[type];

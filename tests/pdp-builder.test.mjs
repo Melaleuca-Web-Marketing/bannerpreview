@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { COMPONENTS, SLOT_KEYS } from '../extension/pdp-builder/components.js';
-import { createRoot, createNode, addChild, removeNode, moveNode, duplicateNode, find, count, normalize, canAdd, walk } from '../extension/pdp-builder/tree.js';
+import { createRoot, createNode, addChild, removeNode, moveNode, duplicateNode, unwrapNode, wrapContent, find, count, normalize, canAdd, walk } from '../extension/pdp-builder/tree.js';
 import { renderTree, exportHtml, buildDoc } from '../extension/pdp-builder/render.js';
 import { sampleTree } from '../extension/pdp-builder/sample.js';
 
@@ -58,7 +58,42 @@ test('normalize repairs a loaded tree: missing fields filled, unknown or misplac
   ] } });
   assert.deepEqual(t.slots[SLOT_KEYS.widthControl].map((n) => n.id), ['ok']);
   assert.ok('hideInMobileApp' in t.slots[SLOT_KEYS.widthControl][0].params);
-  assert.equal(normalize(null).type, 'widthControl');
+  assert.equal(normalize(null).type, 'page');
+});
+
+test('the Width Control Container is optional: components sit straight on the page, and the container can be added or dropped', () => {
+  const root = createRoot();
+  assert.equal(root.type, 'page');
+  const cb = addChild(root, root.id, SLOT_KEYS.page, 'cb1');
+  const list = addChild(root, root.id, SLOT_KEYS.page, 'benefits');
+  assert.doesNotMatch(exportHtml(root), /o-widthControl/, 'no container unless one is added');
+  assert.ok(exportHtml(root).startsWith('<article class="m-contentBlock'));
+  // wrap everything, then take the container off again keeping its contents in order
+  const box = wrapContent(root);
+  assert.deepEqual(root.slots[SLOT_KEYS.page].map((n) => n.id), [box.id]);
+  assert.deepEqual(box.slots[SLOT_KEYS.widthControl].map((n) => n.id), [cb.id, list.id]);
+  assert.match(exportHtml(root), /^<div class="o-widthControl /);
+  assert.equal(unwrapNode(root, box.id).id, cb.id);
+  assert.deepEqual(root.slots[SLOT_KEYS.page].map((n) => n.id), [cb.id, list.id]);
+  assert.equal(unwrapNode(root, cb.id), null, 'only a Width Control Container can be unwrapped');
+  // a container can also be one component among others
+  const other = addChild(root, root.id, SLOT_KEYS.page, 'widthControl');
+  addChild(root, other.id, SLOT_KEYS.widthControl, 'richtext');
+  assert.equal(count(root), 5);
+});
+
+test('builds saved with a Width Control Container as the root are converted: a plain one is unwrapped, one with options is kept', () => {
+  const kids = [{ type: 'richtext', id: 'a' }, { type: 'cb1', id: 'b' }];
+  const plain = normalize({ type: 'widthControl', id: 'r', slots: { [SLOT_KEYS.widthControl]: kids } });
+  assert.equal(plain.type, 'page');
+  assert.deepEqual(plain.slots[SLOT_KEYS.page].map((n) => n.id), ['a', 'b']);
+  const custom = normalize({ type: 'widthControl', id: 'r', params: { containOnMobile: true }, slots: { [SLOT_KEYS.widthControl]: kids } });
+  assert.equal(custom.slots[SLOT_KEYS.page].length, 1);
+  assert.equal(custom.slots[SLOT_KEYS.page][0].type, 'widthControl');
+  assert.equal(custom.slots[SLOT_KEYS.page][0].params.containOnMobile, true);
+  assert.deepEqual(custom.slots[SLOT_KEYS.page][0].slots[SLOT_KEYS.widthControl].map((n) => n.id), ['a', 'b']);
+  const again = normalize(JSON.parse(JSON.stringify(plain)));
+  assert.deepEqual(again.slots[SLOT_KEYS.page].map((n) => n.id), ['a', 'b'], 'a converted build loads the same the second time');
 });
 
 test('renders the Exceed Mints structure with the site\'s class names', () => {
@@ -88,8 +123,9 @@ test('export leaves image placeholders as IMAGE_URL_HERE and never includes prev
 test('preview marks every component and fills empty images with stand-ins', () => {
   const root = blankImages(sampleTree());
   const html = renderTree(root, { preview: true });
-  const ids = []; walk(root, (n) => ids.push(n.id));
+  const ids = []; walk(root, (n) => { if (n.type !== 'page') ids.push(n.id); }); // the page root has no element of its own
   for (const id of ids) assert.ok(html.includes(`data-pdp="${id}"`), `no marker for ${id}`);
+  assert.ok(!html.includes(`data-pdp="${root.id}"`));
   assert.match(html, /data:image\/svg\+xml/);
   assert.doesNotMatch(html, /IMAGE_URL_HERE/);
 });
@@ -158,11 +194,22 @@ test('banner options change the classes and a banner can sit in the Width Contro
 
 test('benefit item images carry the width and height set on the image field', () => {
   const html = exportHtml(sampleTree());
-  assert.equal((html.match(/<img class="m-benefitsList__image -imageAlignment mx-auto -centerImage" src="[^"]+icon-mint-0\d-enus\.png" alt="[^"]*" width="80" height="80">/g) || []).length, 3);
+  assert.equal((html.match(/<img class="m-benefitsList__image -centerImage" src="[^"]+icon-mint-0\d-enus\.png" alt="[^"]*" width="80" height="80">/g) || []).length, 3);
+  assert.doesNotMatch(html, /-imageAlignment|mx-auto -centerImage/, 'the live item has no -imageAlignment class (it zeroes the image margin)');
   assert.equal((html.match(/ width="200" height="125">/g) || []).length, 3);
   const root = createRoot();
   const item = addChild(root, addChild(root, root.id, SLOT_KEYS.widthControl, 'benefits').id, SLOT_KEYS.benefit, 'benefitItem');
   assert.doesNotMatch(renderTree(root), /width=/, 'no size attributes unless set');
+});
+
+test('items in a Preferred list carry no centering classes, as on the live 2-Pack page', () => {
+  const root = createRoot();
+  const list = addChild(root, root.id, SLOT_KEYS.widthControl, 'benefits');
+  list.params.preferred = true;
+  addChild(root, list.id, SLOT_KEYS.benefit, 'benefitItem');
+  const html = renderTree(root);
+  assert.match(html, /<li class="m-benefitsList__item"><img class="m-benefitsList__image" /);
+  assert.doesNotMatch(html, /-centerImage/);
 });
 
 test('brand themes: none by default, known ids only, custom links accept a pasted <link> tag', async () => {

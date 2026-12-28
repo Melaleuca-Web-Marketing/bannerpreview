@@ -50,6 +50,12 @@ code { background: var(--accent-soft); padding: 0 4px; border-radius: 3px; }
 .nodeRow { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 6px; border: 1px solid transparent; cursor: pointer; }
 .nodeRow:hover { border-color: var(--line); }
 .nodeRow.selected { background: var(--accent-soft); border-color: var(--accent); }
+.nodeActions { display: none; gap: 2px; flex: none; }
+.nodeRow:hover .nodeActions, .nodeRow.selected .nodeActions { display: inline-flex; }
+.rowBtn { padding: 0 5px; font-size: 11px; line-height: 18px; min-width: 20px; }
+.rowBtn:disabled { opacity: .35; cursor: default; }
+.rowBtn:last-child { color: var(--danger); }
+button[hidden] { display: none; }
 .nodeIcon { width: 18px; text-align: center; color: var(--muted); }
 .nodeLabel { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nodeLabel small { color: var(--muted); margin-left: 4px; }

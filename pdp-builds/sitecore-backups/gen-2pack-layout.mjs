@@ -34,7 +34,7 @@ const child = (parentUid, key) => `${root}/${key}-${parentUid}-0`;
 
 // 1. Hero: CB1 with the photo on the left (background image) and the text on the right.
 const hero = add({ id: R.cb1, ds: "{2E8EC131-2312-48A5-AD39-BD22C3F8EB13}", ph: root, par: { LayoutGrid: V.grid5050, "Remove Default Padding": "1", "Remove Vertical Padding": "1", "No Mobile Image": "1" } });
-add({ id: R.cbi, ds: "{DFDA5D37-F052-4BE9-B2BA-25FF8C590208}", ph: child(hero, "contentblock-left"), par: { "Use Hidden Instead of Opacity": "1" } });
+add({ id: R.cbi, ds: "{DFDA5D37-F052-4BE9-B2BA-25FF8C590208}", ph: child(hero, "contentblock-left"), par: { "No Desktop Image": "1", "Use Hidden Instead of Opacity": "1" } }); // checked on stage: Use Hidden alone leaves the picture showing over the background at md+; No Desktop Image is what hides it (Use Hidden makes that md:hidden)
 add({ id: R.cbrte, ds: "{F7906162-41DC-4421-BF75-F66858CF6BDE}", ph: child(hero, "contentblock-right") });
 
 // 2. Icon strip: four across, centered images, light blue.

@@ -54,8 +54,9 @@ Checkbox parameters take `1`. Droplist parameters take the option item ID below.
 ### Content Block Image rules (tested in preview)
 
 - **Picture mode** (photo beside text, e.g. the bundle block): **no parameters**.
-- **Background mode** (hero, image fills the CB1 column): `Use Hidden Instead of Opacity=1`.
-- `No Desktop Image` hides the picture at md and up (`md:opacity-0`, or `md:hidden` with Use Hidden). Do not use it when the desktop photo must show.
+- **Background mode** (hero, image fills the CB1 column): `No Desktop Image=1` and `Use Hidden Instead of Opacity=1`. Corrected 2026-12-28 after the 2-Pack hero showed its desktop photo twice on stage (the full-width background plus a smaller copy in the column) with `Use Hidden Instead of Opacity=1` alone. Ticking `No Desktop Image` as well gave the column picture `md:hidden`; the background stayed.
+- `No Desktop Image` hides the picture at md and up (`md:opacity-0`, or `md:hidden` with Use Hidden). That is what a hero needs (the background shows the photo), and why a picture-mode image must not have it.
+- Unresolved: the Four Types note further down says a picture-mode image takes `No Desktop Image=1` alone. That contradicts the rule above (it would hide the picture at md and up); check it on the page before reusing it.
 
 ### Colors
 
@@ -108,7 +109,7 @@ Folder `/sitecore/content/Shared Datasources/NA/aboutthisproduct/Pets/Soft Chews
 | Block | Rendering | Parameters |
 |---|---|---|
 | Hero | CB1 | `LayoutGrid={50-50}`, `Remove Default Padding=1`, `Remove Vertical Padding=1`, `No Mobile Image=1` |
-| Hero image (left) | CB Image | `Use Hidden Instead of Opacity=1` |
+| Hero image (left) | CB Image | `No Desktop Image=1`, `Use Hidden Instead of Opacity=1` (set on the stage 2-Pack page 2026-12-28; before that it had Use Hidden only and showed the photo twice) |
 | Hero text (right) | CB RTE | none |
 | Icon strip | BLC | `Columns={4}`, `Orientation={Horizontal}`, `Hide Header=1`, `Color=#BADEE7` |
 | Icon strip item | Benefit Item | `ImageAlignment={Center}` |
@@ -172,7 +173,7 @@ Folder `.../Pets/Hip and Joint Soft Chews` is `{3D5D47F1-D362-4023-B78B-945FC165
 | Daily Joint image | 03 - CB Image - Daily Joint Support (benefit-60292 `{68BD5B39-6D77-D70E-B501-17A1A1425102}`, mobile `{AF813FFA-922A-D9C1-16B9-0575D19770E1}`) | `{26924AB0-DF9C-44AB-88DD-2AF5B1C07B48}` |
 | Daily Joint text | 04 - CB RTE - Daily Joint Support | `{9F0AF699-6A80-4D08-A19F-6AC6FD0BE65C}` |
 
-Hip & Joint hero layout differs from Gut Health: image LEFT, text RIGHT, no `MobileSwap`, no `No Mobile Image` (as in `pdp-builds/coco-lala-hip-joint/build.mjs`); the hero image uses `Use Hidden Instead of Opacity=1`.
+Hip & Joint hero layout differs from Gut Health: image LEFT, text RIGHT, no `MobileSwap`, no `No Mobile Image` (as in `pdp-builds/coco-lala-hip-joint/build.mjs`); the hero image uses `No Desktop Image=1` and `Use Hidden Instead of Opacity=1` (not yet built in Sitecore; the 2-Pack showed Use Hidden alone is not enough).
 
 ## Advanced Skin Support datasources (en-US)
 

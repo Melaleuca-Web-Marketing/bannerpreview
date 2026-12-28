@@ -1,7 +1,8 @@
 // Product Detail Page Builder: a tree of nested components on the left, the selected component's fields in the
 // middle, and a live preview of the product page's long description at several widths on the right.
 import { COMPONENTS } from "./components.js";
-import { createRoot, createNode, addChild, removeNode, moveNode, duplicateNode, find, count, normalize, walk } from "./tree.js";
+import { createRoot, createNode, addChild, removeNode, moveNode, duplicateNode, unwrapNode, wrapContent, find, count, normalize, walk } from "./tree.js";
+import { SLOT_KEYS } from "./components.js";
 import { renderTree, exportHtml, buildDoc } from "./render.js";
 import { sampleTree } from "./sample.js";
 import * as store from "./store.js";
@@ -89,11 +90,48 @@ function summary(node) {
   }
 }
 
-function nodeEl(node) {
+// ---- editing the structure (used by the row buttons, the inspector buttons and the Delete key) -------
+function moveById(id, delta) {
+  if (!moveNode(current.tree, id, delta)) return;
+  selectedId = id;
+  changed({ inspector: true });
+}
+
+function duplicateById(id) {
+  const copy = duplicateNode(current.tree, id);
+  if (!copy) return;
+  selectedId = copy.id;
+  changed({ inspector: true });
+}
+
+function removeById(id) {
+  const hit = find(current.tree, id);
+  if (!hit?.parent) return; // the page root stays
+  const n = count(hit.node);
+  const what = COMPONENTS[hit.node.type].label;
+  if (n > 1 && !confirm(`Remove this ${what} and the ${n - 1} component(s) inside it?` + (hit.node.type === "widthControl" ? "\n\n(To drop only the container and keep what's inside, use “Remove container, keep contents”.)" : ""))) return;
+  const siblings = hit.parent.slots[hit.slotKey];
+  const next = siblings[hit.index + 1] || siblings[hit.index - 1] || hit.parent;
+  removeNode(current.tree, id);
+  if (selectedId === id || !find(current.tree, selectedId)) selectedId = next.id;
+  changed({ inspector: true });
+}
+
+const rowBtn = (label, title, onClick, disabled) =>
+  el("button", { class: "rowBtn", title, disabled: !!disabled, onclick: (e) => { e.stopPropagation(); onClick(); } }, label);
+
+function nodeEl(node, pos = null) {
   const def = COMPONENTS[node.type];
+  // Move / duplicate / remove sit on the row (shown on hover and on the selected row); the page root has none.
+  const actions = pos ? el("span", { class: "nodeActions" },
+    rowBtn("▲", "Move up", () => moveById(node.id, -1), pos.index === 0),
+    rowBtn("▼", "Move down", () => moveById(node.id, 1), pos.index === pos.length - 1),
+    rowBtn("⧉", "Duplicate", () => duplicateById(node.id)),
+    rowBtn("✕", "Remove (Delete key)", () => removeById(node.id))) : null;
   const row = el("div", { class: "nodeRow" + (node.id === selectedId ? " selected" : ""), role: "treeitem", "data-id": node.id, onclick: () => select(node.id) },
     el("span", { class: "nodeIcon" }, def.icon),
-    el("span", { class: "nodeLabel" }, def.label, el("small", {}, summary(node))));
+    el("span", { class: "nodeLabel" }, def.label, el("small", {}, summary(node))),
+    actions);
   const wrap = el("div", { class: "node" }, row);
   for (const slot of def.slots) {
     const list = node.slots[slot.key] || [];
@@ -108,7 +146,7 @@ function nodeEl(node) {
       ...slot.allow.map((t) => el("option", { value: t }, COMPONENTS[t].label)));
     wrap.append(el("div", { class: "slot" },
       el("div", { class: "slotHead" }, el("span", {}, slot.label), add),
-      list.length ? list.map(nodeEl) : el("div", { class: "empty" }, "Empty")));
+      list.length ? list.map((c, index) => nodeEl(c, { index, length: list.length })) : el("div", { class: "empty" }, "Empty")));
   }
   return wrap;
 }
@@ -168,6 +206,10 @@ function renderInspector() {
   $("selDown").disabled = !parent || hit.index === parent.slots[hit.slotKey].length - 1;
   $("selDup").disabled = !parent;
   $("selDel").disabled = !parent;
+  // A container can be dropped while keeping what's in it; the page root can be wrapped in one.
+  const contents = node.slots[SLOT_KEYS.page] || [];
+  $("selUnwrap").hidden = !(parent && node.type === "widthControl");
+  $("selWrap").hidden = !(!parent && contents.length && !(contents.length === 1 && contents[0].type === "widthControl"));
   const treeToo = () => changed({}); // summaries in the tree change with the text
   for (const e of editors.splice(0)) e.destroy();
   $("fieldsBox").replaceChildren(...[
@@ -312,17 +354,27 @@ function wire() {
     } catch (err) { alert("Couldn't open that file: " + err.message); }
   });
 
-  $("selUp").addEventListener("click", () => { moveNode(current.tree, selectedId, -1); changed({ inspector: true }); });
-  $("selDown").addEventListener("click", () => { moveNode(current.tree, selectedId, 1); changed({ inspector: true }); });
-  $("selDup").addEventListener("click", () => { const c = duplicateNode(current.tree, selectedId); if (c) selectedId = c.id; changed({ inspector: true }); });
-  $("selDel").addEventListener("click", () => {
+  $("selUp").addEventListener("click", () => moveById(selectedId, -1));
+  $("selDown").addEventListener("click", () => moveById(selectedId, 1));
+  $("selDup").addEventListener("click", () => duplicateById(selectedId));
+  $("selDel").addEventListener("click", () => removeById(selectedId));
+  $("selUnwrap").addEventListener("click", () => {
     const hit = selected();
     if (!hit?.parent) return;
-    const n = count(hit.node);
-    if (n > 1 && !confirm(`Remove this ${COMPONENTS[hit.node.type].label} and the ${n - 1} component(s) inside it?`)) return;
-    selectedId = hit.parent.id;
-    removeNode(current.tree, hit.node.id);
+    const first = unwrapNode(current.tree, hit.node.id);
+    selectedId = first ? first.id : hit.parent.id;
     changed({ inspector: true });
+  });
+  $("selWrap").addEventListener("click", () => {
+    selectedId = wrapContent(current.tree).id;
+    changed({ inspector: true });
+  });
+  // Delete removes the selected component, unless the cursor is in a field or editor.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Delete" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest?.("input, textarea, select, [contenteditable], .editorBox")) return;
+    e.preventDefault();
+    removeById(selectedId);
   });
   $("wrapClass").addEventListener("input", (e) => { selected().node.wrapper.className = e.target.value; changed({ tree: false }); });
   $("wrapBg").addEventListener("input", (e) => { selected().node.wrapper.background = e.target.value; changed({ tree: false }); });

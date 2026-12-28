@@ -34,6 +34,11 @@ const slotHtml = (node, key, opts, ctx) => (node.slots[key] || []).map((c) => re
 // ---- the components ---------------------------------------------------------------------------------
 
 const RENDERERS = {
+  // The root: just its children, no element of its own (the About placeholder is already 1170px wide on the page).
+  page(node, opts) {
+    return slotHtml(node, SLOT_KEYS.page, opts, {});
+  },
+
   widthControl(node, opts) {
     const p = node.params;
     const cls = classes(
@@ -115,16 +120,20 @@ const RENDERERS = {
     const title = node.fields.formattedTitle;
     const header = title && !p.hideHeader ? `<header class="m-benefitsList__header"><div class="text-center">${title}</div></header>` : "";
     const style = p.wrapperBackground ? ` style="background: ${esc(p.wrapperBackground)};"` : "";
-    return `<article class="${cls}"${style}>${header}<ul class="m-benefitsList__list">${slotHtml(node, SLOT_KEYS.benefit, opts)}</ul></article>`;
+    return `<article class="${cls}"${style}>${header}<ul class="m-benefitsList__list">${slotHtml(node, SLOT_KEYS.benefit, opts, { preferred: !!p.preferred })}</ul></article>`;
   },
 
-  benefitItem(node, opts) {
+  benefitItem(node, opts, ctx = {}) {
     const f = node.fields;
+    // Read from the 2-Pack page on stage: an item with ImageAlignment=Center renders li and img as just `-centerImage`; an item in a
+    // Preferred list (no ImageAlignment) has no centering classes. The `-imageAlignment mx-auto` classes from the Exceed Mints markup
+    // zero the image's bottom margin, so the icons sat 16-18px closer to their text than on the page.
+    const center = !ctx.preferred;
     const cta = f.ctaUrl ? `<a href="${esc(f.ctaUrl)}" class="m-benefitsList__cta">${esc(f.ctaText || f.ctaUrl)}</a>` : "";
     const size = (f.imageWidth ? ` width="${esc(f.imageWidth)}"` : "") + (f.imageHeight ? ` height="${esc(f.imageHeight)}"` : "");
     const src = f.image || opts.preview ? img(f.image, opts, Number(f.imageWidth) || 120, Number(f.imageHeight) || 120, "Item") : IMAGE_TODO;
-    const imageTag = `<img class="m-benefitsList__image -imageAlignment mx-auto -centerImage" src="${esc(src)}" alt="${esc(f.alt)}"${size}>`;
-    return `<li class="m-benefitsList__item -centerImage">${imageTag}<div class="m-benefitsList__description">${f.description || ""}${cta}</div></li>`;
+    const imageTag = `<img class="${classes("m-benefitsList__image", center && "-centerImage")}" src="${esc(src)}" alt="${esc(f.alt)}"${size}>`;
+    return `<li class="${classes("m-benefitsList__item", center && "-centerImage")}">${imageTag}<div class="m-benefitsList__description">${f.description || ""}${cta}</div></li>`;
   },
 };
 
@@ -133,6 +142,7 @@ export function renderNode(node, opts = {}, ctx = {}) {
   const def = COMPONENTS[node.type];
   if (!def) return "";
   let html = RENDERERS[node.type](node, opts, ctx);
+  if (node.type === "page") return html; // no element to wrap or mark
   const w = node.wrapper || {};
   if (w.className || w.background) {
     const style = w.background ? ` style="background-color: ${esc(w.background)};"` : "";

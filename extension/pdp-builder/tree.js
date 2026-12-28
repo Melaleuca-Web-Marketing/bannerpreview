@@ -1,9 +1,10 @@
 // Operations on a build's component tree. A node is:
 //   { id, type, fields: {}, params: {}, slots: { [placeholderKey]: node[] }, wrapper: { className, background } }
-// The root is always a Width Control Container. All functions here mutate the tree they are given
+// The root is always a "Page content" node (a plain list); a Width Control Container is an ordinary component inside it.
+// All functions here mutate the tree they are given
 // (the app keeps one tree and re-renders); none touch the DOM.
 
-import { COMPONENTS, ROOT_TYPE, defaultsFor, slotDef } from "./components.js";
+import { COMPONENTS, ROOT_TYPE, SLOT_KEYS, defaultsFor, slotDef } from "./components.js";
 
 let counter = 0;
 export function newId() {
@@ -95,8 +96,42 @@ export function duplicateNode(root, id) {
   return copy;
 }
 
-/** Fills in anything missing on a tree loaded from storage or a file, and drops unknown components. */
+/** Takes a Width Control Container out of the tree and puts its contents in its place. Returns the first moved child (or null). */
+export function unwrapNode(root, id) {
+  const hit = find(root, id);
+  if (!hit || !hit.parent || hit.node.type !== "widthControl") return null;
+  const kids = hit.node.slots[SLOT_KEYS.widthControl] || [];
+  // The container's wrapper (classes/background) is preview-only decoration; contents keep their own.
+  hit.parent.slots[hit.slotKey].splice(hit.index, 1, ...kids);
+  return kids[0] || null;
+}
+
+/** Puts every component in the root's list inside one new Width Control Container. Returns the container. */
+export function wrapContent(root) {
+  const list = root.slots[SLOT_KEYS.page];
+  const box = createNode("widthControl");
+  box.slots[SLOT_KEYS.widthControl] = list.splice(0, list.length);
+  list.push(box);
+  return box;
+}
+
+/** A container with nothing set beyond the defaults adds nothing the page doesn't already do. */
+const isPlainContainer = (n) => {
+  const p = n.params || {}, w = n.wrapper || {};
+  return p.containOnDesktop !== false && !p.containOnMobile && !p.widthClassOverride && !w.className && !w.background;
+};
+
+/** Fills in anything missing on a tree loaded from storage or a file, and drops unknown components.
+ *  Builds from before the container became optional have a Width Control Container as the root: a plain one is unwrapped
+ *  (its contents move up to the page), one with options set is kept as the only component on the page. */
 export function normalize(tree) {
+  if (tree && tree.type === "widthControl") {
+    const page = createRoot();
+    const kids = (tree.slots || {})[SLOT_KEYS.widthControl] || [];
+    page.slots[SLOT_KEYS.page] = isPlainContainer(tree) ? kids : [tree];
+    page.id = tree.id || page.id;
+    tree = page;
+  }
   if (!tree || tree.type !== ROOT_TYPE) return createRoot();
   const fix = (n) => {
     const base = createNode(n.type);
